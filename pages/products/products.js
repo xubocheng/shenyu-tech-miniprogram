@@ -5,9 +5,6 @@ Page({
   data: {
     filter: 'all',
     allProducts: [],
-    allCount: 0,
-    miniCount: 0,
-    softCount: 0,
     products: []
   },
 
@@ -26,29 +23,25 @@ Page({
     api.fetchBootstrap(true).then((data) => this.applyData(data)).finally(() => wx.stopPullDownRefresh());
   },
 
+  filterList(allProducts, filter) {
+    if (filter === 'all') return allProducts;
+    return allProducts.filter((p) => p.productGroup === filter);
+  },
+
   applyData(data) {
     const allProducts = data.products || [];
-    const filter = this.data.filter;
-    let filtered = allProducts;
-    if (filter === 'miniprogram') filtered = allProducts.filter((p) => p.linkType === 'miniprogram');
-    else if (filter === 'software') filtered = allProducts.filter((p) => p.linkType !== 'miniprogram');
-
     this.setData({
       allProducts,
-      allCount: allProducts.length,
-      miniCount: allProducts.filter((p) => p.linkType === 'miniprogram').length,
-      softCount: allProducts.filter((p) => p.linkType !== 'miniprogram').length,
-      products: filtered
+      products: this.filterList(allProducts, this.data.filter)
     });
   },
 
   onFilterChange(e) {
     const { filter } = e.currentTarget.dataset;
-    const allProducts = this.data.allProducts;
-    let filtered = allProducts;
-    if (filter === 'miniprogram') filtered = allProducts.filter((p) => p.linkType === 'miniprogram');
-    else if (filter === 'software') filtered = allProducts.filter((p) => p.linkType !== 'miniprogram');
-    this.setData({ filter, products: filtered });
+    this.setData({
+      filter,
+      products: this.filterList(this.data.allProducts, filter)
+    });
   },
 
   onOpenProductDetail(e) {
@@ -72,7 +65,7 @@ Page({
 
   onShareAppMessage() {
     return {
-      title: '深屿科技｜自研产品矩阵（FloLab · Floloo · 星小匣 · 量化平台 · 纸媒软件）',
+      title: '深屿科技｜自研产品矩阵（网站与平台 · 企业智能化 · 小游戏与小程序）',
       path: '/pages/products/products'
     };
   }

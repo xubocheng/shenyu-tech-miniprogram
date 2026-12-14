@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const rootDir = path.resolve(__dirname, '..');
-const { BRAND, HERO_STATS, CORE_MOATS, TRUST_HIGHLIGHTS, TEAM_INTRO, CLIENTS, CONTACT } = require(path.join(rootDir, 'data/brand.js'));
+const { BRAND, HERO_STATS, CORE_MOATS, ABOUT_VISION, SUPPORTED_BUSINESS, PARTNERSHIP_INFO, TRUST_HIGHLIGHTS, TEAM_INTRO, CLIENTS, CONTACT } = require(path.join(rootDir, 'data/brand.js'));
 const { DOMAINS, SERVICES } = require(path.join(rootDir, 'data/services.js'));
 const { PRODUCTS } = require(path.join(rootDir, 'data/products.js'));
 
@@ -45,7 +45,7 @@ const ASSETS = {
   '/assets/icons/domain-design.png': toDataUri('assets/icons/domain-design.png')
 };
 
-const DATA = { BRAND, HERO_STATS, CORE_MOATS, TRUST_HIGHLIGHTS, TEAM_INTRO, CLIENTS, CONTACT, DOMAINS, SERVICES, PRODUCTS, ASSETS };
+const DATA = { BRAND, HERO_STATS, CORE_MOATS, ABOUT_VISION, SUPPORTED_BUSINESS, PARTNERSHIP_INFO, TRUST_HIGHLIGHTS, TEAM_INTRO, CLIENTS, CONTACT, DOMAINS, SERVICES, PRODUCTS, ASSETS };
 
 const html = `<!doctype html>
 <html lang="zh-CN">
@@ -296,7 +296,7 @@ h1, h2, h3, p { margin: 0; }
 .seg-track { display: flex; background: var(--surface); border-radius: 10px; padding: 3px; }
 .seg-item {
   flex: 1; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
-  font-size: 12.5px; font-weight: 500; color: var(--ink-2); transition: all .16s;
+  font-size: 10.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; padding: 0 3px; transition: all .16s;
 }
 .seg-item.is-active { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
 
@@ -384,6 +384,10 @@ h1, h2, h3, p { margin: 0; }
 .about-cover { width: 100%; height: 182px; margin-top: 18px; border-radius: 16px; display: block; object-fit: cover; background: var(--surface); }
 .about-prose { margin-top: 15px; font-size: 13.5px; line-height: 1.85; color: #424245; text-align: justify; }
 .team-card { background: var(--surface); border-radius: 16px; padding: 18px 17px; margin-bottom: 10px; }
+.vision-card { background: var(--surface); border-radius: 16px; padding: 18px 17px; margin-bottom: 10px; }
+.vision-card.is-dark { background: var(--surface-dark); color: #F5F5F7; }
+.vision-card.is-dark .card-kicker { color: #A1A1A6; }
+.vision-card.is-dark .card-copy { color: #F5F5F7; }
 .client-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--hairline); border-left: 1px solid var(--hairline); }
 .client-cell {
   min-height: 48px; padding: 8px; border-right: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
@@ -429,7 +433,7 @@ h1, h2, h3, p { margin: 0; }
 <body>
 <aside class="desktop-aside">
   <div class="aside-brand">深屿科技 · SHENYU TECH</div>
-  <h1>极简，<br>亦极致。</h1>
+  <h1>极简，<br>亦极致</h1>
   <p>纯白画布、克制留白与精密排版。无冗余色块，无多余装饰，在右侧真机框内体验全部页面。</p>
   <div class="aside-links">
     <button class="aside-link" onclick="go('home')"><span>首页</span><span>›</span></button>
@@ -501,7 +505,7 @@ function renderHome(){
     </section>
 
     <section class="section">
-      <div class="section-head"><div class="section-title">为什么选择深屿</div><div class="section-lead">外部难觅的算力、自研引擎与确定性交付壁垒</div></div>
+      <div class="section-head"><div class="section-title">为什么选择深屿</div><div class="section-lead">原生 AI 系统研发、底层算法攻坚与千卡级算力底座</div></div>
       \${featuredMoat ? \`<div class="moat-hero">
         <div class="moat-hero-top"><img class="moat-icon-lg" src="\${imgSrc(featuredMoat.icon)}" alt=""><span class="moat-hero-metric tabular-nums">\${esc(featuredMoat.metric)}</span></div>
         <div class="moat-hero-title">\${esc(featuredMoat.title)}</div>
@@ -646,19 +650,18 @@ function renderService(id){
 }
 
 function renderProducts(){
-  const list = productFilter === 'all' ? D.PRODUCTS
-    : productFilter === 'miniprogram' ? D.PRODUCTS.filter(p => p.linkType === 'miniprogram')
-    : D.PRODUCTS.filter(p => p.linkType !== 'miniprogram');
+  const list = productFilter === 'all' ? D.PRODUCTS : D.PRODUCTS.filter(p => p.productGroup === productFilter);
 
   return \`<div class="page">
     <div class="catalog-head">
-      <div class="catalog-title">产品。</div>
-      <div class="catalog-sub">微信小程序一键直达，软件与平台可在内部完整查阅。</div>
+      <div class="catalog-title">产品</div>
+      <div class="catalog-sub">自研产品是深屿工程实力的直接注脚——从科研工作台、企业智能化系统到微信原生应用，每一款都经过真实场景打磨</div>
     </div>
     <div class="seg-wrap"><div class="seg-track">
       <button class="seg-item \${productFilter==='all'?'is-active':''}" onclick="productFilter='all';render()">全部</button>
-      <button class="seg-item \${productFilter==='miniprogram'?'is-active':''}" onclick="productFilter='miniprogram';render()">小程序</button>
-      <button class="seg-item \${productFilter==='software'?'is-active':''}" onclick="productFilter='software';render()">平台与软件</button>
+      <button class="seg-item \${productFilter==='platform'?'is-active':''}" onclick="productFilter='platform';render()">网站与平台</button>
+      <button class="seg-item \${productFilter==='enterprise'?'is-active':''}" onclick="productFilter='enterprise';render()">企业智能化</button>
+      <button class="seg-item \${productFilter==='miniapp'?'is-active':''}" onclick="productFilter='miniapp';render()">小游戏与小程序</button>
     </div></div>
     <div class="catalog-body">
       <div class="product-list">
@@ -721,23 +724,43 @@ function renderProductDetail(id){
 
 function renderAbout(){
   const c = D.CONTACT;
+  const v = D.ABOUT_VISION || {};
+  const pInfo = D.PARTNERSHIP_INFO || {};
   return \`<div class="page">
     <div class="about-head">
-      <div class="hero-kicker">深屿科技</div>
-      <h1 class="about-title">技术的深度，<br>与创作的温度。</h1>
+      <div class="hero-kicker">深屿科技 · 杭州</div>
+      <h1 class="about-title">技术的深度，<br>与创作的温度</h1>
       <img class="about-cover" src="\${imgSrc('/assets/visuals/about-studio.jpg')}" alt="">
       <p class="about-prose">\${esc(D.TEAM_INTRO.summary)}</p>
     </div>
     <div class="detail-body">
       <div class="sec">
-        <div class="sec-title">我们的团队</div>
-        \${D.TEAM_INTRO.groups.map(g => \`<div class="team-card"><div class="card-kicker">\${esc(g.membersNote)}</div><div class="card-title">\${esc(g.name)}</div><div class="card-copy">\${esc(g.desc)}</div></div>\`).join('')}
+        <div class="sec-title">愿景与出发点</div>
+        <div class="vision-card"><div class="card-kicker">为什么出发</div><div class="card-copy" style="text-align:justify">\${esc(v.whyWeStart)}</div></div>
+        <div class="vision-card is-dark"><div class="card-kicker">走向哪里</div><div class="card-copy" style="text-align:justify">\${esc(v.whereWeGo)}</div></div>
       </div>
       <div class="sec">
-        <div class="sec-title">基础能力</div>
+        <div class="sec-title">我们支持的业务</div>
         <div class="flow-list">
-          \${D.TRUST_HIGHLIGHTS.map(cap => \`<div class="flow-row"><span class="flow-no tabular-nums">\${cap.code}</span><div><div class="flow-title">\${esc(cap.title)}</div><div class="flow-desc">\${esc(cap.desc)}</div></div></div>\`).join('')}
+          \${(D.SUPPORTED_BUSINESS || []).map(b => \`<div class="flow-row"><span class="flow-no tabular-nums">\${b.code}</span><div><div class="flow-title">\${esc(b.title)}</div><div class="flow-desc">\${esc(b.desc)}</div></div></div>\`).join('')}
         </div>
+      </div>
+      <div class="sec">
+        <div class="sec-title">期待与谁同行</div>
+        <div class="surface-card">
+          <div class="card-kicker">我们欢迎这样的伙伴</div>
+          <div class="milestone-list" style="margin-top:8px;padding-top:0;border-top:0">
+            \${(pInfo.whoWeWelcome || []).map((w, i) => \`<div class="milestone-row"><span class="milestone-idx tabular-nums">0\${i+1}</span><span>\${esc(w)}</span></div>\`).join('')}
+          </div>
+          <div class="card-kicker" style="margin-top:16px">灵活的合作方式</div>
+          <div style="margin-top:6px;border-top:1px solid rgba(0,0,0,0.08)">
+            \${(pInfo.modes || []).map(m => \`<div style="padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.06)"><div style="font-size:13px;font-weight:600">\${esc(m.name)}</div><div style="margin-top:3px;font-size:11.5px;color:var(--ink-2)">\${esc(m.desc)}</div></div>\`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-title">我们的团队</div>
+        \${D.TEAM_INTRO.groups.map(g => \`<div class="team-card"><div class="card-kicker">\${esc(g.membersNote)}</div><div class="card-title">\${esc(g.name)}</div><div class="card-copy">\${esc(g.desc)}</div></div>\`).join('')}
       </div>
       <div class="sec">
         <div class="sec-title">合作伙伴</div>
@@ -751,7 +774,7 @@ function renderAbout(){
           <button class="ios-row" onclick="copyText('\${esc(c.email)}','邮箱已复制')"><div><div class="ios-label">商务邮箱</div><div class="ios-val">\${esc(c.email)}</div></div><span class="ios-action">复制 ›</span></button>
           <div class="ios-row"><div><div class="ios-label">响应时间</div><div class="ios-val">\${esc(c.workHours)}</div></div></div>
         </div>
-        \${contactHtml('开启合作','添加商务微信，与我们的技术顾问直接沟通。')}
+        \${contactHtml('开启合作','添加商务微信，与我们的技术顾问直接沟通')}
       </div>
       <div class="brand-footer">深屿科技 SHENYU TECH</div>
     </div>

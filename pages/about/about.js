@@ -4,6 +4,9 @@ const { copyWithToast, openOfficeMap } = require('../../utils/helper');
 Page({
   data: {
     brand: {},
+    aboutVision: {},
+    supportedBusiness: [],
+    partnershipInfo: {},
     capabilities: [],
     team: {},
     clients: [],
@@ -28,6 +31,9 @@ Page({
   applyData(data) {
     this.setData({
       brand: data.brand || {},
+      aboutVision: data.aboutVision || {},
+      supportedBusiness: data.supportedBusiness || [],
+      partnershipInfo: data.partnershipInfo || {},
       capabilities: data.trustHighlights || [],
       team: data.teamIntro || {},
       clients: data.clients || [],

@@ -1,16 +1,67 @@
 <view class="about-page">
   <nav-bar title="关于我们" theme="light" />
 
-  <!-- 品牌哲学标题 -->
+  <!-- 我们是谁 -->
   <view class="about-head">
-    <text class="about-kicker">深屿科技</text>
-    <text class="about-title">技术的深度，\n与创作的温度。</text>
+    <text class="about-kicker">深屿科技 · 杭州</text>
+    <text class="about-title">技术的深度，\n与创作的温度</text>
     <image class="about-cover" src="/assets/visuals/about-studio.jpg" mode="aspectFill" />
     <text class="about-prose">{{team.summary}}</text>
   </view>
 
   <view class="about-body">
-    <!-- 团队介绍 -->
+    <!-- 愿景与出发点 -->
+    <view class="ab-sec" wx:if="{{aboutVision.whyWeStart}}">
+      <text class="ab-title">愿景与出发点</text>
+      <view class="vision-stack">
+        <view class="vision-card">
+          <text class="vision-label">为什么出发</text>
+          <text class="vision-text">{{aboutVision.whyWeStart}}</text>
+        </view>
+        <view class="vision-card is-dark">
+          <text class="vision-label">走向哪里</text>
+          <text class="vision-text">{{aboutVision.whereWeGo}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 我们支持的业务 -->
+    <view class="ab-sec" wx:if="{{supportedBusiness.length}}">
+      <text class="ab-title">我们支持的业务</text>
+      <view class="cap-list">
+        <view class="cap-row" wx:for="{{supportedBusiness}}" wx:key="code">
+          <text class="cap-no tabular-nums">{{item.code}}</text>
+          <view class="cap-copy">
+            <text class="cap-title">{{item.title}}</text>
+            <text class="cap-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 我们欢迎什么样的伙伴 -->
+    <view class="ab-sec" wx:if="{{partnershipInfo.whoWeWelcome}}">
+      <text class="ab-title">期待与谁同行</text>
+      <view class="partner-card">
+        <text class="partner-label">我们欢迎这样的伙伴</text>
+        <view class="partner-bullets">
+          <view class="partner-bullet" wx:for="{{partnershipInfo.whoWeWelcome}}" wx:key="*this">
+            <text class="bullet-no tabular-nums">0{{index + 1}}</text>
+            <text class="bullet-text">{{item}}</text>
+          </view>
+        </view>
+
+        <text class="partner-label" style="margin-top: 32rpx;">灵活的合作方式</text>
+        <view class="mode-list">
+          <view class="mode-row" wx:for="{{partnershipInfo.modes}}" wx:key="name">
+            <text class="mode-name">{{item.name}}</text>
+            <text class="mode-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 跨学科团队 -->
     <view class="ab-sec">
       <text class="ab-title">我们的团队</text>
       <view class="team-stack">
@@ -22,24 +73,10 @@
       </view>
     </view>
 
-    <!-- 核心能力 -->
-    <view class="ab-sec">
-      <text class="ab-title">基础能力</text>
-      <view class="cap-list">
-        <view class="cap-row" wx:for="{{capabilities}}" wx:key="code">
-          <text class="cap-no tabular-nums">{{item.code}}</text>
-          <view class="cap-copy">
-            <text class="cap-title">{{item.title}}</text>
-            <text class="cap-desc">{{item.desc}}</text>
-          </view>
-        </view>
-      </view>
-    </view>
-
     <!-- 客户与合作伙伴 -->
     <view class="ab-sec">
       <text class="ab-title">合作伙伴</text>
-      <text class="ab-sub">在真实的项目与长期协作中，持续赢得顶尖高校与标杆企业的信赖。</text>
+      <text class="ab-sub">在真实的项目与长期协作中，持续赢得顶尖高校与标杆企业的信赖</text>
       <view class="client-wall">
         <view
           wx:for="{{clients}}"
@@ -91,7 +128,7 @@
       <view class="about-contact">
         <contact-card
           heading="开启合作"
-          subtitle="添加商务微信，与我们的技术顾问直接沟通。"
+          subtitle="添加商务微信，与我们的技术顾问直接沟通"
           showWebsite="{{true}}"
         />
       </view>

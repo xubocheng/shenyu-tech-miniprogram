@@ -498,12 +498,17 @@ function openProductDrawer(id){
   document.getElementById('drawer-body').innerHTML = `
     <div class="grid-2">
       <div class="field"><label>产品名称</label><input id="p-name" class="input" value="${esc(p.name)}"></div>
-      <div class="field"><label>产品形态</label><select id="p-type" class="select">
-        <option value="miniprogram" ${p.linkType==='miniprogram'?'selected':''}>微信小程序（支持一键跳转）</option>
-        <option value="web" ${p.linkType==='web'?'selected':''}>Web 平台（内部展示+复制链接）</option>
-        <option value="software" ${p.linkType==='software'?'selected':''}>桌面软件（内部展示说明）</option>
+      <div class="field"><label>所属产品栏目</label><select id="p-group" class="select">
+        <option value="platform" ${p.productGroup==='platform'?'selected':''}>网站与平台</option>
+        <option value="enterprise" ${p.productGroup==='enterprise'?'selected':''}>企业智能化</option>
+        <option value="miniapp" ${p.productGroup==='miniapp'?'selected':''}>小游戏与小程序</option>
       </select></div>
     </div>
+    <div class="field"><label>交互跳转形态</label><select id="p-type" class="select">
+      <option value="miniprogram" ${p.linkType==='miniprogram'?'selected':''}>微信小程序（支持一键跳转）</option>
+      <option value="web" ${p.linkType==='web'?'selected':''}>Web 平台（内部展示+复制链接）</option>
+      <option value="software" ${p.linkType==='software'?'selected':''}>桌面软件（内部展示说明）</option>
+    </select></div>
     <div class="grid-2">
       <div class="field"><label>关联小程序 AppID（小程序必填）</label><input id="p-appid" class="input" value="${esc(p.miniProgramAppId || '')}" placeholder="wx1234567890abcdef"></div>
       <div class="field"><label>官网/体验网址</label><input id="p-url" class="input" value="${esc(p.websiteUrl || '')}" placeholder="https://flolab.cn"></div>
@@ -527,11 +532,13 @@ function openProductDrawer(id){
 
 async function saveProduct(id){
   const linkType = document.getElementById('p-type').value;
-  const badgeMap = { miniprogram: '微信小程序', web: 'Web 平台', software: '专业软件' };
+  const productGroup = document.getElementById('p-group').value;
+  const badgeMap = { platform: '网站与平台', enterprise: '企业智能化', miniapp: '小游戏与小程序' };
   const payload = {
     name: document.getElementById('p-name').value.trim(),
+    productGroup,
     linkType,
-    linkBadge: badgeMap[linkType] || '自研产品',
+    linkBadge: badgeMap[productGroup] || '自研产品',
     miniProgramAppId: document.getElementById('p-appid').value.trim(),
     websiteUrl: document.getElementById('p-url').value.trim(),
     tagline: document.getElementById('p-tag').value.trim(),

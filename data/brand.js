@@ -1,77 +1,25 @@
 /**
- * 深屿科技（SHENYU TECH）品牌、团队、客户与联系方式配置
- * 补充真实素材时，只需修改此文件中的 CONTACT 与 TEAM 等配置，无需改动页面代码。
+ * 深屿科技（SHENYU TECH）品牌定位、核心技术壁垒、愿景、合作方式与联系方式配置
  */
 
 const BRAND = {
   name: '深屿科技',
   enName: 'SHENYU TECH',
-  kicker: '深屿科技 · 浙大本硕博创立的 AI 科研与工程团队',
+  kicker: '深屿科技 · 原生 AI 系统与科研工程团队',
   tagline: '技术的深度，与创作的温度',
-  heroTitleLine1: 'AI 科研与工程',
-  heroTitleLine2: '全链路交付伙伴',
+  heroTitleLine1: '从底层算法',
+  heroTitleLine2: '到真实交付',
   heroSubtitle:
-    '依托千卡级 GPU 算力与自研 WIZORA / Floloo 平台，交付可直接投稿的科研成果、可部署的软件智能体与出版级视觉资产——不止给建议，交付真实可编辑的确定性成果。',
+    '不做浅层套壳，专注原生 AI 系统研发、顶层与底层算法攻坚及高标准软件工程。依托千卡级算力资源与跨学科硕博团队，把复杂技术需求变成可落地、可掌控的确定性资产。',
   footerText: '深屿科技 SHENYU TECH · 科研 / 开发 / 设计',
-  foundedNote: '深耕科研赋能 · 软件研发 · 品牌设计'
+  foundedNote: '原生 AI 系统 · 底层算法 · 高标准软件与视觉工程'
 };
-
-const CORE_MOATS = [
-  {
-    id: 'gpu',
-    icon: '/assets/icons/moat-gpu.png',
-    metric: '千卡级 GPU',
-    title: '自有高性能算力底座',
-    desc: '直接支撑大模型训练、多模态科研计算、生信分析与大规模 OCR 算法调优，无需排队等算力。',
-    featured: true
-  },
-  {
-    id: 'team',
-    icon: '/assets/icons/moat-team.png',
-    metric: '浙大本硕博',
-    title: '跨学科同组攻坚',
-    desc: '科研学者、全栈架构师与顶刊设计师直接对接，彻底消除跨专业沟通断层。',
-    featured: false
-  },
-  {
-    id: 'engine',
-    icon: '/assets/icons/moat-engine.png',
-    metric: '29+ 自研引擎',
-    title: 'WIZORA 科研底座',
-    desc: '自研嵌入 WPS 的 AI 科研家与 AutoResearch 引擎，效率与深度远超通用工具。',
-    featured: false
-  },
-  {
-    id: 'editable',
-    icon: '/assets/icons/moat-editable.png',
-    metric: '100% 可编辑',
-    title: '源文件级真交付',
-    desc: '交付带修订痕迹 Word、EndNote 引用、SVG 矢量科研图与完整源码，拒绝不可修改的扁平图。',
-    featured: false
-  },
-  {
-    id: 'shield',
-    icon: '/assets/icons/moat-shield.png',
-    metric: '清单化验收',
-    title: '证据边界 · 零扯皮',
-    desc: '遵循 Floloo 机制，签约前锁定交付清单与里程碑节点，不夸大、不代填未验证事实。',
-    featured: false
-  },
-  {
-    id: 'verified',
-    icon: '/assets/icons/moat-verified.png',
-    metric: '26+ 标杆客户',
-    title: '高校与产业双验证',
-    desc: '服务浙大、清华、哈佛、中国中检、前方科技、科兴等，1,200+ 真实订单经得起复核。',
-    featured: false
-  }
-];
 
 const HERO_STATS = [
   {
     value: '千卡',
     unit: '级',
-    label: 'GPU集群资源支撑'
+    label: 'GPU 算力中心支撑'
   },
   {
     value: '4,182',
@@ -81,56 +29,153 @@ const HERO_STATS = [
   {
     value: '1,200',
     unit: '+',
-    label: '相关科研付费订单'
+    label: '真实科研与工程订单'
   }
 ];
+
+/**
+ * 首页「为什么选择深屿」核心能力矩阵（纯技术与工程壁垒，不与产品混淆）
+ */
+const CORE_MOATS = [
+  {
+    id: 'native-ai',
+    icon: '/assets/icons/moat-engine.png',
+    metric: '全栈原生',
+    title: '原生 AI 系统开发',
+    desc: '不做浅层套壳与拼装，从底层模型推理、私有知识库、多智能体工具链到业务系统全栈原生研发。',
+    featured: true
+  },
+  {
+    id: 'algo',
+    icon: '/assets/icons/domain-research.png',
+    metric: '底层攻坚',
+    title: '顶层与底层算法研发',
+    desc: '深入图像复原、复杂版面 OCR、多模态分析、量化回测与生信计算等核心算法底层。',
+    featured: false
+  },
+  {
+    id: 'gpu',
+    icon: '/assets/icons/moat-gpu.png',
+    metric: '千卡级算力',
+    title: '高性能算力中心支撑',
+    desc: '具备可调度的千卡级 GPU 算力资源，直接支撑模型训练、微调与高并发推理落地。',
+    featured: false
+  },
+  {
+    id: 'team',
+    icon: '/assets/icons/moat-team.png',
+    metric: '浙大本硕博',
+    title: '跨学科同组攻坚',
+    desc: '科研学者、全栈架构师与出版级设计师直接对接，彻底消除跨专业沟通断层。',
+    featured: false
+  },
+  {
+    id: 'editable',
+    icon: '/assets/icons/moat-editable.png',
+    metric: '100% 可掌控',
+    title: '源码与源文件真交付',
+    desc: '交付完整可运行源码、算法模型、可编辑文档与 SVG 矢量资产，拒绝黑盒与扁平图。',
+    featured: false
+  },
+  {
+    id: 'shield',
+    icon: '/assets/icons/moat-shield.png',
+    metric: '26+ 标杆验证',
+    title: '清单化边界与里程碑验收',
+    desc: '签约前锁定交付清单与证据标准，按节点确认付款；服务浙大、清华、哈佛、中国中检、前方科技等真实项目。',
+    featured: false
+  }
+];
+
+const ABOUT_VISION = {
+  whyWeStart:
+    '在科研与产业一线，高价值想法常常卡在“最后一公里”：高校课题组缺稳定可靠的工程与算法落地伙伴，科技企业缺真正懂底层算法、不做浅层套壳的原生 AI 研发团队，而常规外包往往标准模糊、交付粗糙、难以二次迭代。',
+  whereWeGo:
+    '深屿科技以底层算法能力、原生 AI 系统工程与克制的美学标准为支点，致力于成为高校科研团队与前沿科技企业最值得长期托付的技术研发引擎——让复杂技术真正沉淀为可运行、可复现、可增长的现实资产。'
+};
+
+const SUPPORTED_BUSINESS = [
+  {
+    code: '01',
+    title: '高校与课题组科研攻坚',
+    desc: '覆盖国自然基金方案、实验设计、生信与深度学习算法开发、数据统计可视化、论文润色返修及可编辑 SVG 科研绘图。'
+  },
+  {
+    code: '02',
+    title: '企业原生 AI 系统与智能化改造',
+    desc: '围绕企业真实业务流定制 Multi-Agent 智能体中枢、私有知识库、自定义 Skills 及行业专用视觉/OCR 数字化软件。'
+  },
+  {
+    code: '03',
+    title: '定制软件、网站与微信生态开发',
+    desc: '承接品牌官网、量化/科研 Web 平台、微信小程序与小游戏的全栈设计与源码级交付，支持私有化部署。'
+  },
+  {
+    code: '04',
+    title: '高定品牌视觉与出版级表达',
+    desc: '提供品牌标志 VI、产品 UI/UX 设计系统、企业画册、投研与答辩汇报 PPT 等兼顾秩序感与专业信任的视觉全案。'
+  }
+];
+
+const PARTNERSHIP_INFO = {
+  whoWeWelcome: [
+    '追求高交付标准与严谨证据边界的高校导师、硕博课题组及科研院所',
+    '正在推进原生 AI 落地、业务智能化升级或核心算法研发的科技企业与产业机构',
+    '希望从 0 到 1 打造高质感软件、小程序、网站或品牌形象的创始人与产品团队'
+  ],
+  modes: [
+    { name: '项目制清单交付', desc: '需求拆解清晰、锁定交付清单与验收标准，按里程碑分期付款。' },
+    { name: '联合研发与共创', desc: '针对前沿课题或创新产品，与客户团队深度共创算法与工程架构。' },
+    { name: '长期技术顾问', desc: '为课题组或企业提供持续的算力支持、系统迭代、设计维护与 AI 提效。' }
+  ]
+};
 
 const TRUST_HIGHLIGHTS = [
   {
     code: '01',
-    title: '算力支撑',
-    desc: '千卡级 GPU 集群资源支撑，服务大模型训练、在线推理与大规模科研计算。',
-    accent: '#2868D9'
+    title: '原生 AI 与算法攻坚',
+    desc: '深入底层算法与原生 AI 系统架构，涵盖图像复原、复杂 OCR、多模态分析与智能体编排。',
+    accent: '#1D1D1F'
   },
   {
     code: '02',
-    title: '科研支持',
-    desc: '打通文献筛选、实验方案、算法研发、数据统计与高质量学术成果表达。',
-    accent: '#2B5FC7'
+    title: '千卡级算力支撑',
+    desc: '具备可调度的高性能 GPU 算力资源，服务大规模模型训练、在线推理与科研计算。',
+    accent: '#1D1D1F'
   },
   {
     code: '03',
-    title: '软件开发',
-    desc: '覆盖微信小程序、品牌网站、Agent 智能体编排与自定义 Skills 工程化交付。',
-    accent: '#1F6E78'
+    title: '全栈工程交付',
+    desc: '覆盖网站平台、企业智能化软件、微信小程序与小游戏，坚持源码 100% 归属客户。',
+    accent: '#1D1D1F'
   },
   {
     code: '04',
-    title: '视觉设计',
-    desc: '涵盖科研绘图、学术与路演 PPT、品牌标志、宣传物料及产品界面视觉规范。',
-    accent: '#A46B33'
+    title: '出版级视觉设计',
+    desc: '科研绘图、投研与答辩 PPT、品牌 VI 与产品 UI，坚持克制的高级美学与可编辑规范。',
+    accent: '#1D1D1F'
   }
 ];
 
 const TEAM_INTRO = {
   summary:
-    '杭州深屿科技有限公司由浙江大学本、硕、博团队创立，汇聚跨学科科研学者、全栈与 AI 算法工程师以及品牌视觉设计师。我们以千卡级 GPU 算力与自研 WIZORA AI 科研家、Floloo 智交所等基础设施为底座，坚持“只陈述有证据支持的能力，交付可继续编辑的真实成果”，已累计服务 26+ 所国内外顶尖高校与科技企业。',
+    '杭州深屿科技有限公司由浙江大学本、硕、博团队创立，是一家以底层算法、原生 AI 系统研发与高标准工程设计立身的技术驱动型公司。我们不做流水线模板外包，坚持“核对已有证据、交付可继续编辑的真实源码与成果”，已累计服务 26+ 所国内外顶尖高校与科技企业。',
   groups: [
     {
       index: '01',
       name: '科研与算法团队',
       en: 'RESEARCH & ALGORITHM',
       membersNote: '浙江大学等顶尖高校硕博为核心',
-      desc: '深耕国自然基金设计、多模态医学与生信算法、复杂版面 OCR 图像复原及商业技术尽调，交付全部可编辑 Word/SVG/代码成稿，而非零散建议。',
-      tags: ['国自然基金', 'AutoResearch', 'OCR与图像处理', '技术尽调']
+      desc: '深耕国自然基金设计、多模态医学与生信算法、复杂版面 OCR 图像复原及商业技术尽调，交付全部可编辑 Word/SVG/代码成稿。',
+      tags: ['国自然基金', '底层算法', 'OCR与图像处理', '技术尽调']
     },
     {
       index: '02',
-      name: '全栈与智能体工程团队',
-      en: 'FULL-STACK & AI AGENT',
-      membersNote: '自研平台架构与 AI 工程团队',
-      desc: '主导研发万智源流（FloLab）、Floloo 智交所、量化回测平台与纸媒数字化软件，擅长微信小程序、Web 系统、Multi-Agent 编排与自定义 Skills 落地。',
-      tags: ['微信小程序', 'Web平台', 'Agent编排', '桌面软件']
+      name: '全栈与原生 AI 工程团队',
+      en: 'FULL-STACK & NATIVE AI',
+      membersNote: '资深系统架构与 AI 工程团队',
+      desc: '专注原生 AI 系统、企业智能化软件、Web 平台与微信小程序/小游戏全栈开发，坚持清晰代码架构与私有化可部署交付。',
+      tags: ['原生AI系统', 'Web平台', '企业智能化', '小程序与小游戏']
     },
     {
       index: '03',
@@ -173,10 +218,8 @@ const CLIENTS = [
 ];
 
 const CONTACT = {
-  // 填入真实商务微信号后，页面将自动开启一键复制功能
   wechat: 'ShenyuTech_BD',
   wechatNote: '添加商务微信，备注“合作咨询”优先响应',
-  // 如已有微信二维码图片，放入 assets/visuals/wechat-qr.png 并取消下行注释即可展示
   qrImage: '',
   website: 'https://flolab.cn',
   websiteDisplay: 'flolab.cn',
@@ -184,7 +227,6 @@ const CONTACT = {
   workHours: '周一至周日 09:00 - 22:00（全年在线响应）',
   locationName: '深屿科技 · 杭州研发中心',
   address: '浙江省杭州市（支持全国线上协同与驻场深度对接）',
-  // 配置真实经纬度后可点击一键唤起微信地图导航
   latitude: 30.2741,
   longitude: 120.1551
 };
@@ -193,6 +235,9 @@ module.exports = {
   BRAND,
   HERO_STATS,
   CORE_MOATS,
+  ABOUT_VISION,
+  SUPPORTED_BUSINESS,
+  PARTNERSHIP_INFO,
   TRUST_HIGHLIGHTS,
   TEAM_INTRO,
   CLIENTS,
