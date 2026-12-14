@@ -53,6 +53,7 @@ function getLocalFallback() {
   return normalizeDataset({
     brand: localBrand.BRAND,
     heroStats: localBrand.HERO_STATS,
+    coreMoats: localBrand.CORE_MOATS,
     trustHighlights: localBrand.TRUST_HIGHLIGHTS,
     teamIntro: localBrand.TEAM_INTRO,
     clients: localBrand.CLIENTS,

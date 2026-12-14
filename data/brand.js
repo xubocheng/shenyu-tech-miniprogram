@@ -6,15 +6,66 @@
 const BRAND = {
   name: '深屿科技',
   enName: 'SHENYU TECH',
-  tagline: '技术的深度，与创作的温度。',
-  heroEyebrow: 'SHENYU TECH · RESEARCH / ENGINEERING / DESIGN',
-  heroTitleLine1: '科研、开发',
-  heroTitleLine2: '与',
-  heroTitleAccent: '设计服务',
-  heroSubtitle: '从科研支持、软件工程到品牌视觉，让专业想法成为清晰可见、经得起验证的成果。',
+  kicker: '深屿科技 · 浙大本硕博创立的 AI 科研与工程团队',
+  tagline: '技术的深度，与创作的温度',
+  heroTitleLine1: 'AI 科研与工程',
+  heroTitleLine2: '全链路交付伙伴',
+  heroSubtitle:
+    '依托千卡级 GPU 算力与自研 WIZORA / Floloo 平台，交付可直接投稿的科研成果、可部署的软件智能体与出版级视觉资产——不止给建议，交付真实可编辑的确定性成果。',
   footerText: '深屿科技 SHENYU TECH · 科研 / 开发 / 设计',
   foundedNote: '深耕科研赋能 · 软件研发 · 品牌设计'
 };
+
+const CORE_MOATS = [
+  {
+    id: 'gpu',
+    icon: '/assets/icons/moat-gpu.png',
+    metric: '千卡级 GPU',
+    title: '自有高性能算力底座',
+    desc: '直接支撑大模型训练、多模态科研计算、生信分析与大规模 OCR 算法调优，无需排队等算力。',
+    featured: true
+  },
+  {
+    id: 'team',
+    icon: '/assets/icons/moat-team.png',
+    metric: '浙大本硕博',
+    title: '跨学科同组攻坚',
+    desc: '科研学者、全栈架构师与顶刊设计师直接对接，彻底消除跨专业沟通断层。',
+    featured: false
+  },
+  {
+    id: 'engine',
+    icon: '/assets/icons/moat-engine.png',
+    metric: '29+ 自研引擎',
+    title: 'WIZORA 科研底座',
+    desc: '自研嵌入 WPS 的 AI 科研家与 AutoResearch 引擎，效率与深度远超通用工具。',
+    featured: false
+  },
+  {
+    id: 'editable',
+    icon: '/assets/icons/moat-editable.png',
+    metric: '100% 可编辑',
+    title: '源文件级真交付',
+    desc: '交付带修订痕迹 Word、EndNote 引用、SVG 矢量科研图与完整源码，拒绝不可修改的扁平图。',
+    featured: false
+  },
+  {
+    id: 'shield',
+    icon: '/assets/icons/moat-shield.png',
+    metric: '清单化验收',
+    title: '证据边界 · 零扯皮',
+    desc: '遵循 Floloo 机制，签约前锁定交付清单与里程碑节点，不夸大、不代填未验证事实。',
+    featured: false
+  },
+  {
+    id: 'verified',
+    icon: '/assets/icons/moat-verified.png',
+    metric: '26+ 标杆客户',
+    title: '高校与产业双验证',
+    desc: '服务浙大、清华、哈佛、中国中检、前方科技、科兴等，1,200+ 真实订单经得起复核。',
+    featured: false
+  }
+];
 
 const HERO_STATS = [
   {
@@ -141,6 +192,7 @@ const CONTACT = {
 module.exports = {
   BRAND,
   HERO_STATS,
+  CORE_MOATS,
   TRUST_HIGHLIGHTS,
   TEAM_INTRO,
   CLIENTS,

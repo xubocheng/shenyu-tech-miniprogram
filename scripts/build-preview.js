@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const rootDir = path.resolve(__dirname, '..');
-const { BRAND, HERO_STATS, TRUST_HIGHLIGHTS, TEAM_INTRO, CLIENTS, CONTACT } = require(path.join(rootDir, 'data/brand.js'));
+const { BRAND, HERO_STATS, CORE_MOATS, TRUST_HIGHLIGHTS, TEAM_INTRO, CLIENTS, CONTACT } = require(path.join(rootDir, 'data/brand.js'));
 const { DOMAINS, SERVICES } = require(path.join(rootDir, 'data/services.js'));
 const { PRODUCTS } = require(path.join(rootDir, 'data/products.js'));
 
@@ -33,10 +33,19 @@ const ASSETS = {
   '/assets/visuals/prod-starbox.jpg': toDataUri('assets/visuals/prod-starbox.jpg'),
   '/assets/visuals/prod-quant.jpg': toDataUri('assets/visuals/prod-quant.jpg'),
   '/assets/visuals/prod-papermedia.jpg': toDataUri('assets/visuals/prod-papermedia.jpg'),
-  '/assets/visuals/about-studio.jpg': toDataUri('assets/visuals/about-studio.jpg')
+  '/assets/visuals/about-studio.jpg': toDataUri('assets/visuals/about-studio.jpg'),
+  '/assets/icons/moat-gpu.png': toDataUri('assets/icons/moat-gpu.png'),
+  '/assets/icons/moat-team.png': toDataUri('assets/icons/moat-team.png'),
+  '/assets/icons/moat-engine.png': toDataUri('assets/icons/moat-engine.png'),
+  '/assets/icons/moat-editable.png': toDataUri('assets/icons/moat-editable.png'),
+  '/assets/icons/moat-shield.png': toDataUri('assets/icons/moat-shield.png'),
+  '/assets/icons/moat-verified.png': toDataUri('assets/icons/moat-verified.png'),
+  '/assets/icons/domain-research.png': toDataUri('assets/icons/domain-research.png'),
+  '/assets/icons/domain-development.png': toDataUri('assets/icons/domain-development.png'),
+  '/assets/icons/domain-design.png': toDataUri('assets/icons/domain-design.png')
 };
 
-const DATA = { BRAND, HERO_STATS, TRUST_HIGHLIGHTS, TEAM_INTRO, CLIENTS, CONTACT, DOMAINS, SERVICES, PRODUCTS, ASSETS };
+const DATA = { BRAND, HERO_STATS, CORE_MOATS, TRUST_HIGHLIGHTS, TEAM_INTRO, CLIENTS, CONTACT, DOMAINS, SERVICES, PRODUCTS, ASSETS };
 
 const html = `<!doctype html>
 <html lang="zh-CN">
@@ -217,10 +226,29 @@ h1, h2, h3, p { margin: 0; }
 .stat-unit { font-size: 13px; font-weight: 600; margin-left: 1px; }
 .stat-lab { margin-top: 6px; font-size: 10.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.section { padding: 20px 20px 0; }
-.section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+.section { padding: 26px 20px 0; }
+.section-head { margin-bottom: 14px; }
 .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
-.section-sub { font-size: 11.5px; color: var(--ink-3); }
+.section-lead { margin-top: 4px; font-size: 12.5px; color: var(--ink-2); }
+
+.moat-hero { background: var(--surface-dark); border-radius: 18px; padding: 20px 19px; color: #F5F5F7; margin-bottom: 10px; }
+.moat-hero-top { display: flex; align-items: center; justify-content: space-between; }
+.moat-icon-lg { width: 30px; height: 30px; object-fit: contain; }
+.moat-hero-metric { font-size: 13px; font-weight: 600; color: #F5F5F7; }
+.moat-hero-title { margin-top: 13px; font-size: 18px; font-weight: 700; color: #fff; }
+.moat-hero-desc { margin-top: 6px; font-size: 12.5px; line-height: 1.7; color: #A1A1A6; }
+
+.moat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.moat-card { background: var(--surface); border-radius: 16px; padding: 16px 14px 15px; display: flex; flex-direction: column; }
+.moat-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.moat-icon { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
+.moat-metric { font-size: 10.5px; font-weight: 600; color: var(--ink-2); text-align: right; }
+.moat-title { margin-top: 12px; font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.moat-desc { margin-top: 5px; font-size: 11px; line-height: 1.65; color: var(--ink-2); }
+
+.domain-title-row { display: flex; align-items: center; gap: 7px; }
+.domain-icon { width: 21px; height: 21px; object-fit: contain; }
+.domain-proof { margin-top: 7px; font-size: 11.5px; font-weight: 600; color: var(--ink); line-height: 1.55; }
 
 .domain-stack { display: flex; flex-direction: column; gap: 12px; }
 .domain-card {
@@ -458,11 +486,13 @@ function contactHtml(heading, subtitle){
 }
 
 function renderHome(){
+  const featuredMoat = (D.CORE_MOATS || []).find(m => m.featured) || D.CORE_MOATS[0];
+  const moats = (D.CORE_MOATS || []).filter(m => !featuredMoat || m.id !== featuredMoat.id);
   return \`<div class="page">
     <section class="hero">
-      <div class="hero-kicker">深屿科技</div>
-      <h1 class="hero-title">科研、开发<br>与设计。</h1>
-      <p class="hero-sub">从学术研究、软件工程到品牌视觉，以克制而精准的工艺，呈现专业价值。</p>
+      <div class="hero-kicker">\${esc(D.BRAND.kicker)}</div>
+      <h1 class="hero-title">\${esc(D.BRAND.heroTitleLine1)}<br>\${esc(D.BRAND.heroTitleLine2)}</h1>
+      <p class="hero-sub">\${esc(D.BRAND.heroSubtitle)}</p>
       <img class="hero-visual" src="\${imgSrc('/assets/visuals/hero-studio.jpg')}" alt="">
       <div class="hero-stats">
         \${D.HERO_STATS.map(s => \`<div class="stat"><div class="stat-val tabular-nums">\${esc(s.value)}<span class="stat-unit">\${esc(s.unit)}</span></div><div class="stat-lab">\${esc(s.label)}</div></div>\`).join('')}
@@ -470,15 +500,32 @@ function renderHome(){
     </section>
 
     <section class="section">
-      <div class="section-head"><div class="section-title">核心板块</div><span class="section-sub tabular-nums">3 大领域 · 19 项服务</span></div>
+      <div class="section-head"><div class="section-title">为什么选择深屿</div><div class="section-lead">外部难觅的算力、自研引擎与确定性交付壁垒</div></div>
+      \${featuredMoat ? \`<div class="moat-hero">
+        <div class="moat-hero-top"><img class="moat-icon-lg" src="\${imgSrc(featuredMoat.icon)}" alt=""><span class="moat-hero-metric tabular-nums">\${esc(featuredMoat.metric)}</span></div>
+        <div class="moat-hero-title">\${esc(featuredMoat.title)}</div>
+        <div class="moat-hero-desc">\${esc(featuredMoat.desc)}</div>
+      </div>\` : ''}
+      <div class="moat-grid">
+        \${moats.map(m => \`<div class="moat-card">
+          <div class="moat-card-top"><img class="moat-icon" src="\${imgSrc(m.icon)}" alt=""><span class="moat-metric tabular-nums">\${esc(m.metric)}</span></div>
+          <div class="moat-title">\${esc(m.title)}</div>
+          <div class="moat-desc">\${esc(m.desc)}</div>
+        </div>\`).join('')}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div class="section-title">三大核心板块</div><div class="section-lead">覆盖科研、工程与设计 19 项可编辑交付服务</div></div>
       <div class="domain-stack">
         \${D.DOMAINS.map(d => {
           const count = D.SERVICES.filter(s => s.domain === d.key).length;
           return \`<button class="domain-card" onclick="go('domain/\${d.key}')">
             <img class="domain-cover" src="\${imgSrc(d.coverImage)}" alt="">
             <div class="domain-inner">
-              <div class="domain-top"><span class="domain-name">\${esc(d.name)}</span><span class="domain-count tabular-nums">\${count} 项</span></div>
+              <div class="domain-top"><div class="domain-title-row"><img class="domain-icon" src="\${imgSrc(d.icon)}" alt=""><span class="domain-name">\${esc(d.name)}</span></div><span class="domain-count tabular-nums">\${count} 项细分</span></div>
               <div class="domain-desc">\${esc(d.subtitle)}</div>
+              \${d.deliverableProof ? \`<div class="domain-proof">\${esc(d.deliverableProof)}</div>\` : ''}
               <div class="domain-foot"><span class="domain-tagline">\${esc(d.tagline)}</span><span class="domain-link">查看全部 ›</span></div>
             </div>
           </button>\`;
@@ -490,9 +537,9 @@ function renderHome(){
       <button class="pro-card" onclick="go('products')">
         <img class="pro-cover" src="\${imgSrc('/assets/visuals/prod-flolab.jpg')}" alt="">
         <div class="pro-inner">
-          <div class="pro-kicker">自研产品</div>
-          <div class="pro-title">从工具到平台，<br>皆为自研打磨。</div>
-          <div class="pro-desc">FloLab、Floloo、星小匣、深屿量化平台与全生命周期纸媒处理软件。</div>
+          <div class="pro-kicker">自研产品矩阵</div>
+          <div class="pro-title">从工具到平台，<br>皆为自研打磨</div>
+          <div class="pro-desc">FloLab · 万智源流、Floloo · 智交所、星小匣、深屿量化平台与全生命周期纸媒处理软件。</div>
           <div class="pro-link">探索全部产品 ›</div>
         </div>
       </button>
@@ -501,8 +548,8 @@ function renderHome(){
     <section class="section">
       <button class="trust-row" onclick="go('about')">
         <div class="trust-title">服务 \${D.CLIENTS.length}+ 所顶尖高校与科技企业</div>
-        <div class="trust-sub">浙江大学、清华大学、哈佛大学、中国中检、前方科技等</div>
-        <div class="trust-link">关于我们 ›</div>
+        <div class="trust-sub">浙江大学、清华大学、复旦大学、哈佛大学、剑桥大学、中国中检、前方科技、科兴等</div>
+        <div class="trust-link">了解团队与联系我们 ›</div>
       </button>
     </section>
 

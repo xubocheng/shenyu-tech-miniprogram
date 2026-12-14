@@ -1,11 +1,14 @@
 <view class="home-page">
   <nav-bar brandMode="{{true}}" theme="light" />
 
-  <!-- 极致留白排版 Hero -->
+  <!-- 品牌定位 Hero -->
   <view class="hero">
-    <text class="hero-kicker">深屿科技</text>
-    <text class="hero-title">科研、开发\n与设计。</text>
-    <text class="hero-sub">从学术研究、软件工程到品牌视觉，以克制而精准的工艺，呈现专业价值。</text>
+    <text class="hero-kicker">{{brand.kicker || '深屿科技 · 浙大本硕博创立的 AI 科研与工程团队'}}</text>
+    <view class="hero-title">
+      <text class="hero-title-line">{{brand.heroTitleLine1 || 'AI 科研与工程'}}</text>
+      <text class="hero-title-line">{{brand.heroTitleLine2 || '全链路交付伙伴'}}</text>
+    </view>
+    <text class="hero-sub">{{brand.heroSubtitle}}</text>
 
     <image class="hero-visual" src="/assets/visuals/hero-studio.jpg" mode="aspectFill" />
 
@@ -20,11 +23,45 @@
     </view>
   </view>
 
+  <!-- 核心能力与壁垒图标矩阵 -->
+  <view class="section">
+    <view class="section-head">
+      <view>
+        <text class="section-title">为什么选择深屿</text>
+        <text class="section-lead">外部难觅的算力、自研引擎与确定性交付壁垒</text>
+      </view>
+    </view>
+
+    <!-- 旗舰黑卡壁垒：千卡级 GPU 算力 -->
+    <view class="moat-hero" wx:if="{{featuredMoat}}">
+      <view class="moat-hero-top">
+        <image class="moat-icon-lg" src="{{featuredMoat.icon}}" mode="aspectFit" />
+        <text class="moat-hero-metric tabular-nums">{{featuredMoat.metric}}</text>
+      </view>
+      <text class="moat-hero-title">{{featuredMoat.title}}</text>
+      <text class="moat-hero-desc">{{featuredMoat.desc}}</text>
+    </view>
+
+    <!-- 图标矩阵网格 -->
+    <view class="moat-grid">
+      <view class="moat-card" wx:for="{{moats}}" wx:key="id">
+        <view class="moat-card-top">
+          <image class="moat-icon" src="{{item.icon}}" mode="aspectFit" />
+          <text class="moat-metric tabular-nums">{{item.metric}}</text>
+        </view>
+        <text class="moat-title">{{item.title}}</text>
+        <text class="moat-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
   <!-- 三大核心技术板块 -->
   <view class="section">
     <view class="section-head">
-      <text class="section-title">核心板块</text>
-      <text class="section-sub tabular-nums">3 大领域 · 19 项服务</text>
+      <view>
+        <text class="section-title">三大核心板块</text>
+        <text class="section-lead">覆盖科研、工程与设计 19 项可编辑交付服务</text>
+      </view>
     </view>
 
     <view class="domain-stack">
@@ -39,10 +76,14 @@
         <image class="domain-cover" src="{{item.coverImage}}" mode="aspectFill" />
         <view class="domain-inner">
           <view class="domain-top">
-            <text class="domain-name">{{item.name}}</text>
-            <text class="domain-count tabular-nums">{{item.count}} 项</text>
+            <view class="domain-title-row">
+              <image wx:if="{{item.icon}}" class="domain-icon" src="{{item.icon}}" mode="aspectFit" />
+              <text class="domain-name">{{item.name}}</text>
+            </view>
+            <text class="domain-count tabular-nums">{{item.count}} 项细分</text>
           </view>
           <text class="domain-desc">{{item.subtitle}}</text>
+          <text wx:if="{{item.deliverableProof}}" class="domain-proof">{{item.deliverableProof}}</text>
           <view class="domain-foot">
             <text class="domain-tagline">{{item.tagline}}</text>
             <text class="domain-link">查看全部 ›</text>
@@ -57,9 +98,9 @@
     <view class="pro-card tap-feedback" bindtap="onGoProducts" hover-class="tap-hover">
       <image class="pro-cover" src="/assets/visuals/prod-flolab.jpg" mode="aspectFill" />
       <view class="pro-inner">
-        <text class="pro-kicker">自研产品</text>
-        <text class="pro-title">从工具到平台，\n皆为自研打磨。</text>
-        <text class="pro-desc">FloLab、Floloo、星小匣、深屿量化平台与全生命周期纸媒处理软件。</text>
+        <text class="pro-kicker">自研产品矩阵</text>
+        <text class="pro-title">从工具到平台，\n皆为自研打磨</text>
+        <text class="pro-desc">FloLab · 万智源流、Floloo · 智交所、星小匣、深屿量化平台与全生命周期纸媒处理软件。</text>
         <text class="pro-link">探索全部产品 ›</text>
       </view>
     </view>
@@ -70,9 +111,9 @@
     <view class="trust-row tap-feedback" bindtap="onGoAbout" hover-class="tap-hover">
       <view class="trust-copy">
         <text class="trust-title">服务 {{clientCount}}+ 所顶尖高校与科技企业</text>
-        <text class="trust-sub">浙江大学、清华大学、哈佛大学、中国中检、前方科技等</text>
+        <text class="trust-sub">浙江大学、清华大学、复旦大学、哈佛大学、剑桥大学、中国中检、前方科技、科兴等</text>
       </view>
-      <text class="trust-link">关于我们 ›</text>
+      <text class="trust-link">了解团队与联系我们 ›</text>
     </view>
   </view>
 

@@ -4,6 +4,8 @@ Page({
   data: {
     brand: {},
     heroStats: [],
+    featuredMoat: null,
+    moats: [],
     domains: [],
     featuredProducts: [],
     clientCount: 0,
@@ -30,6 +32,10 @@ Page({
   },
 
   applyData(data) {
+    const allMoats = data.coreMoats || [];
+    const featuredMoat = allMoats.find((m) => m.featured) || allMoats[0] || null;
+    const moats = allMoats.filter((m) => !featuredMoat || m.id !== featuredMoat.id);
+
     const domainsWithCount = (data.domains || []).map((d) => {
       const items = (data.services || []).filter((s) => s.domain === d.key);
       return {
@@ -43,6 +49,8 @@ Page({
     this.setData({
       brand: data.brand || {},
       heroStats: data.heroStats || [],
+      featuredMoat,
+      moats,
       domains: domainsWithCount,
       featuredProducts: (data.products || []).slice(0, 3),
       clientCount: clients.length,
@@ -70,7 +78,7 @@ Page({
 
   onShareAppMessage() {
     return {
-      title: '深屿科技｜科研赋能 · 软件开发 · 品牌设计',
+      title: '深屿科技｜AI 科研与工程全链路交付伙伴',
       path: '/pages/home/home'
     };
   }

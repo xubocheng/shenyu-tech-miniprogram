@@ -16,7 +16,7 @@ with sync_playwright() as p:
     phone = page.locator('.phone')
     phone.screenshot(path='docs/screenshots/01-home.png')
 
-    page.evaluate("document.getElementById('viewport').scrollTop = 440")
+    page.evaluate("document.getElementById('viewport').scrollTop = 520")
     page.wait_for_timeout(250)
     phone.screenshot(path='docs/screenshots/02-home-domains.png')
 

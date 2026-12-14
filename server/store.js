@@ -17,6 +17,7 @@ function buildSeedData() {
     updatedAt: new Date().toISOString(),
     brand: brandMod.BRAND,
     heroStats: brandMod.HERO_STATS,
+    coreMoats: brandMod.CORE_MOATS,
     trustHighlights: brandMod.TRUST_HIGHLIGHTS,
     teamIntro: brandMod.TEAM_INTRO,
     clients: brandMod.CLIENTS,

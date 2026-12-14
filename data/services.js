@@ -16,7 +16,9 @@ const DOMAINS = [
     tint: '#EDF3FC',
     borderTint: '#D6E4FA',
     badgeText: '8 项细分服务',
+    icon: '/assets/icons/domain-research.png',
     coverImage: '/assets/visuals/domain-research.jpg',
+    deliverableProof: '交付可编辑 Word / SVG 矢量图 / EndNote 引用与复现代码',
     highlights: ['论文润色排版', '基金申报辅助', '科研绘图', '算法与数据']
   },
   {
@@ -31,7 +33,9 @@ const DOMAINS = [
     tint: '#E9F4F5',
     borderTint: '#CBE4E7',
     badgeText: '4 项细分服务',
+    icon: '/assets/icons/domain-development.png',
     coverImage: '/assets/visuals/domain-development.jpg',
+    deliverableProof: '源码 100% 归属 · 清单化里程碑验收 · 支持私有部署',
     highlights: ['小程序定制', '品牌网站搭建', 'Agent智能体', '自定义Skills']
   },
   {
@@ -46,7 +50,9 @@ const DOMAINS = [
     tint: '#F8F1E8',
     borderTint: '#EBD9C3',
     badgeText: '7 项细分服务',
+    icon: '/assets/icons/domain-design.png',
     coverImage: '/assets/visuals/domain-design.jpg',
+    deliverableProof: '出版级与商业级双轨标准 · 原生矢量与设计系统全量交付',
     highlights: ['UI界面设计', '品牌Logo/宣传册', '路演与大创PPT', '产品设计']
   }
 ];
