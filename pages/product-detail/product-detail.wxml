@@ -7,6 +7,8 @@
     <text class="pd-name">{{product.name}}</text>
     <text class="pd-tagline">{{product.tagline}}</text>
 
+    <image class="pd-cover" src="{{product.coverImage}}" mode="aspectFill" />
+
     <view class="pd-cta-row">
       <view
         wx:if="{{product.linkType === 'miniprogram'}}"

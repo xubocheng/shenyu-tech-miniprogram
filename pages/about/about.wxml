@@ -5,6 +5,7 @@
   <view class="about-head">
     <text class="about-kicker">深屿科技</text>
     <text class="about-title">技术的深度，\n与创作的温度。</text>
+    <image class="about-cover" src="/assets/visuals/about-studio.jpg" mode="aspectFill" />
     <text class="about-prose">{{team.summary}}</text>
   </view>
 

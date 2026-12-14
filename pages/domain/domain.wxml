@@ -20,6 +20,7 @@
   <view class="domain-head">
     <text class="domain-title">{{domain.name}}</text>
     <text class="domain-sub">{{domain.subtitle}}</text>
+    <image class="domain-banner" src="{{domain.coverImage}}" mode="aspectFill" />
   </view>
 
   <!-- 细分小模块网格 -->

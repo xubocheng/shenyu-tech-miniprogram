@@ -33,6 +33,15 @@
   color: #6E6E73;
 }
 
+.pd-cover {
+  width: 100%;
+  height: 360rpx;
+  margin-top: 34rpx;
+  border-radius: 32rpx;
+  display: block;
+  background: #F5F5F7;
+}
+
 .pd-cta-row {
   margin-top: 32rpx;
   display: flex;

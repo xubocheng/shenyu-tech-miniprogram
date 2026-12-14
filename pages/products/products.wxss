@@ -68,8 +68,18 @@
 .product-card {
   background: #F5F5F7;
   border-radius: 36rpx;
-  padding: 42rpx 38rpx 38rpx;
+  overflow: hidden;
   color: #1D1D1F;
+}
+
+.product-cover {
+  width: 100%;
+  height: 340rpx;
+  display: block;
+}
+
+.product-inner {
+  padding: 36rpx 38rpx 38rpx;
 }
 
 .product-card.is-dark {

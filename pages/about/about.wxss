@@ -25,6 +25,15 @@
   color: #1D1D1F;
 }
 
+.about-cover {
+  width: 100%;
+  height: 360rpx;
+  margin-top: 36rpx;
+  border-radius: 32rpx;
+  display: block;
+  background: #F5F5F7;
+}
+
 .about-prose {
   display: block;
   margin-top: 30rpx;

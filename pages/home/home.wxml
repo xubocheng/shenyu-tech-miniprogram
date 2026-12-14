@@ -7,6 +7,8 @@
     <text class="hero-title">科研、开发\n与设计。</text>
     <text class="hero-sub">从学术研究、软件工程到品牌视觉，以克制而精准的工艺，呈现专业价值。</text>
 
+    <image class="hero-visual" src="/assets/visuals/hero-studio.jpg" mode="aspectFill" />
+
     <view class="hero-stats">
       <view class="stat" wx:for="{{heroStats}}" wx:key="label">
         <view class="stat-val tabular-nums">
@@ -34,14 +36,17 @@
         bindtap="onOpenDomain"
         hover-class="tap-hover"
       >
-        <view class="domain-top">
-          <text class="domain-name">{{item.name}}</text>
-          <text class="domain-count tabular-nums">{{item.count}} 项</text>
-        </view>
-        <text class="domain-desc">{{item.subtitle}}</text>
-        <view class="domain-foot">
-          <text class="domain-tagline">{{item.tagline}}</text>
-          <text class="domain-link">查看全部 ›</text>
+        <image class="domain-cover" src="{{item.coverImage}}" mode="aspectFill" />
+        <view class="domain-inner">
+          <view class="domain-top">
+            <text class="domain-name">{{item.name}}</text>
+            <text class="domain-count tabular-nums">{{item.count}} 项</text>
+          </view>
+          <text class="domain-desc">{{item.subtitle}}</text>
+          <view class="domain-foot">
+            <text class="domain-tagline">{{item.tagline}}</text>
+            <text class="domain-link">查看全部 ›</text>
+          </view>
         </view>
       </view>
     </view>
@@ -50,10 +55,13 @@
   <!-- 自研产品 Pro 黑色展示卡 -->
   <view class="section">
     <view class="pro-card tap-feedback" bindtap="onGoProducts" hover-class="tap-hover">
-      <text class="pro-kicker">自研产品</text>
-      <text class="pro-title">从工具到平台，\n皆为自研打磨。</text>
-      <text class="pro-desc">FloLab、Floloo、星小匣、深屿量化平台与全生命周期纸媒处理软件。</text>
-      <text class="pro-link">探索全部产品 ›</text>
+      <image class="pro-cover" src="/assets/visuals/prod-flolab.jpg" mode="aspectFill" />
+      <view class="pro-inner">
+        <text class="pro-kicker">自研产品</text>
+        <text class="pro-title">从工具到平台，\n皆为自研打磨。</text>
+        <text class="pro-desc">FloLab、Floloo、星小匣、深屿量化平台与全生命周期纸媒处理软件。</text>
+        <text class="pro-link">探索全部产品 ›</text>
+      </view>
     </view>
   </view>
 

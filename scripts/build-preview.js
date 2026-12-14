@@ -12,7 +12,9 @@ const { PRODUCTS } = require(path.join(rootDir, 'data/products.js'));
 
 function toDataUri(relPath) {
   const full = path.join(rootDir, relPath);
-  return 'data:image/png;base64,' + fs.readFileSync(full).toString('base64');
+  const ext = path.extname(relPath).toLowerCase();
+  const mime = ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : 'image/png';
+  return `data:${mime};base64,` + fs.readFileSync(full).toString('base64');
 }
 
 const ASSETS = {
@@ -21,7 +23,17 @@ const ASSETS = {
   tabProducts: toDataUri('assets/icons/tab-products.png'),
   tabProductsActive: toDataUri('assets/icons/tab-products-active.png'),
   tabAbout: toDataUri('assets/icons/tab-about.png'),
-  tabAboutActive: toDataUri('assets/icons/tab-about-active.png')
+  tabAboutActive: toDataUri('assets/icons/tab-about-active.png'),
+  '/assets/visuals/hero-studio.jpg': toDataUri('assets/visuals/hero-studio.jpg'),
+  '/assets/visuals/domain-research.jpg': toDataUri('assets/visuals/domain-research.jpg'),
+  '/assets/visuals/domain-development.jpg': toDataUri('assets/visuals/domain-development.jpg'),
+  '/assets/visuals/domain-design.jpg': toDataUri('assets/visuals/domain-design.jpg'),
+  '/assets/visuals/prod-flolab.jpg': toDataUri('assets/visuals/prod-flolab.jpg'),
+  '/assets/visuals/prod-floloo.jpg': toDataUri('assets/visuals/prod-floloo.jpg'),
+  '/assets/visuals/prod-starbox.jpg': toDataUri('assets/visuals/prod-starbox.jpg'),
+  '/assets/visuals/prod-quant.jpg': toDataUri('assets/visuals/prod-quant.jpg'),
+  '/assets/visuals/prod-papermedia.jpg': toDataUri('assets/visuals/prod-papermedia.jpg'),
+  '/assets/visuals/about-studio.jpg': toDataUri('assets/visuals/about-studio.jpg')
 };
 
 const DATA = { BRAND, HERO_STATS, TRUST_HIGHLIGHTS, TEAM_INTRO, CLIENTS, CONTACT, DOMAINS, SERVICES, PRODUCTS, ASSETS };
@@ -194,8 +206,9 @@ h1, h2, h3, p { margin: 0; }
 .hero-kicker { font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .hero-title { margin-top: 8px; font-size: 38px; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); }
 .hero-sub { margin-top: 14px; font-size: 14.5px; line-height: 1.65; color: var(--ink-2); }
+.hero-visual { width: 100%; height: 184px; margin-top: 20px; border-radius: 18px; display: block; object-fit: cover; background: var(--surface); }
 .hero-stats {
-  margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--hairline);
+  margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--hairline);
   display: flex;
 }
 .stat { flex: 1; min-width: 0; }
@@ -211,9 +224,11 @@ h1, h2, h3, p { margin: 0; }
 
 .domain-stack { display: flex; flex-direction: column; gap: 12px; }
 .domain-card {
-  background: var(--surface); border-radius: 18px; padding: 20px 19px 17px;
+  background: var(--surface); border-radius: 18px; overflow: hidden;
   text-align: left; width: 100%; transition: opacity .15s;
 }
+.domain-cover { width: 100%; height: 162px; display: block; object-fit: cover; }
+.domain-inner { padding: 18px 19px 17px; }
 .domain-card:hover { opacity: .88; }
 .domain-top { display: flex; align-items: baseline; justify-content: space-between; }
 .domain-name { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
@@ -227,9 +242,11 @@ h1, h2, h3, p { margin: 0; }
 .domain-link { font-size: 12.5px; font-weight: 500; color: var(--blue); flex-shrink: 0; }
 
 .pro-card {
-  background: var(--surface-dark); border-radius: 18px; padding: 24px 20px 22px;
+  background: var(--surface-dark); border-radius: 18px; overflow: hidden;
   color: #F5F5F7; text-align: left; width: 100%; transition: opacity .15s;
 }
+.pro-cover { width: 100%; height: 170px; display: block; object-fit: cover; }
+.pro-inner { padding: 20px 20px 22px; }
 .pro-card:hover { opacity: .94; }
 .pro-kicker { font-size: 11.5px; font-weight: 600; color: #A1A1A6; }
 .pro-title { margin-top: 7px; font-size: 24px; font-weight: 700; line-height: 1.22; letter-spacing: -0.02em; color: #fff; }
@@ -258,6 +275,7 @@ h1, h2, h3, p { margin: 0; }
 .domain-head { padding: 18px 20px 18px; }
 .domain-title { font-size: 28px; font-weight: 700; letter-spacing: -0.025em; }
 .domain-sub { margin-top: 8px; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+.domain-banner { width: 100%; height: 164px; margin-top: 16px; border-radius: 16px; display: block; object-fit: cover; background: var(--surface); }
 .modules-wrap { padding: 4px 20px 0; }
 .modules-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .module-card {
@@ -282,6 +300,9 @@ h1, h2, h3, p { margin: 0; }
 .group-label { display: block; margin-top: 18px; margin-bottom: 6px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
 .hairline-row { padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 13px; }
 .surface-card { background: var(--surface); border-radius: 16px; padding: 18px 17px; }
+.case-media-card { padding: 0; overflow: hidden; }
+.case-cover { width: 100%; height: 160px; display: block; object-fit: cover; }
+.case-inner { padding: 17px 17px 18px; }
 .card-kicker { font-size: 11px; font-weight: 600; color: var(--ink-3); }
 .card-title { margin-top: 5px; font-size: 16px; font-weight: 600; line-height: 1.4; }
 .card-copy { margin-top: 7px; font-size: 12.5px; line-height: 1.75; color: var(--ink-2); }
@@ -304,7 +325,9 @@ h1, h2, h3, p { margin: 0; }
 .catalog-sub { margin-top: 8px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
 .catalog-body { padding: 6px 20px 0; }
 .product-list { display: flex; flex-direction: column; gap: 14px; }
-.product-card { background: var(--surface); border-radius: 18px; padding: 21px 19px 19px; color: var(--ink); text-align: left; }
+.product-card { background: var(--surface); border-radius: 18px; overflow: hidden; color: var(--ink); text-align: left; }
+.product-cover { width: 100%; height: 172px; display: block; object-fit: cover; }
+.product-inner { padding: 18px 19px 19px; }
 .product-card.is-dark { background: var(--surface-dark); color: #F5F5F7; }
 .card-meta-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-2); font-weight: 600; }
 .product-card.is-dark .card-meta-row { color: #A1A1A6; }
@@ -329,6 +352,7 @@ h1, h2, h3, p { margin: 0; }
 /* ==================== 关于我们 ==================== */
 .about-head { padding: 24px 22px 22px; border-bottom: 1px solid var(--hairline); }
 .about-title { margin-top: 8px; font-size: 32px; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
+.about-cover { width: 100%; height: 182px; margin-top: 18px; border-radius: 16px; display: block; object-fit: cover; background: var(--surface); }
 .about-prose { margin-top: 15px; font-size: 13.5px; line-height: 1.85; color: #424245; text-align: justify; }
 .team-card { background: var(--surface); border-radius: 16px; padding: 18px 17px; margin-bottom: 10px; }
 .client-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--hairline); border-left: 1px solid var(--hairline); }
@@ -401,6 +425,7 @@ const D = ${JSON.stringify(DATA)};
 let current = 'home', historyStack = [], productFilter = 'all', toastTimer;
 
 function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function imgSrc(p){ return D.ASSETS[p] || p; }
 function showToast(msg){
   const el = document.getElementById('toast');
   clearTimeout(toastTimer);
@@ -438,6 +463,7 @@ function renderHome(){
       <div class="hero-kicker">深屿科技</div>
       <h1 class="hero-title">科研、开发<br>与设计。</h1>
       <p class="hero-sub">从学术研究、软件工程到品牌视觉，以克制而精准的工艺，呈现专业价值。</p>
+      <img class="hero-visual" src="\${imgSrc('/assets/visuals/hero-studio.jpg')}" alt="">
       <div class="hero-stats">
         \${D.HERO_STATS.map(s => \`<div class="stat"><div class="stat-val tabular-nums">\${esc(s.value)}<span class="stat-unit">\${esc(s.unit)}</span></div><div class="stat-lab">\${esc(s.label)}</div></div>\`).join('')}
       </div>
@@ -449,9 +475,12 @@ function renderHome(){
         \${D.DOMAINS.map(d => {
           const count = D.SERVICES.filter(s => s.domain === d.key).length;
           return \`<button class="domain-card" onclick="go('domain/\${d.key}')">
-            <div class="domain-top"><span class="domain-name">\${esc(d.name)}</span><span class="domain-count tabular-nums">\${count} 项</span></div>
-            <div class="domain-desc">\${esc(d.subtitle)}</div>
-            <div class="domain-foot"><span class="domain-tagline">\${esc(d.tagline)}</span><span class="domain-link">查看全部 ›</span></div>
+            <img class="domain-cover" src="\${imgSrc(d.coverImage)}" alt="">
+            <div class="domain-inner">
+              <div class="domain-top"><span class="domain-name">\${esc(d.name)}</span><span class="domain-count tabular-nums">\${count} 项</span></div>
+              <div class="domain-desc">\${esc(d.subtitle)}</div>
+              <div class="domain-foot"><span class="domain-tagline">\${esc(d.tagline)}</span><span class="domain-link">查看全部 ›</span></div>
+            </div>
           </button>\`;
         }).join('')}
       </div>
@@ -459,10 +488,13 @@ function renderHome(){
 
     <section class="section">
       <button class="pro-card" onclick="go('products')">
-        <div class="pro-kicker">自研产品</div>
-        <div class="pro-title">从工具到平台，<br>皆为自研打磨。</div>
-        <div class="pro-desc">FloLab、Floloo、星小匣、深屿量化平台与全生命周期纸媒处理软件。</div>
-        <div class="pro-link">探索全部产品 ›</div>
+        <img class="pro-cover" src="\${imgSrc('/assets/visuals/prod-flolab.jpg')}" alt="">
+        <div class="pro-inner">
+          <div class="pro-kicker">自研产品</div>
+          <div class="pro-title">从工具到平台，<br>皆为自研打磨。</div>
+          <div class="pro-desc">FloLab、Floloo、星小匣、深屿量化平台与全生命周期纸媒处理软件。</div>
+          <div class="pro-link">探索全部产品 ›</div>
+        </div>
       </button>
     </section>
 
@@ -488,6 +520,7 @@ function renderDomain(key){
     <div class="domain-head">
       <div class="domain-title">\${esc(d.name)}</div>
       <div class="domain-sub">\${esc(d.subtitle)}</div>
+      <img class="domain-banner" src="\${imgSrc(d.coverImage)}" alt="">
     </div>
     <div class="modules-wrap">
       <div class="modules-grid">
@@ -522,11 +555,14 @@ function renderService(id){
       </div>
       <div class="sec">
         <div class="sec-title">代表案例</div>
-        \${s.cases.map(c => \`<div class="surface-card">
-          <div class="card-kicker">\${esc(c.tag)}</div>
-          <div class="card-title">\${esc(c.title)}</div>
-          <div class="card-copy">\${esc(c.summary)}</div>
-          <div class="card-metrics">\${c.metrics.map(m => \`<div>\${esc(m)}</div>\`).join('')}</div>
+        \${s.cases.map(c => \`<div class="surface-card case-media-card">
+          <img class="case-cover" src="\${imgSrc(c.image || d.coverImage)}" alt="">
+          <div class="case-inner">
+            <div class="card-kicker">\${esc(c.tag)}</div>
+            <div class="card-title">\${esc(c.title)}</div>
+            <div class="card-copy">\${esc(c.summary)}</div>
+            <div class="card-metrics">\${c.metrics.map(m => \`<div>\${esc(m)}</div>\`).join('')}</div>
+          </div>
         </div>\`).join('')}
         <button class="link-note" onclick="copyText('\${esc(D.CONTACT.wechat)}','已复制微信号')">联系顾问获取完整脱敏案例 ›</button>
       </div>
@@ -570,19 +606,22 @@ function renderProducts(){
     </div></div>
     <div class="catalog-body">
       <div class="product-list">
-        \${list.map((p, idx) => \`<div class="product-card \${idx===0 && productFilter==='all' ? 'is-dark' : ''}" onclick="go('product/\${p.id}')">
-          <div class="card-meta-row"><span>\${esc(p.linkBadge)}</span><span>\${esc(p.statusText)}</span></div>
-          <div class="product-name">\${esc(p.name)}</div>
-          <div class="product-tagline">\${esc(p.tagline)}</div>
-          <div class="product-summary">\${esc(p.summary)}</div>
-          <div class="product-metrics">\${p.metrics.map(m => \`<div class="p-metric"><div class="p-metric-val tabular-nums">\${esc(m.value)}</div><div class="p-metric-lab">\${esc(m.label)}</div></div>\`).join('')}</div>
-          <div class="product-actions">
-            \${p.linkType === 'miniprogram'
-              ? \`<button class="btn-primary" onclick="event.stopPropagation();showToast('微信端配置 AppID 后将一键直达 \${esc(p.name)}')">打开小程序</button>
-                 <button class="btn-link" onclick="event.stopPropagation();go('product/\${p.id}')">了解更多 ›</button>\`
-              : \`<button class="btn-primary" onclick="event.stopPropagation();go('product/\${p.id}')">查看说明</button>
-                 <button class="btn-link" onclick="event.stopPropagation();\${p.websiteUrl ? "copyText('"+esc(p.websiteUrl)+"','官网链接已复制')" : "go('product/"+p.id+"')"}">\${p.websiteUrl ? '复制网址 ›' : '架构与演示 ›'}</button>\`
-            }
+        \${list.map(p => \`<div class="product-card \${p.darkTheme ? 'is-dark' : ''}" onclick="go('product/\${p.id}')">
+          <img class="product-cover" src="\${imgSrc(p.coverImage)}" alt="">
+          <div class="product-inner">
+            <div class="card-meta-row"><span>\${esc(p.linkBadge)}</span><span>\${esc(p.statusText)}</span></div>
+            <div class="product-name">\${esc(p.name)}</div>
+            <div class="product-tagline">\${esc(p.tagline)}</div>
+            <div class="product-summary">\${esc(p.summary)}</div>
+            <div class="product-metrics">\${p.metrics.map(m => \`<div class="p-metric"><div class="p-metric-val tabular-nums">\${esc(m.value)}</div><div class="p-metric-lab">\${esc(m.label)}</div></div>\`).join('')}</div>
+            <div class="product-actions">
+              \${p.linkType === 'miniprogram'
+                ? \`<button class="btn-primary" onclick="event.stopPropagation();showToast('微信端配置 AppID 后将一键直达 \${esc(p.name)}')">打开小程序</button>
+                   <button class="btn-link" onclick="event.stopPropagation();go('product/\${p.id}')">了解更多 ›</button>\`
+                : \`<button class="btn-primary" onclick="event.stopPropagation();go('product/\${p.id}')">查看说明</button>
+                   <button class="btn-link" onclick="event.stopPropagation();\${p.websiteUrl ? "copyText('"+esc(p.websiteUrl)+"','官网链接已复制')" : "go('product/"+p.id+"')"}">\${p.websiteUrl ? '复制网址 ›' : '架构与演示 ›'}</button>\`
+              }
+            </div>
           </div>
         </div>\`).join('')}
       </div>
@@ -598,6 +637,7 @@ function renderProductDetail(id){
       <div class="detail-cat">\${esc(p.linkBadge)} · \${esc(p.statusText)}</div>
       <div class="detail-title">\${esc(p.name)}</div>
       <div class="detail-lead">\${esc(p.tagline)}</div>
+      <img class="about-cover" src="\${imgSrc(p.coverImage)}" alt="">
       <div class="product-actions" style="margin-top:16px">
         \${p.linkType==='miniprogram' ? \`<button class="btn-primary" onclick="showToast('微信端将调用 wx.navigateToMiniProgram 跳转')">\${esc(p.ctaLabel)}</button>\` : ''}
         \${p.websiteUrl ? \`<button class="btn-link" onclick="copyText('\${esc(p.websiteUrl)}','官网地址已复制')">复制官网链接 ›</button>\` : ''}
@@ -628,6 +668,7 @@ function renderAbout(){
     <div class="about-head">
       <div class="hero-kicker">深屿科技</div>
       <h1 class="about-title">技术的深度，<br>与创作的温度。</h1>
+      <img class="about-cover" src="\${imgSrc('/assets/visuals/about-studio.jpg')}" alt="">
       <p class="about-prose">\${esc(D.TEAM_INTRO.summary)}</p>
     </div>
     <div class="detail-body">

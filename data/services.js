@@ -16,6 +16,7 @@ const DOMAINS = [
     tint: '#EDF3FC',
     borderTint: '#D6E4FA',
     badgeText: '8 项细分服务',
+    coverImage: '/assets/visuals/domain-research.jpg',
     highlights: ['论文润色排版', '基金申报辅助', '科研绘图', '算法与数据']
   },
   {
@@ -30,6 +31,7 @@ const DOMAINS = [
     tint: '#E9F4F5',
     borderTint: '#CBE4E7',
     badgeText: '4 项细分服务',
+    coverImage: '/assets/visuals/domain-development.jpg',
     highlights: ['小程序定制', '品牌网站搭建', 'Agent智能体', '自定义Skills']
   },
   {
@@ -44,6 +46,7 @@ const DOMAINS = [
     tint: '#F8F1E8',
     borderTint: '#EBD9C3',
     badgeText: '7 项细分服务',
+    coverImage: '/assets/visuals/domain-design.jpg',
     highlights: ['UI界面设计', '品牌Logo/宣传册', '路演与大创PPT', '产品设计']
   }
 ];

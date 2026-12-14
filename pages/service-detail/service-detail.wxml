@@ -25,21 +25,22 @@
     <!-- 代表案例 -->
     <view class="sec">
       <text class="sec-title">代表案例</text>
-      <view class="surface-card" wx:for="{{service.cases}}" wx:key="title">
-        <text class="card-kicker">{{item.tag}}</text>
-        <text class="card-title">{{item.title}}</text>
-        <text class="card-copy">{{item.summary}}</text>
-        <view class="card-metrics" wx:if="{{item.metrics && item.metrics.length}}">
-          <text class="card-metric" wx:for="{{item.metrics}}" wx:for-item="m" wx:key="*this">{{m}}</text>
-        </view>
+      <view class="surface-card case-media-card" wx:for="{{service.cases}}" wx:key="title">
         <image
-          wx:if="{{item.image}}"
-          class="case-img"
-          src="{{item.image}}"
-          mode="widthFix"
-          data-url="{{item.image}}"
+          class="case-cover"
+          src="{{item.image || domain.coverImage}}"
+          mode="aspectFill"
+          data-url="{{item.image || domain.coverImage}}"
           bindtap="onPreviewCaseImage"
         />
+        <view class="case-inner">
+          <text class="card-kicker">{{item.tag}}</text>
+          <text class="card-title">{{item.title}}</text>
+          <text class="card-copy">{{item.summary}}</text>
+          <view class="card-metrics" wx:if="{{item.metrics && item.metrics.length}}">
+            <text class="card-metric" wx:for="{{item.metrics}}" wx:for-item="m" wx:key="*this">{{m}}</text>
+          </view>
+        </view>
       </view>
       <text class="link-note" bindtap="onQuickConsult">联系顾问获取完整脱敏案例 ›</text>
     </view>

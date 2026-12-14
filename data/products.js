@@ -28,6 +28,8 @@ const PRODUCTS = [
     accentTint: '#EDF3FC',
     heroGradient: 'linear-gradient(135deg, #0D1B35 0%, #19376B 60%, #2868D9 100%)',
     statusText: '已上线运营',
+    coverImage: '/assets/visuals/prod-flolab.jpg',
+    darkTheme: true,
     metrics: [
       { value: '4,182', label: '4天汇聚硕博用户' },
       { value: '1,200+', label: '科研付费服务交付' },
@@ -70,6 +72,8 @@ const PRODUCTS = [
     accentTint: '#E9F4F5',
     heroGradient: 'linear-gradient(135deg, #0D2228 0%, #16444D 60%, #1F6E78 100%)',
     statusText: '微信小程序直达',
+    coverImage: '/assets/visuals/prod-floloo.jpg',
+    darkTheme: false,
     metrics: [
       { value: '即开即用', label: '无需下载安装' },
       { value: '轻量流畅', label: '原生交互体验' },
@@ -112,6 +116,8 @@ const PRODUCTS = [
     accentTint: '#F2EEFB',
     heroGradient: 'linear-gradient(135deg, #16132B 0%, #2D235C 60%, #5B43A6 100%)',
     statusText: '微信小程序直达',
+    coverImage: '/assets/visuals/prod-starbox.jpg',
+    darkTheme: false,
     metrics: [
       { value: '多维工具', label: '一站式随身收纳' },
       { value: '美学优先', label: '精致微交互打磨' },
@@ -153,6 +159,8 @@ const PRODUCTS = [
     accentTint: '#ECF2FA',
     heroGradient: 'linear-gradient(135deg, #091324 0%, #132C52 60%, #1E4C8A 100%)',
     statusText: '内部展示 / 预约演示',
+    coverImage: '/assets/visuals/prod-quant.jpg',
+    darkTheme: true,
     metrics: [
       { value: '毫秒级', label: '历史行情回测引擎' },
       { value: '多维度', label: '夏普/回撤/归因评估' },
@@ -194,6 +202,8 @@ const PRODUCTS = [
     accentTint: '#F8F1E8',
     heroGradient: 'linear-gradient(135deg, #1E1710 0%, #4A341D 60%, #8C5B2B 100%)',
     statusText: '产业落地 / 定制部署',
+    coverImage: '/assets/visuals/prod-papermedia.jpg',
+    darkTheme: false,
     metrics: [
       { value: '全流程', label: '扫描→修复→OCR→归档' },
       { value: '自研算法', label: '专攻背透/发黄/模糊' },

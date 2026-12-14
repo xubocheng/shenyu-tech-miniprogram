@@ -40,63 +40,66 @@
       <view
         wx:for="{{products}}"
         wx:key="id"
-        class="product-card {{index === 0 && filter === 'all' ? 'is-dark' : ''}} tap-feedback"
+        class="product-card {{item.darkTheme ? 'is-dark' : ''}} tap-feedback"
         data-id="{{item.id}}"
         bindtap="onOpenProductDetail"
         hover-class="tap-hover"
       >
-        <view class="card-meta-row">
-          <text class="card-type">{{item.linkBadge}}</text>
-          <text class="card-status">{{item.statusText}}</text>
-        </view>
-
-        <text class="product-name">{{item.name}}</text>
-        <text class="product-tagline">{{item.tagline}}</text>
-        <text class="product-summary">{{item.summary}}</text>
-
-        <view class="product-metrics">
-          <view class="p-metric" wx:for="{{item.metrics}}" wx:for-item="m" wx:key="label">
-            <text class="p-metric-val tabular-nums">{{m.value}}</text>
-            <text class="p-metric-lab">{{m.label}}</text>
-          </view>
-        </view>
-
-        <view class="product-actions">
-          <view
-            wx:if="{{item.linkType === 'miniprogram'}}"
-            class="btn-primary"
-            data-id="{{item.id}}"
-            catchtap="onLaunchMiniProgram"
-          >
-            <text>打开小程序</text>
-          </view>
-          <view
-            wx:else
-            class="btn-primary"
-            data-id="{{item.id}}"
-            catchtap="onOpenProductDetail"
-          >
-            <text>查看说明</text>
+        <image class="product-cover" src="{{item.coverImage}}" mode="aspectFill" />
+        <view class="product-inner">
+          <view class="card-meta-row">
+            <text class="card-type">{{item.linkBadge}}</text>
+            <text class="card-status">{{item.statusText}}</text>
           </view>
 
-          <text
-            wx:if="{{item.linkType === 'miniprogram'}}"
-            class="btn-link"
-            data-id="{{item.id}}"
-            catchtap="onOpenProductDetail"
-          >了解更多 ›</text>
-          <text
-            wx:elif="{{item.websiteUrl}}"
-            class="btn-link"
-            data-url="{{item.websiteUrl}}"
-            catchtap="onCopyUrl"
-          >复制网址 ›</text>
-          <text
-            wx:else
-            class="btn-link"
-            data-id="{{item.id}}"
-            catchtap="onOpenProductDetail"
-          >架构与演示 ›</text>
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-tagline">{{item.tagline}}</text>
+          <text class="product-summary">{{item.summary}}</text>
+
+          <view class="product-metrics">
+            <view class="p-metric" wx:for="{{item.metrics}}" wx:for-item="m" wx:key="label">
+              <text class="p-metric-val tabular-nums">{{m.value}}</text>
+              <text class="p-metric-lab">{{m.label}}</text>
+            </view>
+          </view>
+
+          <view class="product-actions">
+            <view
+              wx:if="{{item.linkType === 'miniprogram'}}"
+              class="btn-primary"
+              data-id="{{item.id}}"
+              catchtap="onLaunchMiniProgram"
+            >
+              <text>打开小程序</text>
+            </view>
+            <view
+              wx:else
+              class="btn-primary"
+              data-id="{{item.id}}"
+              catchtap="onOpenProductDetail"
+            >
+              <text>查看说明</text>
+            </view>
+
+            <text
+              wx:if="{{item.linkType === 'miniprogram'}}"
+              class="btn-link"
+              data-id="{{item.id}}"
+              catchtap="onOpenProductDetail"
+            >了解更多 ›</text>
+            <text
+              wx:elif="{{item.websiteUrl}}"
+              class="btn-link"
+              data-url="{{item.websiteUrl}}"
+              catchtap="onCopyUrl"
+            >复制网址 ›</text>
+            <text
+              wx:else
+              class="btn-link"
+              data-id="{{item.id}}"
+              catchtap="onOpenProductDetail"
+            >架构与演示 ›</text>
+          </view>
         </view>
       </view>
     </view>
