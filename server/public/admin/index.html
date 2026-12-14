@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深屿科技 · 小程序内容与素材管理后台</title>
+<style>
+:root {
+  --bg: #F5F5F7;
+  --card: #FFFFFF;
+  --ink: #1D1D1F;
+  --ink-2: #6E6E73;
+  --ink-3: #86868B;
+  --line: rgba(0, 0, 0, 0.08);
+  --blue: #0071E3;
+  --red: #D93025;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+h1, h2, h3, p { margin: 0; }
+
+/* 登录屏 */
+.login-screen { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.login-card { width: 100%; max-width: 390px; background: var(--card); border-radius: 24px; padding: 40px 34px; box-shadow: 0 24px 64px rgba(0,0,0,0.06); }
+.login-brand { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.login-title { margin-top: 8px; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.login-sub { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+.field { margin-top: 18px; }
+.field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+.input, .textarea, .select {
+  width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.12);
+  background: #FFFFFF; color: var(--ink); font-size: 13.5px; outline: none; transition: border-color .15s;
+}
+.input:focus, .textarea:focus, .select:focus { border-color: var(--blue); }
+.textarea { min-height: 84px; resize: vertical; line-height: 1.6; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 40px; padding: 0 18px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: opacity .15s;
+}
+.btn:hover { opacity: .86; }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-ghost { background: var(--bg); color: var(--ink); }
+.btn-danger { background: #FDECEA; color: var(--red); }
+.btn-sm { height: 32px; padding: 0 14px; font-size: 12px; }
+
+/* 主后台布局 */
+.shell { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 244px; flex-shrink: 0; background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(20px); border-right: 1px solid var(--line);
+  padding: 28px 18px; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh;
+}
+.side-logo { padding: 0 12px; }
+.side-logo-cn { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.side-logo-sub { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.nav-list { margin-top: 28px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.nav-btn {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 500; color: var(--ink-2); text-align: left;
+}
+.nav-btn:hover { background: var(--bg); color: var(--ink); }
+.nav-btn.active { background: var(--ink); color: #fff; font-weight: 600; }
+.nav-count { font-size: 11px; opacity: .7; }
+.side-foot { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.api-status { font-size: 11px; color: var(--ink-3); padding: 0 12px; }
+
+.main { flex: 1; min-width: 0; padding: 34px 40px 64px; max-width: 1120px; }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+.page-title { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; }
+.page-sub { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+
+.card { background: var(--card); border-radius: 20px; padding: 24px 26px; margin-bottom: 20px; border: 1px solid var(--line); }
+.card-title { font-size: 17px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+/* 列表项 */
+.item-list { display: flex; flex-direction: column; gap: 10px; }
+.item-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 16px; border-radius: 14px; background: var(--bg);
+}
+.item-thumb { width: 76px; height: 46px; border-radius: 8px; object-fit: cover; background: #E5E5EA; flex-shrink: 0; }
+.item-info { flex: 1; min-width: 0; }
+.item-name { font-size: 14.5px; font-weight: 600; }
+.item-desc { font-size: 12px; color: var(--ink-2); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+/* 图片上传控件 */
+.upload-box { display: flex; align-items: center; gap: 14px; }
+.upload-preview { width: 120px; height: 68px; border-radius: 10px; object-fit: cover; background: var(--bg); border: 1px solid var(--line); }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+.media-card { background: var(--bg); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+.media-card img { width: 100%; height: 110px; object-fit: cover; display: block; }
+.media-meta { padding: 10px 12px; }
+.media-name { font-size: 11.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 抽屉编辑弹窗 */
+.modal-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.36); backdrop-filter: blur(6px); display: flex; justify-content: flex-end; z-index: 100; }
+.drawer { width: min(640px, 100vw); height: 100vh; background: #fff; display: flex; flex-direction: column; box-shadow: -20px 0 60px rgba(0,0,0,0.12); }
+.drawer-head { padding: 20px 26px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+.drawer-body { flex: 1; overflow-y: auto; padding: 20px 26px 36px; }
+.drawer-foot { padding: 16px 26px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 10px; }
+
+.toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: #fff; padding: 10px 20px; border-radius: 999px;
+  font-size: 13px; z-index: 200; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.toast.show { opacity: 1; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<!-- 登录页 -->
+<div id="login-view" class="login-screen">
+  <div class="login-card">
+    <div class="login-brand">深屿科技 · SHENYU TECH</div>
+    <h1 class="login-title">内容管理后台</h1>
+    <p class="login-sub">实时管理小程序服务案例、付费说明、自研产品、微信二维码与视觉素材。</p>
+    <div class="field">
+      <label>管理员密码（默认：shenyu2026）</label>
+      <input id="login-pwd" class="input" type="password" value="shenyu2026" placeholder="请输入管理密码" />
+    </div>
+    <div style="margin-top:22px">
+      <button class="btn btn-primary" style="width:100%" onclick="doLogin()">进入管理后台</button>
+    </div>
+  </div>
+</div>
+
+<!-- 后台主界面 -->
+<div id="app-view" class="shell" hidden>
+  <aside class="sidebar">
+    <div class="side-logo">
+      <div class="side-logo-cn">深屿科技 CMS</div>
+      <div class="side-logo-sub">小程序前后端内容中心</div>
+    </div>
+    <nav class="nav-list">
+      <button class="nav-btn active" data-tab="brand" onclick="switchTab('brand')"><span>品牌与联系方式</span></button>
+      <button class="nav-btn" data-tab="services" onclick="switchTab('services')"><span>板块与服务案例</span><span class="nav-count" id="cnt-services">19</span></button>
+      <button class="nav-btn" data-tab="products" onclick="switchTab('products')"><span>自研产品矩阵</span><span class="nav-count" id="cnt-products">5</span></button>
+      <button class="nav-btn" data-tab="media" onclick="switchTab('media')"><span>图片素材库</span><span class="nav-count" id="cnt-media">0</span></button>
+    </nav>
+    <div class="side-foot">
+      <div class="api-status" id="updated-at">同步就绪</div>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">退出登录</button>
+    </div>
+  </aside>
+
+  <main class="main" id="main-content"></main>
+</div>
+
+<!-- 编辑抽屉 -->
+<div id="drawer-mask" class="modal-mask" hidden onclick="if(event.target===this)closeDrawer()">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h2 id="drawer-title" style="font-size:18px;font-weight:700">编辑内容</h2>
+      <button class="btn btn-ghost btn-sm" onclick="closeDrawer()">关闭</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-foot" id="drawer-foot"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const API = '/api/v1';
+let token = localStorage.getItem('shenyu_cms_token') || '';
+let db = null;
+let uploads = [];
+let activeTab = 'brand';
+let serviceDomainFilter = 'all';
+
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+async function req(path, opts = {}){
+  const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  const res = await fetch(API + path, { ...opts, headers });
+  const json = await res.json();
+  if (!res.ok || json.ok === false) {
+    if (res.status === 401) { logout(); }
+    throw new Error(json.message || '请求失败');
+  }
+  return json;
+}
+
+async function doLogin(){
+  const password = document.getElementById('login-pwd').value.trim();
+  try {
+    const res = await req('/admin/login', { method: 'POST', body: JSON.stringify({ password }) });
+    token = res.token;
+    localStorage.setItem('shenyu_cms_token', token);
+    await bootApp();
+    toast('登录成功');
+  } catch (e) { toast(e.message); }
+}
+
+function logout(){
+  token = '';
+  localStorage.removeItem('shenyu_cms_token');
+  document.getElementById('app-view').hidden = true;
+  document.getElementById('login-view').hidden = false;
+}
+
+async function bootApp(){
+  document.getElementById('login-view').hidden = true;
+  document.getElementById('app-view').hidden = false;
+  await refreshAll();
+}
+
+async function refreshAll(){
+  const [bRes, uRes] = await Promise.all([req('/bootstrap'), req('/admin/uploads')]);
+  db = bRes.data;
+  uploads = uRes.data || [];
+  document.getElementById('cnt-services').textContent = db.services.length;
+  document.getElementById('cnt-products').textContent = db.products.length;
+  document.getElementById('cnt-media').textContent = uploads.length;
+  document.getElementById('updated-at').textContent = '最近更新：' + new Date(db.updatedAt).toLocaleTimeString();
+  renderMain();
+}
+
+function switchTab(tab){
+  activeTab = tab;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  renderMain();
+}
+
+function fileToDataUrl(file){
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+async function uploadImageFile(file){
+  const dataUrl = await fileToDataUrl(file);
+  const res = await req('/admin/upload', {
+    method: 'POST',
+    body: JSON.stringify({ filename: file.name, dataUrl })
+  });
+  uploads.unshift(res.data);
+  document.getElementById('cnt-media').textContent = uploads.length;
+  toast('图片上传成功');
+  return res.data.url;
+}
+
+function renderMain(){
+  const root = document.getElementById('main-content');
+  if (!db) return;
+  if (activeTab === 'brand') renderBrandTab(root);
+  else if (activeTab === 'services') renderServicesTab(root);
+  else if (activeTab === 'products') renderProductsTab(root);
+  else if (activeTab === 'media') renderMediaTab(root);
+}
+
+function renderBrandTab(root){
+  const c = db.contact;
+  root.innerHTML = `
+    <div class="page-head">
+      <div><h1 class="page-title">品牌与联系方式</h1><p class="page-sub">修改后小程序端下拉刷新或重新进入即刻生效。</p></div>
+      <button class="btn btn-primary" onclick="saveBrandForm()">保存更改</button>
+    </div>
+    <div class="card">
+      <div class="card-title">商务联络与定位</div>
+      <div class="grid-2">
+        <div class="field"><label>商务微信号</label><input id="c-wechat" class="input" value="${esc(c.wechat)}"></div>
+        <div class="field"><label>官方网站</label><input id="c-website" class="input" value="${esc(c.website)}"></div>
+        <div class="field"><label>商务邮箱</label><input id="c-email" class="input" value="${esc(c.email)}"></div>
+        <div class="field"><label>服务响应时间</label><input id="c-hours" class="input" value="${esc(c.workHours)}"></div>
+        <div class="field"><label>研发中心名称</label><input id="c-loc" class="input" value="${esc(c.locationName)}"></div>
+        <div class="field"><label>详细地址</label><input id="c-addr" class="input" value="${esc(c.address)}"></div>
+      </div>
+      <div class="field">
+        <label>微信二维码图片（可选）</label>
+        <div class="upload-box">
+          <img id="qr-prev" class="upload-preview" src="${esc(c.qrImage || '/assets/visuals/hero-studio.jpg')}" alt="">
+          <input id="c-qr" class="input" value="${esc(c.qrImage || '')}" placeholder="/uploads/xxx.png">
+          <label class="btn btn-ghost btn-sm" style="flex-shrink:0">上传二维码<input type="file" accept="image/*" hidden onchange="onQuickUpload(this,'c-qr','qr-prev')"></label>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">团队介绍摘要与核心数据</div>
+      <div class="field"><label>关于我们 · 团队总述</label><textarea id="t-summary" class="textarea">${esc(db.teamIntro.summary)}</textarea></div>
+      <div class="grid-3">
+        ${db.heroStats.map((st, i) => `<div class="field"><label>首页指标 0${i+1}</label><input id="st-val-${i}" class="input" value="${esc(st.value)}" placeholder="数值"><input id="st-lab-${i}" class="input" style="margin-top:6px" value="${esc(st.label)}" placeholder="说明"></div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">客户与合作伙伴（每行一家）</div>
+      <textarea id="clients-text" class="textarea" style="min-height:140px">${esc(db.clients.map(x => x.name).join('\n'))}</textarea>
+    </div>`;
+}
+
+async function onQuickUpload(input, targetInputId, previewImgId){
+  const file = input.files && input.files[0];
+  if (!file) return;
+  try {
+    const url = await uploadImageFile(file);
+    document.getElementById(targetInputId).value = url;
+    if (previewImgId) document.getElementById(previewImgId).src = url;
+  } catch (e) { toast(e.message); }
+}
+
+async function saveBrandForm(){
+  const heroStats = db.heroStats.map((st, i) => ({
+    ...st,
+    value: document.getElementById('st-val-' + i).value.trim(),
+    label: document.getElementById('st-lab-' + i).value.trim()
+  }));
+  const clients = document.getElementById('clients-text').value
+    .split(/\r?\n/).map(s => s.trim()).filter(Boolean)
+    .map(name => ({ name, fullName: name, type: /大学|学院|政府/.test(name) ? 'institution' : 'enterprise' }));
+  const payload = {
+    contact: {
+      wechat: document.getElementById('c-wechat').value.trim(),
+      website: document.getElementById('c-website').value.trim(),
+      websiteDisplay: document.getElementById('c-website').value.trim().replace(/^https?:\/\//, ''),
+      email: document.getElementById('c-email').value.trim(),
+      workHours: document.getElementById('c-hours').value.trim(),
+      locationName: document.getElementById('c-loc').value.trim(),
+      address: document.getElementById('c-addr').value.trim(),
+      qrImage: document.getElementById('c-qr').value.trim()
+    },
+    teamIntro: { summary: document.getElementById('t-summary').value.trim() },
+    heroStats,
+    clients
+  };
+  try {
+    await req('/admin/brand', { method: 'PUT', body: JSON.stringify(payload) });
+    await refreshAll();
+    toast('品牌与联系方式已保存');
+  } catch (e) { toast(e.message); }
+}
+
+function renderServicesTab(root){
+  const filtered = serviceDomainFilter === 'all' ? db.services : db.services.filter(s => s.domain === serviceDomainFilter);
+  root.innerHTML = `
+    <div class="page-head">
+      <div><h1 class="page-title">板块与服务案例</h1><p class="page-sub">维护三大技术板块下的细分模块、真实案例图片、服务流程与付费说明。</p></div>
+      <button class="btn btn-primary" onclick="openServiceDrawer(null)">+ 新增服务模块</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:18px">
+      <button class="btn btn-sm ${serviceDomainFilter==='all'?'btn-dark':'btn-ghost'}" onclick="serviceDomainFilter='all';renderMain()">全部 (${db.services.length})</button>
+      ${db.domains.map(d => `<button class="btn btn-sm ${serviceDomainFilter===d.key?'btn-dark':'btn-ghost'}" onclick="serviceDomainFilter='${d.key}';renderMain()">${esc(d.name)}</button>`).join('')}
+    </div>
+    <div class="card">
+      <div class="item-list">
+        ${filtered.map(s => {
+          const dom = db.domains.find(d => d.key === s.domain) || db.domains[0];
+          const thumb = (s.cases && s.cases[0] && s.cases[0].image) || dom.coverImage;
+          return `<div class="item-row">
+            <img class="item-thumb" src="${esc(thumb)}" alt="">
+            <div class="item-info">
+              <div class="item-name">${esc(s.id)} · ${esc(s.name)} <span style="font-size:11px;color:var(--ink-3);font-weight:500">(${esc(dom.name)})</span></div>
+              <div class="item-desc">${esc(s.short)}</div>
+            </div>
+            <div class="item-actions">
+              <button class="btn btn-ghost btn-sm" onclick="openServiceDrawer('${s.id}')">编辑</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteService('${s.id}')">删除</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+function openServiceDrawer(id){
+  const isNew = !id;
+  const s = isNew ? {
+    domain: 'research', name: '', short: '', intro: '', deliverables: [],
+    cases: [{ title: '', tag: '真实案例', summary: '', metrics: [], image: '' }],
+    flow: [{ title: '需求沟通', desc: '' }],
+    pricing: { mode: '', reference: '', milestones: [], guarantee: '' }
+  } : db.services.find(x => x.id === id);
+  const c0 = (s.cases && s.cases[0]) || { title: '', tag: '', summary: '', metrics: [], image: '' };
+  document.getElementById('drawer-title').textContent = isNew ? '新增细分服务' : `编辑服务 · ${s.name}`;
+  document.getElementById('drawer-body').innerHTML = `
+    <div class="grid-2">
+      <div class="field"><label>所属板块</label><select id="s-domain" class="select">${db.domains.map(d => `<option value="${d.key}" ${d.key===s.domain?'selected':''}>${esc(d.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>服务名称</label><input id="s-name" class="input" value="${esc(s.name)}"></div>
+    </div>
+    <div class="field"><label>一句话简介</label><input id="s-short" class="input" value="${esc(s.short)}"></div>
+    <div class="field"><label>详细介绍</label><textarea id="s-intro" class="textarea">${esc(s.intro)}</textarea></div>
+    <div class="field"><label>交付物清单（每行一项）</label><textarea id="s-deliv" class="textarea">${esc((s.deliverables||[]).join('\n'))}</textarea></div>
+    <div class="field"><label>代表案例标题</label><input id="s-case-title" class="input" value="${esc(c0.title)}"></div>
+    <div class="field"><label>代表案例描述</label><textarea id="s-case-sum" class="textarea">${esc(c0.summary)}</textarea></div>
+    <div class="field">
+      <label>代表案例配图（支持直接上传真实案例图）</label>
+      <div class="upload-box">
+        <img id="s-case-prev" class="upload-preview" src="${esc(c0.image || '/assets/visuals/domain-research.jpg')}" alt="">
+        <input id="s-case-img" class="input" value="${esc(c0.image || '')}" placeholder="留空则默认使用板块主图">
+        <label class="btn btn-ghost btn-sm" style="flex-shrink:0">上传<input type="file" accept="image/*" hidden onchange="onQuickUpload(this,'s-case-img','s-case-prev')"></label>
+      </div>
+    </div>
+    <div class="field"><label>服务流程（每行格式：步骤名 | 说明）</label><textarea id="s-flow" class="textarea">${esc((s.flow||[]).map(f => f.title + ' | ' + f.desc).join('\n'))}</textarea></div>
+    <div class="field"><label>付费方式</label><input id="s-pmode" class="input" value="${esc(s.pricing?.mode || '')}"></div>
+    <div class="field"><label>报价参考</label><input id="s-pref" class="input" value="${esc(s.pricing?.reference || '')}"></div>
+    <div class="field"><label>付款节点（每行一条）</label><textarea id="s-pmiles" class="textarea">${esc((s.pricing?.milestones||[]).join('\n'))}</textarea></div>
+    <div class="field"><label>服务保障说明</label><input id="s-pguar" class="input" value="${esc(s.pricing?.guarantee || '')}"></div>`;
+  document.getElementById('drawer-foot').innerHTML = `
+    <button class="btn btn-ghost" onclick="closeDrawer()">取消</button>
+    <button class="btn btn-primary" onclick="saveService('${id || ''}')">保存服务</button>`;
+  document.getElementById('drawer-mask').hidden = false;
+}
+
+async function saveService(id){
+  const flow = document.getElementById('s-flow').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(line => {
+    const [title, ...rest] = line.split('|');
+    return { title: (title || '').trim(), desc: rest.join('|').trim() };
+  });
+  const existing = id ? db.services.find(x => x.id === id) : null;
+  const oldCase = existing && existing.cases && existing.cases[0] ? existing.cases[0] : {};
+  const payload = {
+    domain: document.getElementById('s-domain').value,
+    name: document.getElementById('s-name').value.trim(),
+    short: document.getElementById('s-short').value.trim(),
+    intro: document.getElementById('s-intro').value.trim(),
+    deliverables: document.getElementById('s-deliv').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean),
+    cases: [{
+      ...oldCase,
+      tag: oldCase.tag || '代表案例',
+      title: document.getElementById('s-case-title').value.trim(),
+      summary: document.getElementById('s-case-sum').value.trim(),
+      image: document.getElementById('s-case-img').value.trim()
+    }],
+    flow,
+    pricing: {
+      mode: document.getElementById('s-pmode').value.trim(),
+      reference: document.getElementById('s-pref').value.trim(),
+      milestones: document.getElementById('s-pmiles').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean),
+      guarantee: document.getElementById('s-pguar').value.trim()
+    }
+  };
+  try {
+    if (id) await req('/admin/services/' + id, { method: 'PUT', body: JSON.stringify(payload) });
+    else await req('/admin/services', { method: 'POST', body: JSON.stringify(payload) });
+    closeDrawer();
+    await refreshAll();
+    toast('服务已保存');
+  } catch (e) { toast(e.message); }
+}
+
+async function deleteService(id){
+  if (!confirm('确认删除该服务模块？')) return;
+  try {
+    await req('/admin/services/' + id, { method: 'DELETE' });
+    await refreshAll();
+    toast('已删除');
+  } catch (e) { toast(e.message); }
+}
+
+function renderProductsTab(root){
+  root.innerHTML = `
+    <div class="page-head">
+      <div><h1 class="page-title">自研产品矩阵</h1><p class="page-sub">配置微信小程序跳转 AppID、Web 网址、产品封面图与核心功能亮点。</p></div>
+      <button class="btn btn-primary" onclick="openProductDrawer(null)">+ 新增产品</button>
+    </div>
+    <div class="card">
+      <div class="item-list">
+        ${db.products.map(p => `<div class="item-row">
+          <img class="item-thumb" src="${esc(p.coverImage)}" alt="">
+          <div class="item-info">
+            <div class="item-name">${esc(p.name)} <span style="font-size:11px;color:var(--ink-3);font-weight:500">· ${esc(p.linkBadge)} ${p.miniProgramAppId ? '(已绑 AppID)' : ''}</span></div>
+            <div class="item-desc">${esc(p.tagline)}</div>
+          </div>
+          <div class="item-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openProductDrawer('${p.id}')">编辑</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">删除</button>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+function openProductDrawer(id){
+  const isNew = !id;
+  const p = isNew ? {
+    name: '', linkType: 'miniprogram', linkBadge: '微信小程序', miniProgramAppId: '', miniProgramPath: 'pages/index/index',
+    websiteUrl: '', tagline: '', summary: '', coverImage: '/assets/visuals/prod-floloo.jpg', darkTheme: false, statusText: '已上线'
+  } : db.products.find(x => x.id === id);
+  document.getElementById('drawer-title').textContent = isNew ? '新增自研产品' : `编辑产品 · ${p.name}`;
+  document.getElementById('drawer-body').innerHTML = `
+    <div class="grid-2">
+      <div class="field"><label>产品名称</label><input id="p-name" class="input" value="${esc(p.name)}"></div>
+      <div class="field"><label>产品形态</label><select id="p-type" class="select">
+        <option value="miniprogram" ${p.linkType==='miniprogram'?'selected':''}>微信小程序（支持一键跳转）</option>
+        <option value="web" ${p.linkType==='web'?'selected':''}>Web 平台（内部展示+复制链接）</option>
+        <option value="software" ${p.linkType==='software'?'selected':''}>桌面软件（内部展示说明）</option>
+      </select></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>关联小程序 AppID（小程序必填）</label><input id="p-appid" class="input" value="${esc(p.miniProgramAppId || '')}" placeholder="wx1234567890abcdef"></div>
+      <div class="field"><label>官网/体验网址</label><input id="p-url" class="input" value="${esc(p.websiteUrl || '')}" placeholder="https://flolab.cn"></div>
+    </div>
+    <div class="field"><label>一句话定位</label><input id="p-tag" class="input" value="${esc(p.tagline)}"></div>
+    <div class="field"><label>产品详细概述</label><textarea id="p-sum" class="textarea">${esc(p.summary)}</textarea></div>
+    <div class="field">
+      <label>产品主视觉封面图</label>
+      <div class="upload-box">
+        <img id="p-prev" class="upload-preview" src="${esc(p.coverImage)}" alt="">
+        <input id="p-img" class="input" value="${esc(p.coverImage)}">
+        <label class="btn btn-ghost btn-sm" style="flex-shrink:0">上传<input type="file" accept="image/*" hidden onchange="onQuickUpload(this,'p-img','p-prev')"></label>
+      </div>
+    </div>
+    <div class="field"><label><input id="p-dark" type="checkbox" ${p.darkTheme?'checked':''}> 使用深黑 Pro 质感卡片（适合深色影棚封面）</label></div>`;
+  document.getElementById('drawer-foot').innerHTML = `
+    <button class="btn btn-ghost" onclick="closeDrawer()">取消</button>
+    <button class="btn btn-primary" onclick="saveProduct('${id || ''}')">保存产品</button>`;
+  document.getElementById('drawer-mask').hidden = false;
+}
+
+async function saveProduct(id){
+  const linkType = document.getElementById('p-type').value;
+  const badgeMap = { miniprogram: '微信小程序', web: 'Web 平台', software: '专业软件' };
+  const payload = {
+    name: document.getElementById('p-name').value.trim(),
+    linkType,
+    linkBadge: badgeMap[linkType] || '自研产品',
+    miniProgramAppId: document.getElementById('p-appid').value.trim(),
+    websiteUrl: document.getElementById('p-url').value.trim(),
+    tagline: document.getElementById('p-tag').value.trim(),
+    summary: document.getElementById('p-sum').value.trim(),
+    coverImage: document.getElementById('p-img').value.trim(),
+    darkTheme: document.getElementById('p-dark').checked
+  };
+  try {
+    if (id) await req('/admin/products/' + id, { method: 'PUT', body: JSON.stringify(payload) });
+    else await req('/admin/products', { method: 'POST', body: JSON.stringify(payload) });
+    closeDrawer();
+    await refreshAll();
+    toast('产品已保存');
+  } catch (e) { toast(e.message); }
+}
+
+async function deleteProduct(id){
+  if (!confirm('确认删除该产品？')) return;
+  try {
+    await req('/admin/products/' + id, { method: 'DELETE' });
+    await refreshAll();
+    toast('已删除');
+  } catch (e) { toast(e.message); }
+}
+
+function renderMediaTab(root){
+  root.innerHTML = `
+    <div class="page-head">
+      <div><h1 class="page-title">图片素材库</h1><p class="page-sub">上传微信二维码、真实案例图或产品封面图，上传后可一键复制路径并在服务/产品中引用。</p></div>
+      <label class="btn btn-primary">+ 上传新图片<input type="file" accept="image/*" hidden onchange="onMediaUpload(this)"></label>
+    </div>
+    <div class="card">
+      ${uploads.length ? `<div class="media-grid">
+        ${uploads.map(u => `<div class="media-card">
+          <img src="${esc(u.url)}" alt="">
+          <div class="media-meta">
+            <div class="media-name">${esc(u.filename)}</div>
+            <button class="btn btn-ghost btn-sm" style="margin-top:8px;width:100%" onclick="navigator.clipboard?.writeText('${esc(u.url)}');toast('图片路径已复制')">复制路径</button>
+          </div>
+        </div>`).join('')}
+      </div>` : '<p style="color:var(--ink-3);text-align:center;padding:36px 0">暂无新上传素材，点击右上角上传您的第一张图片。</p>'}
+    </div>`;
+}
+
+async function onMediaUpload(input){
+  const file = input.files && input.files[0];
+  if (!file) return;
+  try {
+    await uploadImageFile(file);
+    renderMain();
+  } catch (e) { toast(e.message); }
+}
+
+function closeDrawer(){ document.getElementById('drawer-mask').hidden = true; }
+
+if (token) { bootApp().catch(() => logout()); }
+</script>
+</body>
+</html>

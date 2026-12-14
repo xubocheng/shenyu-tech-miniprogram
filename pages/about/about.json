@@ -1,6 +1,7 @@
 {
   "navigationStyle": "custom",
   "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
   "usingComponents": {
     "nav-bar": "/components/nav-bar/nav-bar",
     "contact-card": "/components/contact-card/contact-card"

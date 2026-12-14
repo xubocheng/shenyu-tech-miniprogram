@@ -1,4 +1,4 @@
-const { getProductById } = require('../../data/products');
+const api = require('../../utils/api');
 const { openMiniProgramProduct, copyWithToast } = require('../../utils/helper');
 
 Page({
@@ -8,7 +8,14 @@ Page({
 
   onLoad(options) {
     const id = (options && options.id) || 'flolab';
-    const product = getProductById(id) || getProductById('flolab');
+    this.productId = id;
+    this.applyData(api.getCachedOrLocal(), id);
+    api.fetchBootstrap(false).then((data) => this.applyData(data, this.productId));
+  },
+
+  applyData(data, id) {
+    const products = data.products || [];
+    const product = products.find((p) => p.id === id) || products[0] || null;
     this.setData({ product });
   },
 

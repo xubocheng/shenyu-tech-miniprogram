@@ -1,0 +1,12 @@
+{
+  "name": "shenyu-tech-backend",
+  "version": "1.0.0",
+  "description": "深屿科技微信小程序后端 API 与可视化内容素材管理后台（零外部依赖，开箱即用）",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

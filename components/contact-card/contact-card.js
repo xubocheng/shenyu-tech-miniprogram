@@ -1,4 +1,4 @@
-const { CONTACT } = require('../../data/brand');
+const api = require('../../utils/api');
 const { copyWithToast, openOfficeMap } = require('../../utils/helper');
 
 Component({
@@ -22,7 +22,19 @@ Component({
   },
 
   data: {
-    contact: CONTACT
+    contact: {}
+  },
+
+  lifetimes: {
+    attached() {
+      const local = api.getCachedOrLocal();
+      this.setData({ contact: local.contact || {} });
+      api.fetchBootstrap(false).then((data) => {
+        if (data && data.contact) {
+          this.setData({ contact: data.contact });
+        }
+      });
+    }
   },
 
   methods: {
@@ -41,10 +53,7 @@ Component({
     onPreviewQr() {
       const qr = this.data.contact.qrImage;
       if (qr) {
-        wx.previewImage({
-          urls: [qr],
-          current: qr
-        });
+        wx.previewImage({ urls: [qr], current: qr });
       } else {
         this.onCopyWechat();
       }

@@ -1,25 +1,38 @@
-const {
-  BRAND,
-  TRUST_HIGHLIGHTS,
-  TEAM_INTRO,
-  CLIENTS,
-  CONTACT
-} = require('../../data/brand');
+const api = require('../../utils/api');
 const { copyWithToast, openOfficeMap } = require('../../utils/helper');
 
 Page({
   data: {
-    brand: BRAND,
-    capabilities: TRUST_HIGHLIGHTS,
-    team: TEAM_INTRO,
-    clients: CLIENTS,
-    contact: CONTACT
+    brand: {},
+    capabilities: [],
+    team: {},
+    clients: [],
+    contact: {}
+  },
+
+  onLoad() {
+    this.applyData(api.getCachedOrLocal());
+    api.fetchBootstrap(false).then((data) => this.applyData(data));
   },
 
   onShow() {
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
       this.getTabBar().setData({ selected: 2 });
     }
+  },
+
+  onPullDownRefresh() {
+    api.fetchBootstrap(true).then((data) => this.applyData(data)).finally(() => wx.stopPullDownRefresh());
+  },
+
+  applyData(data) {
+    this.setData({
+      brand: data.brand || {},
+      capabilities: data.trustHighlights || [],
+      team: data.teamIntro || {},
+      clients: data.clients || [],
+      contact: data.contact || {}
+    });
   },
 
   onCopyWechat() {

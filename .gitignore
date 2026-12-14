@@ -2,6 +2,8 @@
 project.private.config.json
 miniprogram_npm/
 node_modules/
+server/storage/
+server/uploads/
 .DS_Store
 Thumbs.db
 *.log

@@ -1,20 +1,29 @@
-const { getServiceById, getDomainByKey } = require('../../data/services');
-const { CONTACT } = require('../../data/brand');
+const api = require('../../utils/api');
 const { copyWithToast } = require('../../utils/helper');
 
 Page({
   data: {
     service: null,
-    domain: null
+    domain: null,
+    contact: {}
   },
 
   onLoad(options) {
     const id = (options && options.id) || '01';
-    const service = getServiceById(id) || getServiceById('01');
-    const domain = getDomainByKey(service.domain);
+    this.serviceId = id;
+    this.applyData(api.getCachedOrLocal(), id);
+    api.fetchBootstrap(false).then((data) => this.applyData(data, this.serviceId));
+  },
+
+  applyData(data, id) {
+    const services = data.services || [];
+    const domains = data.domains || [];
+    const service = services.find((s) => s.id === id) || services[0] || null;
+    const domain = service ? domains.find((d) => d.key === service.domain) || domains[0] : null;
     this.setData({
       service,
-      domain
+      domain,
+      contact: data.contact || {}
     });
   },
 
@@ -29,7 +38,7 @@ Page({
   },
 
   onQuickConsult() {
-    copyWithToast(CONTACT.wechat, '已复制微信号，欢迎联系了解详细案例与报价');
+    copyWithToast(this.data.contact.wechat, '已复制微信号，欢迎联系了解详细案例与报价');
   },
 
   onShareAppMessage() {

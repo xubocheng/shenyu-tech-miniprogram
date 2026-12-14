@@ -1,13 +1,19 @@
-const { PRODUCTS } = require('../../data/products');
+const api = require('../../utils/api');
 const { openMiniProgramProduct, copyWithToast } = require('../../utils/helper');
 
 Page({
   data: {
     filter: 'all',
-    allCount: PRODUCTS.length,
-    miniCount: PRODUCTS.filter((p) => p.linkType === 'miniprogram').length,
-    softCount: PRODUCTS.filter((p) => p.linkType !== 'miniprogram').length,
-    products: PRODUCTS
+    allProducts: [],
+    allCount: 0,
+    miniCount: 0,
+    softCount: 0,
+    products: []
+  },
+
+  onLoad() {
+    this.applyData(api.getCachedOrLocal());
+    api.fetchBootstrap(false).then((data) => this.applyData(data));
   },
 
   onShow() {
@@ -16,35 +22,46 @@ Page({
     }
   },
 
-  onFilterChange(e) {
-    const { filter } = e.currentTarget.dataset;
-    let filtered = PRODUCTS;
-    if (filter === 'miniprogram') {
-      filtered = PRODUCTS.filter((p) => p.linkType === 'miniprogram');
-    } else if (filter === 'software') {
-      filtered = PRODUCTS.filter((p) => p.linkType !== 'miniprogram');
-    }
+  onPullDownRefresh() {
+    api.fetchBootstrap(true).then((data) => this.applyData(data)).finally(() => wx.stopPullDownRefresh());
+  },
+
+  applyData(data) {
+    const allProducts = data.products || [];
+    const filter = this.data.filter;
+    let filtered = allProducts;
+    if (filter === 'miniprogram') filtered = allProducts.filter((p) => p.linkType === 'miniprogram');
+    else if (filter === 'software') filtered = allProducts.filter((p) => p.linkType !== 'miniprogram');
+
     this.setData({
-      filter,
+      allProducts,
+      allCount: allProducts.length,
+      miniCount: allProducts.filter((p) => p.linkType === 'miniprogram').length,
+      softCount: allProducts.filter((p) => p.linkType !== 'miniprogram').length,
       products: filtered
     });
   },
 
+  onFilterChange(e) {
+    const { filter } = e.currentTarget.dataset;
+    const allProducts = this.data.allProducts;
+    let filtered = allProducts;
+    if (filter === 'miniprogram') filtered = allProducts.filter((p) => p.linkType === 'miniprogram');
+    else if (filter === 'software') filtered = allProducts.filter((p) => p.linkType !== 'miniprogram');
+    this.setData({ filter, products: filtered });
+  },
+
   onOpenProductDetail(e) {
     const { id } = e.currentTarget.dataset;
-    wx.navigateTo({
-      url: `/pages/product-detail/product-detail?id=${id}`
-    });
+    wx.navigateTo({ url: `/pages/product-detail/product-detail?id=${id}` });
   },
 
   onLaunchMiniProgram(e) {
     const { id } = e.currentTarget.dataset;
-    const product = PRODUCTS.find((p) => p.id === id);
+    const product = this.data.allProducts.find((p) => p.id === id);
     if (!product) return;
     openMiniProgramProduct(product, () => {
-      wx.navigateTo({
-        url: `/pages/product-detail/product-detail?id=${id}`
-      });
+      wx.navigateTo({ url: `/pages/product-detail/product-detail?id=${id}` });
     });
   },
 

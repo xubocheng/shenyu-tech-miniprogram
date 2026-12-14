@@ -1,32 +1,18 @@
-const { BRAND, HERO_STATS, CLIENTS } = require('../../data/brand');
-const { DOMAINS, SERVICES } = require('../../data/services');
-const { PRODUCTS } = require('../../data/products');
+const api = require('../../utils/api');
 
 Page({
   data: {
-    brand: BRAND,
-    heroStats: HERO_STATS,
+    brand: {},
+    heroStats: [],
     domains: [],
     featuredProducts: [],
-    clientCount: CLIENTS.length,
-    featuredClients: CLIENTS.slice(0, 8)
+    clientCount: 0,
+    featuredClients: []
   },
 
   onLoad() {
-    const domainsWithCount = DOMAINS.map((d) => {
-      const items = SERVICES.filter((s) => s.domain === d.key);
-      return {
-        ...d,
-        count: items.length,
-        countStr: String(items.length).padStart(2, '0'),
-        previewItems: items.slice(0, 4)
-      };
-    });
-
-    this.setData({
-      domains: domainsWithCount,
-      featuredProducts: PRODUCTS.slice(0, 3)
-    });
+    this.applyData(api.getCachedOrLocal());
+    this.syncRemote(false);
   },
 
   onShow() {
@@ -35,30 +21,51 @@ Page({
     }
   },
 
+  onPullDownRefresh() {
+    this.syncRemote(true).finally(() => wx.stopPullDownRefresh());
+  },
+
+  syncRemote(force) {
+    return api.fetchBootstrap(force).then((data) => this.applyData(data));
+  },
+
+  applyData(data) {
+    const domainsWithCount = (data.domains || []).map((d) => {
+      const items = (data.services || []).filter((s) => s.domain === d.key);
+      return {
+        ...d,
+        count: items.length,
+        countStr: String(items.length).padStart(2, '0'),
+        previewItems: items.slice(0, 4)
+      };
+    });
+    const clients = data.clients || [];
+    this.setData({
+      brand: data.brand || {},
+      heroStats: data.heroStats || [],
+      domains: domainsWithCount,
+      featuredProducts: (data.products || []).slice(0, 3),
+      clientCount: clients.length,
+      featuredClients: clients.slice(0, 8)
+    });
+  },
+
   onOpenDomain(e) {
     const { key } = e.currentTarget.dataset;
-    wx.navigateTo({
-      url: `/pages/domain/domain?key=${key}`
-    });
+    wx.navigateTo({ url: `/pages/domain/domain?key=${key}` });
   },
 
   onOpenService(e) {
     const { id } = e.currentTarget.dataset;
-    wx.navigateTo({
-      url: `/pages/service-detail/service-detail?id=${id}`
-    });
+    wx.navigateTo({ url: `/pages/service-detail/service-detail?id=${id}` });
   },
 
   onGoProducts() {
-    wx.switchTab({
-      url: '/pages/products/products'
-    });
+    wx.switchTab({ url: '/pages/products/products' });
   },
 
   onGoAbout() {
-    wx.switchTab({
-      url: '/pages/about/about'
-    });
+    wx.switchTab({ url: '/pages/about/about' });
   },
 
   onShareAppMessage() {
