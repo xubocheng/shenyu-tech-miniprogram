@@ -3,7 +3,7 @@ const { openMiniProgramProduct, copyWithToast } = require('../../utils/helper');
 
 Page({
   data: {
-    filter: 'all',
+    filter: 'platform',
     allProducts: [],
     products: []
   },

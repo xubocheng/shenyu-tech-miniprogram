@@ -4,19 +4,12 @@
   <!-- 顶部留白标题 -->
   <view class="catalog-head">
     <text class="catalog-title">产品</text>
-    <text class="catalog-sub">自研产品是深屿工程实力的直接注脚——从科研工作台、企业智能化系统到微信原生应用，每一款都经过真实场景打磨</text>
+    <text class="catalog-sub">科研计算、企业智能化与原生应用的自研落地</text>
   </view>
 
   <!-- iOS 分段控制器：网站与平台 / 企业智能化 / 小游戏与小程序 -->
   <view class="seg-wrap">
     <view class="seg-track">
-      <view
-        class="seg-item {{filter === 'all' ? 'is-active' : ''}}"
-        data-filter="all"
-        bindtap="onFilterChange"
-      >
-        <text>全部</text>
-      </view>
       <view
         class="seg-item {{filter === 'platform' ? 'is-active' : ''}}"
         data-filter="platform"

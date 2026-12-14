@@ -296,7 +296,7 @@ h1, h2, h3, p { margin: 0; }
 .seg-track { display: flex; background: var(--surface); border-radius: 10px; padding: 3px; }
 .seg-item {
   flex: 1; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
-  font-size: 10.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; padding: 0 3px; transition: all .16s;
+  font-size: 12px; font-weight: 500; color: var(--ink-2); white-space: nowrap; padding: 0 4px; transition: all .16s;
 }
 .seg-item.is-active { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
 
@@ -455,7 +455,7 @@ h1, h2, h3, p { margin: 0; }
 
 <script>
 const D = ${JSON.stringify(DATA)};
-let current = 'home', historyStack = [], productFilter = 'all', toastTimer;
+let current = 'home', historyStack = [], productFilter = 'platform', toastTimer;
 
 function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function imgSrc(p){ return D.ASSETS[p] || p; }
@@ -650,15 +650,14 @@ function renderService(id){
 }
 
 function renderProducts(){
-  const list = productFilter === 'all' ? D.PRODUCTS : D.PRODUCTS.filter(p => p.productGroup === productFilter);
+  const list = D.PRODUCTS.filter(p => p.productGroup === productFilter);
 
   return \`<div class="page">
     <div class="catalog-head">
       <div class="catalog-title">产品</div>
-      <div class="catalog-sub">自研产品是深屿工程实力的直接注脚——从科研工作台、企业智能化系统到微信原生应用，每一款都经过真实场景打磨</div>
+      <div class="catalog-sub">科研计算、企业智能化与原生应用的自研落地</div>
     </div>
     <div class="seg-wrap"><div class="seg-track">
-      <button class="seg-item \${productFilter==='all'?'is-active':''}" onclick="productFilter='all';render()">全部</button>
       <button class="seg-item \${productFilter==='platform'?'is-active':''}" onclick="productFilter='platform';render()">网站与平台</button>
       <button class="seg-item \${productFilter==='enterprise'?'is-active':''}" onclick="productFilter='enterprise';render()">企业智能化</button>
       <button class="seg-item \${productFilter==='miniapp'?'is-active':''}" onclick="productFilter='miniapp';render()">小游戏与小程序</button>
