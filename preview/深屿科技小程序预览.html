@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1426">
+<title>深屿科技｜官方品牌与服务展示小程序预览</title>
+<style>
+:root {
+  --bg-paper: #F5F7FB;
+  --bg-card: #FFFFFF;
+  --bg-navy: #0B1426;
+  --ink-primary: #132033;
+  --ink-secondary: #53637A;
+  --ink-muted: #8492A6;
+  --line-subtle: #E6ECF4;
+  --accent-blue: #2868D9;
+  --accent-gold: #C9A96E;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(circle at 20% 20%, #E7EEF8 0%, #DCE4F0 100%);
+  color: var(--ink-primary);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; padding: 0; }
+h1, h2, h3, p { margin: 0; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* 桌面端左侧品牌导览 */
+.desktop-aside {
+  width: 280px;
+  margin-right: 54px;
+  flex-shrink: 0;
+}
+.aside-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.aside-monogram {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #2868D9, #5B9BFF);
+  position: relative;
+  box-shadow: 0 6px 18px rgba(40, 104, 217, 0.35);
+}
+.aside-monogram:before {
+  content: "";
+  position: absolute;
+  width: 15px; height: 3px; border-radius: 3px; background: #fff;
+  top: 9px; left: 7px;
+}
+.aside-monogram:after {
+  content: "";
+  position: absolute;
+  width: 10px; height: 3px; border-radius: 3px; background: rgba(255,255,255,0.85);
+  bottom: 9px; left: 7px;
+}
+.aside-brand-text { font-size: 22px; font-weight: 700; letter-spacing: 1px; color: #0B1426; }
+.aside-kicker { margin-top: 28px; font-size: 10px; font-weight: 700; letter-spacing: 2.4px; color: #75869E; }
+.desktop-aside h1 { margin-top: 14px; font-size: 32px; line-height: 1.45; font-weight: 700; color: #0B1426; }
+.desktop-aside p { margin-top: 16px; font-size: 13px; line-height: 1.9; color: #5D6E85; }
+.aside-divider { width: 42px; height: 2px; background: linear-gradient(90deg, #2868D9, #C9A96E); margin: 26px 0 20px; }
+.aside-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.aside-pill {
+  padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.75);
+  border: 1px solid #CFDCEB; font-size: 11px; color: #3A4D66; font-weight: 600;
+  transition: all .15s;
+}
+.aside-pill:hover { background: #0B1426; color: #fff; border-color: #0B1426; }
+.aside-foot { margin-top: 22px; font-size: 11px; color: #7C8CA2; letter-spacing: 0.6px; }
+
+/* 手机模拟外壳 */
+.phone {
+  width: 400px;
+  height: min(856px, calc(100dvh - 40px));
+  min-height: 620px;
+  background: var(--bg-paper);
+  border: 8px solid #1C273B;
+  border-radius: 44px;
+  overflow: hidden;
+  box-shadow: 0 34px 86px rgba(11, 20, 38, 0.24), 0 1px 0 rgba(255,255,255,0.5) inset;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 状态栏 & 导航栏 */
+.status-bar {
+  height: 36px; flex: none; padding: 0 24px 6px;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  background: var(--bg-navy); color: #fff; font-size: 12px; font-weight: 600;
+  transition: background .2s, color .2s;
+}
+.topbar {
+  height: 48px; flex: none; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-navy); color: #fff;
+  border-bottom: 1px solid transparent;
+  transition: background .2s, color .2s;
+}
+.phone.light-header .status-bar,
+.phone.light-header .topbar { background: rgba(255,255,255,0.97); color: var(--ink-primary); }
+.phone.light-header .topbar { border-bottom-color: var(--line-subtle); }
+.phone.light-header .capsule { border-color: #E2E8F2; }
+
+.nav-back {
+  position: absolute; left: 10px; width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-back:hover { background: rgba(128,148,178,0.14); }
+.nav-back-chevron {
+  width: 9px; height: 9px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg); margin-left: 4px;
+}
+.nav-brand { display: flex; align-items: center; gap: 6px; }
+.nav-monogram {
+  width: 18px; height: 18px; border-radius: 5px;
+  background: linear-gradient(135deg, #2868D9, #5B9BFF);
+  position: relative; box-shadow: 0 2px 8px rgba(40,104,217,0.45);
+}
+.nav-monogram:before { content:""; position:absolute; width:9px; height:2px; border-radius:2px; background:#fff; top:5px; left:4px; }
+.nav-monogram:after { content:""; position:absolute; width:6px; height:2px; border-radius:2px; background:#E8C98F; bottom:5px; left:4px; }
+.brand-cn { font-size: 16px; font-weight: 700; letter-spacing: 0.8px; }
+.brand-dot { opacity: .45; }
+.brand-en { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; opacity: .72; }
+.nav-title { font-size: 16px; font-weight: 600; letter-spacing: 0.4px; }
+
+.capsule {
+  position: absolute; right: 14px; top: 9px; height: 28px; padding: 0 10px;
+  border-radius: 14px; border: 1px solid rgba(255,255,255,0.22);
+  display: flex; align-items: center; gap: 10px;
+}
+.capsule:after { content:""; position:absolute; left:33px; top:6px; bottom:6px; width:1px; background:currentColor; opacity:.16; }
+.cap-dots { font-size: 12px; letter-spacing: 1px; margin-top: -3px; }
+.cap-circle { width: 13px; height: 13px; border: 1.8px solid currentColor; border-radius: 50%; position: relative; margin-left: 2px; }
+.cap-circle:after { content:""; position:absolute; inset:3px; border-radius:50%; background:currentColor; }
+
+/* 滚动视口 */
+.viewport {
+  flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; position: relative;
+}
+.viewport::-webkit-scrollbar { display: none; }
+.page { animation: fadeUp .18s ease; }
+@keyframes fadeUp { from { opacity: .7; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* 悬浮毛玻璃 TabBar */
+.tabbar-wrap {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 30;
+  padding: 0 14px 14px; pointer-events: none;
+}
+.tabbar-glass {
+  pointer-events: auto; height: 60px; border-radius: 19px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(215, 226, 240, 0.88);
+  box-shadow: 0 10px 26px rgba(11, 20, 38, 0.11), 0 1px 0 rgba(255,255,255,0.9) inset;
+  display: flex; align-items: center; justify-content: space-around; padding: 0 10px;
+}
+.tabbar-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 100%;
+}
+.tabbar-pill {
+  width: 48px; height: 27px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  transition: background .18s;
+}
+.tabbar-pill.is-active { background: #EBF2FE; }
+.tabbar-icon { width: 21px; height: 21px; object-fit: contain; }
+.tabbar-label { font-size: 10px; font-weight: 500; color: #8894A6; }
+.tabbar-item.is-active .tabbar-label { color: #2868D9; font-weight: 600; }
+
+/* 通用排版 */
+.eyebrow { font-size: 9.5px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; line-height: 1.3; }
+.tab-bottom { height: 90px; }
+.detail-bottom { height: 34px; }
+.brand-footer { display: flex; flex-direction: column; align-items: center; padding: 28px 16px 12px; }
+.brand-footer-line { width: 34px; height: 1px; background: linear-gradient(90deg, transparent, #C2CFE0, transparent); margin-bottom: 12px; }
+.brand-footer-row { display: flex; align-items: center; gap: 8px; }
+.brand-footer-mark { font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #5D6F88; }
+.brand-footer-dot { width: 4px; height: 4px; border-radius: 50%; background: #C9A96E; }
+.brand-footer-sub { font-size: 10px; color: #95A3B5; letter-spacing: 1px; }
+
+/* ==================== 首页 ==================== */
+.hero-section {
+  position: relative; overflow: hidden;
+  background: linear-gradient(168deg, #0B1426 0%, #101E38 62%, #162B4E 100%);
+  color: #fff; padding: 14px 20px 0;
+}
+.hero-grid-bg {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(146,174,236,0.22) 1px, transparent 1px);
+  background-size: 17px 17px; opacity: .55; pointer-events: none;
+}
+.hero-glow-orb {
+  position: absolute; width: 220px; height: 220px; right: -60px; top: -40px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(64,130,245,0.28) 0%, transparent 70%); pointer-events: none;
+}
+.hero-art {
+  position: absolute; right: -14px; top: 14px; width: 162px; height: 170px; opacity: .94; pointer-events: none; object-fit: contain;
+}
+.hero-inner { position: relative; z-index: 2; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+}
+.hero-badge-dot { width: 5px; height: 5px; border-radius: 50%; background: #C9A96E; box-shadow: 0 0 6px rgba(201,169,110,0.85); }
+.hero-eyebrow { color: #B4C5DF; font-size: 8.5px; letter-spacing: 1.3px; }
+.hero-title { margin-top: 14px; font-size: 32px; font-weight: 700; line-height: 1.32; letter-spacing: 1px; }
+.hero-title-accent { color: #93B8FF; }
+.hero-subtitle { margin-top: 11px; max-width: 235px; font-size: 12px; line-height: 1.85; color: #A9BAD2; }
+.stats-bar {
+  margin-top: 22px; padding: 16px 0 19px; border-top: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+}
+.stat-item { flex: 1; min-width: 0; }
+.stat-item + .stat-item { border-left: 1px solid rgba(255,255,255,0.12); padding-left: 12px; }
+.stat-num-row { display: flex; align-items: baseline; gap: 2px; }
+.stat-num { font-size: 22px; font-weight: 700; line-height: 1.1; }
+.stat-unit { font-size: 13px; font-weight: 600; color: #93B8FF; }
+.stat-label { margin-top: 6px; font-size: 10px; color: #9FB1CA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.quick-strip { display: flex; background: #fff; border-bottom: 1px solid var(--line-subtle); padding: 13px 10px; }
+.quick-tab { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 3px 0; }
+.quick-tab + .quick-tab { border-left: 1px solid var(--line-subtle); }
+.quick-dot { width: 6px; height: 6px; border-radius: 50%; }
+.quick-name { font-size: 12.5px; font-weight: 600; }
+.quick-count { font-size: 10px; color: var(--ink-muted); }
+
+.content-wrap { padding: 20px 16px 0; }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 13px; }
+.section-eyebrow { display: block; color: var(--ink-muted); margin-bottom: 4px; }
+.section-title { font-size: 19px; font-weight: 700; }
+.section-meta { font-size: 11px; color: var(--ink-muted); }
+
+.domain-list { display: flex; flex-direction: column; gap: 12px; }
+.domain-card {
+  position: relative; overflow: hidden; background: #fff; border-radius: 15px;
+  border: 1px solid var(--line-subtle); padding: 17px 16px 15px;
+  box-shadow: 0 5px 16px rgba(19,32,51,0.04); text-align: left; width: 100%;
+  transition: transform .15s, border-color .15s;
+}
+.domain-card:hover { border-color: #B9CDE8; transform: translateY(-1px); }
+.domain-accent-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.domain-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.domain-index-pill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px;
+  border: 1px solid transparent; font-size: 9px; font-weight: 700; letter-spacing: 0.8px;
+}
+.domain-name { margin-top: 8px; font-size: 19px; font-weight: 700; }
+.domain-count-box { text-align: right; }
+.domain-count-num { font-size: 23px; font-weight: 700; line-height: 1; }
+.domain-count-unit { font-size: 9.5px; color: var(--ink-muted); margin-top: 3px; }
+.domain-desc { margin-top: 8px; font-size: 12px; line-height: 1.75; color: var(--ink-secondary); }
+.domain-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.domain-chip {
+  padding: 5px 10px; border-radius: 6px; background: #F4F7FB; border: 1px solid #E5ECF5;
+  font-size: 11px; color: #364860; font-weight: 500;
+}
+.domain-chip:hover { background: #E9F0FA; }
+.domain-chip.chip-more { background: transparent; border-style: dashed; color: var(--ink-muted); }
+.domain-card-foot {
+  margin-top: 13px; padding-top: 11px; border-top: 1px solid #EEF2F7;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.domain-tagline { font-size: 10.5px; color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.domain-enter { font-size: 11.5px; font-weight: 600; flex-shrink: 0; }
+
+.products-banner {
+  position: relative; overflow: hidden; margin-top: 16px; border-radius: 15px; width: 100%; text-align: left;
+  background: linear-gradient(145deg, #0D1A32 0%, #152A4E 65%, #1E3E72 100%);
+  padding: 18px 17px; color: #fff; box-shadow: 0 9px 22px rgba(11,20,38,0.14);
+}
+.banner-head { display: flex; align-items: flex-start; justify-content: space-between; }
+.banner-eyebrow { color: #C9A96E; display: block; margin-bottom: 4px; }
+.banner-title { font-size: 18px; font-weight: 700; }
+.banner-cta {
+  padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2); font-size: 11px;
+}
+.banner-desc { margin-top: 8px; font-size: 11.5px; color: #B4C5DF; line-height: 1.7; }
+.banner-tags { display: flex; gap: 7px; margin-top: 12px; }
+.banner-tag {
+  flex: 1; padding: 8px; border-radius: 8px; background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.banner-tag-name { font-size: 12px; font-weight: 600; }
+.banner-tag-type { font-size: 9px; color: #93B8FF; margin-top: 2px; }
+
+.trust-card {
+  margin-top: 14px; border-radius: 15px; background: #EDF2FA; border: 1px solid #DCE6F5;
+  padding: 17px 16px; width: 100%; text-align: left;
+}
+.trust-top { display: flex; align-items: center; justify-content: space-between; }
+.trust-eyebrow { color: #5E7699; display: block; margin-bottom: 4px; }
+.trust-title { font-size: 16px; font-weight: 700; }
+.trust-arrow-circle {
+  width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #2868D9;
+  display: grid; place-items: center; font-size: 14px; font-weight: 700;
+  box-shadow: 0 3px 10px rgba(40,104,217,0.12);
+}
+.trust-marquee { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 11px; }
+.trust-client { padding: 4px 8px; border-radius: 5px; background: rgba(255,255,255,0.85); font-size: 10px; font-weight: 600; color: #465B76; }
+.trust-foot { margin-top: 10px; font-size: 11px; color: #6B7E97; }
+
+/* ==================== 板块细分页 ==================== */
+.domain-switcher { display: flex; gap: 8px; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line-subtle); }
+.switch-pill {
+  flex: 1; height: 34px; border-radius: 8px; background: #F4F6FA; border: 1px solid #E7ECF4;
+  color: #5C6C82; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; justify-content: center;
+}
+.domain-hero { padding: 18px 18px 19px; border-bottom: 1px solid var(--line-subtle); }
+.domain-hero-top { display: flex; align-items: center; justify-content: space-between; }
+.domain-hero-count { padding: 4px 10px; border-radius: 999px; border: 1px solid transparent; font-size: 13px; font-weight: 700; background: #fff; }
+.domain-hero-title { margin-top: 8px; font-size: 24px; font-weight: 700; }
+.domain-hero-sub { margin-top: 7px; font-size: 12px; line-height: 1.8; color: var(--ink-secondary); }
+.modules-wrap { padding: 17px 15px 0; }
+.modules-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.modules-title { font-size: 16px; font-weight: 700; }
+.modules-hint { font-size: 10.5px; color: var(--ink-muted); }
+.modules-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.module-card {
+  background: #fff; border: 1px solid var(--line-subtle); border-radius: 13px; padding: 13px 12px 12px;
+  display: flex; flex-direction: column; text-align: left; box-shadow: 0 4px 12px rgba(19,32,51,0.035);
+}
+.module-card:hover { border-color: #B4C8E6; }
+.module-top { display: flex; align-items: center; justify-content: space-between; }
+.module-badge { padding: 3px 8px; border-radius: 5px; font-size: 10.5px; font-weight: 700; }
+.module-name { margin-top: 10px; font-size: 14.5px; font-weight: 700; line-height: 1.4; }
+.module-note { margin-top: 4px; font-size: 10px; color: var(--ink-muted); }
+.module-short { margin-top: 7px; font-size: 11px; line-height: 1.65; color: var(--ink-secondary); flex: 1; }
+.module-foot { margin-top: 10px; padding-top: 8px; border-top: 1px solid #F0F3F8; font-size: 10.5px; font-weight: 600; }
+
+/* ==================== 服务详情页 ==================== */
+.detail-hero { position: relative; overflow: hidden; padding: 18px 18px 20px; border-bottom: 1px solid var(--line-subtle); }
+.hero-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; z-index: 2; }
+.hero-cat-pill { padding: 4px 10px; border-radius: 999px; border: 1px solid transparent; background: #fff; font-size: 10.5px; font-weight: 600; }
+.hero-name { margin-top: 11px; font-size: 24px; font-weight: 700; position: relative; z-index: 2; }
+.hero-short { margin-top: 7px; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.75; position: relative; z-index: 2; }
+.hero-watermark { position: absolute; right: 14px; bottom: -12px; font-size: 82px; font-weight: 800; line-height: 1; opacity: .06; }
+.detail-body { padding: 6px 16px 0; }
+.detail-section { margin-top: 20px; }
+.sec-head { display: flex; align-items: baseline; gap: 7px; margin-bottom: 10px; }
+.sec-no { font-size: 12px; font-weight: 700; }
+.sec-title { font-size: 16.5px; font-weight: 700; }
+.card-block { background: #fff; border: 1px solid var(--line-subtle); border-radius: 13px; padding: 16px 15px; }
+.intro-text { font-size: 13px; line-height: 1.95; color: #3E4F66; text-align: justify; }
+.deliverables-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px solid #EEF2F7; }
+.sub-label { font-size: 11px; font-weight: 600; color: var(--ink-muted); margin-bottom: 8px; display: block; }
+.deliver-item { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 12px; font-weight: 500; }
+.deliver-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.case-card { background: #fff; border: 1px solid var(--line-subtle); border-radius: 13px; padding: 15px; }
+.case-card-head { display: flex; align-items: center; justify-content: space-between; }
+.case-tag { padding: 3px 8px; border-radius: 5px; font-size: 10px; font-weight: 600; }
+.case-verified { font-size: 10px; color: var(--ink-muted); }
+.case-title { margin-top: 9px; font-size: 15px; font-weight: 700; line-height: 1.45; }
+.case-summary { margin-top: 6px; font-size: 12px; line-height: 1.85; color: var(--ink-secondary); }
+.case-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.case-metric { padding: 4px 8px; border-radius: 5px; background: #F4F7FB; font-size: 10.5px; color: #384A63; font-weight: 500; }
+.more-case-bar {
+  margin-top: 10px; background: #EEF3FA; border: 1px solid #DCE6F5; border-radius: 10px;
+  padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left;
+}
+.more-case-text { font-size: 11px; color: #546883; line-height: 1.5; }
+.more-case-link { font-size: 11px; font-weight: 600; flex-shrink: 0; }
+.step-row { display: flex; gap: 11px; }
+.step-rail { display: flex; flex-direction: column; align-items: center; width: 26px; flex-shrink: 0; }
+.step-node { width: 24px; height: 24px; border-radius: 50%; border: 1px solid transparent; display: grid; place-items: center; font-size: 10px; font-weight: 700; flex-shrink: 0; }
+.step-line { width: 1px; flex: 1; min-height: 22px; background: #E2EAF4; margin: 4px 0; }
+.step-content { flex: 1; padding-bottom: 15px; }
+.step-row:last-child .step-content { padding-bottom: 2px; }
+.step-title { font-size: 14px; font-weight: 700; }
+.step-desc { margin-top: 4px; font-size: 11.5px; line-height: 1.7; color: var(--ink-secondary); }
+.pricing-card { background: #fff; border: 1px solid #DCE5F2; border-radius: 14px; overflow: hidden; }
+.pricing-top { padding: 15px; background: linear-gradient(135deg, #F8FAFD, #EEF4FC); border-bottom: 1px solid #E5EDF8; }
+.pricing-eyebrow { font-size: 9px; letter-spacing: 1.5px; color: #7D91AD; font-weight: 600; }
+.pricing-mode { margin-top: 5px; font-size: 15px; font-weight: 700; }
+.pricing-ref { margin-top: 4px; font-size: 11.5px; color: var(--ink-secondary); }
+.pricing-milestones { padding: 13px 15px; }
+.milestone-item { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; font-size: 12px; }
+.milestone-num { width: 18px; height: 18px; border-radius: 50%; background: #EDF3FC; color: #2868D9; font-size: 10px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+.pricing-guarantee { padding: 11px 15px 13px; background: #FAFBFD; border-top: 1px solid #EEF2F7; display: flex; align-items: flex-start; gap: 8px; font-size: 11px; color: var(--ink-secondary); }
+.guarantee-badge { padding: 2px 6px; border-radius: 4px; background: rgba(201,169,110,0.18); color: #8E6A2A; font-size: 9.5px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+
+/* ==================== 产品页 & 产品详情 ==================== */
+.catalog-hero { position: relative; overflow: hidden; background: #fff; padding: 18px 19px 17px; }
+.catalog-watermark { position: absolute; right: 17px; top: 14px; font-size: 86px; font-weight: 800; line-height: 1; color: #EEF2F7; letter-spacing: -4px; }
+.catalog-title { position: relative; z-index: 1; margin-top: 8px; font-size: 26px; font-weight: 700; line-height: 1.35; }
+.catalog-sub { position: relative; z-index: 1; margin-top: 8px; font-size: 11.5px; line-height: 1.75; color: var(--ink-secondary); }
+.filter-bar { display: flex; gap: 8px; padding: 8px 16px 13px; background: #fff; border-bottom: 1px solid var(--line-subtle); }
+.filter-pill { flex: 1; height: 34px; border-radius: 8px; background: #F3F6FA; color: #6B7B90; font-size: 11.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.filter-pill.is-active { background: #0F1D35; color: #fff; }
+.catalog-body { padding: 15px 15px 0; }
+.product-list { display: flex; flex-direction: column; gap: 14px; }
+.product-card { background: #fff; border-radius: 15px; border: 1px solid var(--line-subtle); overflow: hidden; box-shadow: 0 6px 18px rgba(19,32,51,0.055); }
+.product-banner { position: relative; overflow: hidden; padding: 15px; color: #fff; }
+.banner-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.banner-index { font-size: 9px; letter-spacing: 1px; color: rgba(255,255,255,0.72); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.type-badge { padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25); font-size: 9.5px; font-weight: 600; flex-shrink: 0; }
+.banner-name-row { margin-top: 10px; display: flex; align-items: baseline; justify-content: space-between; }
+.product-name { font-size: 20px; font-weight: 700; }
+.product-status { font-size: 10px; color: #E2C58E; }
+.product-tagline { margin-top: 5px; font-size: 11.5px; color: rgba(255,255,255,0.85); }
+.product-body { padding: 14px 15px 15px; }
+.product-summary { font-size: 12px; line-height: 1.8; color: var(--ink-secondary); }
+.product-metrics { margin-top: 12px; padding: 10px 9px; border-radius: 10px; background: #F6F8FC; border: 1px solid #EAF0F7; display: flex; gap: 6px; }
+.p-metric { flex: 1; min-width: 0; }
+.p-metric + .p-metric { border-left: 1px solid #E3EAF3; padding-left: 7px; }
+.p-metric-val { font-size: 13px; font-weight: 700; }
+.p-metric-lab { font-size: 9.5px; color: var(--ink-muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.product-actions { margin-top: 12px; display: flex; gap: 8px; }
+.btn-primary { flex: 1.3; height: 38px; border-radius: 9px; color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 5px; }
+.btn-ghost { flex: 1; height: 38px; border-radius: 9px; background: #F4F7FB; border: 1px solid #E2E9F3; color: #364860; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+
+.pdetail-hero { position: relative; overflow: hidden; padding: 14px 19px 22px; color: #fff; }
+.hero-cta-row { margin-top: 16px; display: flex; gap: 8px; }
+.hero-btn-primary { flex: 1; height: 41px; border-radius: 10px; background: #fff; color: #0F1D35; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 5px; }
+.hero-btn-secondary { flex: 1; height: 41px; border-radius: 10px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #fff; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.feature-card { background: #fff; border: 1px solid var(--line-subtle); border-radius: 12px; padding: 14px; margin-bottom: 9px; }
+.feature-top { display: flex; align-items: center; gap: 8px; }
+.feature-num { width: 24px; height: 24px; border-radius: 7px; font-size: 10.5px; font-weight: 700; display: grid; place-items: center; }
+.feature-title { font-size: 14.5px; font-weight: 700; }
+.feature-desc { margin-top: 7px; font-size: 12px; line-height: 1.8; color: var(--ink-secondary); }
+
+/* ==================== 关于我们 ==================== */
+.about-hero { position: relative; overflow: hidden; background: linear-gradient(165deg, #0B1426 0%, #11203B 65%, #172D54 100%); color: #fff; padding: 20px 21px 28px; }
+.about-orbit { position: absolute; border-radius: 50%; border: 1px solid rgba(147,184,255,0.16); pointer-events: none; }
+.orbit-1 { width: 220px; height: 220px; right: -85px; top: -20px; }
+.orbit-2 { width: 165px; height: 165px; right: -58px; top: 8px; border-color: rgba(201,169,110,0.2); }
+.about-title { margin-top: 12px; font-size: 28px; font-weight: 700; line-height: 1.42; }
+.about-sub { margin-top: 11px; font-size: 12px; line-height: 1.85; color: #A7B8D1; }
+.about-body { padding: 6px 16px 0; }
+.about-section { margin-top: 22px; }
+.ab-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.ab-title { font-size: 18px; font-weight: 700; }
+.team-card { background: #fff; border: 1px solid var(--line-subtle); border-radius: 13px; padding: 15px; margin-bottom: 10px; }
+.team-card-top { display: flex; align-items: center; gap: 10px; }
+.team-index { width: 28px; height: 28px; border-radius: 8px; background: #0F1D35; color: #E2C58E; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+.team-name { font-size: 15px; font-weight: 700; }
+.team-en { font-size: 8.5px; letter-spacing: 1px; color: var(--ink-muted); }
+.team-member-note { display: inline-block; margin-top: 9px; padding: 3px 8px; border-radius: 5px; background: #EDF3FC; color: #2868D9; font-size: 10px; font-weight: 600; }
+.team-desc { margin-top: 7px; font-size: 12px; line-height: 1.8; color: var(--ink-secondary); }
+.team-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.team-tag { padding: 3px 8px; border-radius: 999px; background: #F4F7FB; border: 1px solid #E5ECF5; font-size: 10px; color: #50627A; }
+.cap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.cap-card { background: #fff; border: 1px solid var(--line-subtle); border-radius: 12px; padding: 14px 12px; }
+.cap-card.cap-featured { background: #EAF1FC; border-color: #D7E5FA; }
+.cap-title { font-size: 14px; font-weight: 700; margin-top: 8px; }
+.cap-desc { font-size: 10.5px; line-height: 1.75; color: var(--ink-secondary); margin-top: 6px; }
+.client-wall {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #fff; border-top: 1px solid #E2E8F0; border-left: 1px solid #E2E8F0;
+  border-radius: 12px; overflow: hidden;
+}
+.client-cell {
+  min-height: 50px; padding: 8px 9px; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-size: 12px; font-weight: 600; color: #53647A;
+}
+.client-cell.is-inst { color: #1D3458; font-weight: 700; }
+.find-card { background: #fff; border: 1px solid var(--line-subtle); border-radius: 12px; padding: 14px 15px; margin-bottom: 9px; width: 100%; text-align: left; }
+.find-label { font-size: 10px; color: var(--ink-muted); }
+.find-val { margin-top: 4px; font-size: 14px; font-weight: 700; }
+.find-sub { margin-top: 4px; font-size: 11px; color: var(--ink-secondary); }
+.find-action { margin-top: 8px; font-size: 11px; font-weight: 600; color: #2868D9; }
+
+/* 咨询卡片 */
+.contact-card {
+  position: relative; overflow: hidden; border-radius: 16px; margin-top: 20px;
+  background: linear-gradient(155deg, #0D1930 0%, #132545 65%, #18325D 100%);
+  padding: 20px 18px 16px; color: #fff; box-shadow: 0 11px 28px rgba(11,20,38,0.16);
+}
+.contact-eyebrow { font-size: 9px; letter-spacing: 1.8px; color: #C9A96E; font-weight: 600; }
+.contact-title { margin-top: 5px; font-size: 18px; font-weight: 700; }
+.contact-sub { margin-top: 5px; font-size: 11.5px; color: #A6B8D2; }
+.contact-main { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.qr-box {
+  width: 86px; height: 86px; flex-shrink: 0; border-radius: 11px; background: #fff; padding: 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; color: #132033;
+}
+.wechat-id { font-size: 15px; font-weight: 700; margin-top: 3px; }
+.copy-btn {
+  margin-top: 8px; display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px; border-radius: 999px;
+  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24); font-size: 11px; font-weight: 600; color: #fff;
+}
+.info-row {
+  margin-top: 13px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: space-between; width: 100%; font-size: 11.5px; color: #E7EEF9;
+}
+.info-action { font-size: 10px; color: #C9A96E; padding: 2px 8px; border-radius: 999px; background: rgba(201,169,110,0.16); }
+
+/* Toast */
+.toast {
+  position: absolute; z-index: 50; bottom: 86px; left: 50%; transform: translate(-50%, 8px);
+  background: rgba(15, 29, 53, 0.94); color: #fff; padding: 9px 16px; border-radius: 10px;
+  font-size: 12px; opacity: 0; pointer-events: none; transition: all .18s; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 900px) {
+  .desktop-aside { display: none; }
+}
+@media (max-width: 480px) {
+  body { padding: 0; background: var(--bg-paper); }
+  .phone { width: 100%; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<aside class="desktop-aside">
+  <div class="aside-brand">
+    <div class="aside-monogram"></div>
+    <span class="aside-brand-text">深屿科技</span>
+  </div>
+  <div class="aside-kicker">WECHAT MINI PROGRAM · LIVE PREVIEW</div>
+  <h1>深海礁屿，<br>精密科技美学。</h1>
+  <p>1:1 还原微信小程序真实数据与页面交互。可直接在右侧手机框内点击体验全部 3 个主页面、三大技术板块细分、19 项服务详情与 5 款自研产品。</p>
+  <div class="aside-divider"></div>
+  <div class="aside-pills">
+    <button class="aside-pill" onclick="go('home')">首页</button>
+    <button class="aside-pill" onclick="go('domain/research')">科研细分</button>
+    <button class="aside-pill" onclick="go('service/06')">算法案例详情</button>
+    <button class="aside-pill" onclick="go('products')">产品矩阵</button>
+    <button class="aside-pill" onclick="go('product/paper-media-suite')">纸媒软件详情</button>
+    <button class="aside-pill" onclick="go('about')">关于我们</button>
+  </div>
+  <div class="aside-foot">SHENYU TECH · 3 主页面 · 19 服务 · 5 自研产品</div>
+</aside>
+
+<div class="phone" id="phone">
+  <div class="status-bar"><span>9:41</span><span>5G · 100%</span></div>
+  <header class="topbar" id="topbar"></header>
+  <main class="viewport" id="viewport"></main>
+  <nav class="tabbar-wrap" id="tabbar"></nav>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+const D = {"BRAND":{"name":"深屿科技","enName":"SHENYU TECH","tagline":"技术的深度，与创作的温度。","heroEyebrow":"SHENYU TECH · RESEARCH / ENGINEERING / DESIGN","heroTitleLine1":"科研、开发","heroTitleLine2":"与","heroTitleAccent":"设计服务","heroSubtitle":"从科研支持、软件工程到品牌视觉，让专业想法成为清晰可见、经得起验证的成果。","footerText":"深屿科技 SHENYU TECH · 科研 / 开发 / 设计","foundedNote":"深耕科研赋能 · 软件研发 · 品牌设计"},"HERO_STATS":[{"value":"千卡","unit":"级","label":"GPU集群资源支撑"},{"value":"4,182","unit":"","label":"4天汇聚的硕博用户"},{"value":"1,200","unit":"+","label":"相关科研付费订单"}],"TRUST_HIGHLIGHTS":[{"code":"01","title":"算力支撑","desc":"千卡级 GPU 集群资源支撑，服务大模型训练、在线推理与大规模科研计算。","accent":"#2868D9"},{"code":"02","title":"科研支持","desc":"打通文献筛选、实验方案、算法研发、数据统计与高质量学术成果表达。","accent":"#2B5FC7"},{"code":"03","title":"软件开发","desc":"覆盖微信小程序、品牌网站、Agent 智能体编排与自定义 Skills 工程化交付。","accent":"#1F6E78"},{"code":"04","title":"视觉设计","desc":"涵盖科研绘图、学术与路演 PPT、品牌标志、宣传物料及产品界面视觉规范。","accent":"#A46B33"}],"TEAM_INTRO":{"summary":"深屿科技是一支由高校硕博科研背景人才、资深全栈与 AI 算法工程师、以及品牌视觉设计师共同组成的跨学科技术团队。我们以算力基础设施与工程能力为底座，围绕科研赋能、软件产品定制与专业视觉设计三大方向，为高校课题组、科研院所与科技企业提供高标准、可落地的交付服务。","groups":[{"index":"01","name":"科研与算法团队","en":"RESEARCH & ALGORITHM","membersNote":"国内外知名高校硕博为核心","desc":"具备丰富的 SCI 论文发表、国自然基金申报、实验设计与深度学习算法研发经验，深谙学术逻辑与工程落地之间的桥梁。","tags":["论文与基金","生信/AI算法","OCR与图像处理","数据统计"]},{"index":"02","name":"全栈与智能体工程团队","en":"FULL-STACK & AI AGENT","membersNote":"资深产品架构与前后端工程师","desc":"专注于微信小程序、Web 平台、量化系统、桌面端软件及大模型 Agent/Skills 工作流编排，坚持高可用架构与清晰代码交付。","tags":["微信小程序","Web平台","Agent编排","桌面软件"]},{"index":"03","name":"视觉与产品设计团队","en":"VISUAL & PRODUCT DESIGN","membersNote":"科研绘图与商业设计双轨专家","desc":"将严谨的信息架构与克制的高级美学结合，打造兼具辨识度与专业信任感的科研机制图、品牌识别系统与交互界面。","tags":["科研绘图","UI/UX规范","品牌VI","路演PPT"]}]},"CLIENTS":[{"name":"浙江大学","fullName":"浙江大学","type":"institution"},{"name":"清华大学","fullName":"清华大学","type":"institution"},{"name":"复旦大学","fullName":"复旦大学","type":"institution"},{"name":"厦门大学","fullName":"厦门大学","type":"institution"},{"name":"中国农业大学","fullName":"中国农业大学","type":"institution"},{"name":"哈佛大学","fullName":"哈佛大学","type":"institution"},{"name":"剑桥大学","fullName":"剑桥大学","type":"institution"},{"name":"帝国理工学院","fullName":"帝国理工学院","type":"institution"},{"name":"奥斯陆市政府","fullName":"奥斯陆市政府","type":"institution"},{"name":"中国中检","fullName":"中国中检","type":"enterprise"},{"name":"前方科技","fullName":"前方科技","type":"enterprise"},{"name":"科兴","fullName":"科兴","type":"enterprise"},{"name":"百普赛斯","fullName":"百普赛斯","type":"enterprise"},{"name":"百诚医药","fullName":"百诚医药","type":"enterprise"},{"name":"国浩律师事务所","fullName":"国浩律师（杭州）事务所","type":"enterprise"},{"name":"诗迈集团","fullName":"诗迈集团","type":"enterprise"},{"name":"海昶生物","fullName":"海昶生物","type":"enterprise"},{"name":"尚健生物","fullName":"杭州尚健生物技术股份有限公司","type":"enterprise"},{"name":"纽安津生物","fullName":"杭州纽安津生物科技有限公司","type":"enterprise"},{"name":"东抗生物","fullName":"东抗生物","type":"enterprise"},{"name":"中农颖泰","fullName":"中农颖泰","type":"enterprise"},{"name":"康佰裕","fullName":"康佰裕","type":"enterprise"},{"name":"旭瑞生物","fullName":"浙江旭瑞生物科技有限公司","type":"enterprise"},{"name":"京科助研","fullName":"京科助研（北京）科技有限公司","type":"enterprise"},{"name":"三京生物","fullName":"杭州三京生物科技有限公司","type":"enterprise"},{"name":"立顶医疗","fullName":"南京立顶医疗科技有限公司","type":"enterprise"}],"CONTACT":{"wechat":"ShenyuTech_BD","wechatNote":"添加商务微信，备注“合作咨询”优先响应","qrImage":"","website":"https://flolab.cn","websiteDisplay":"flolab.cn","email":"contact@flolab.cn","workHours":"周一至周日 09:00 - 22:00（全年在线响应）","locationName":"深屿科技 · 杭州研发中心","address":"浙江省杭州市（支持全国线上协同与驻场深度对接）","latitude":30.2741,"longitude":120.1551},"DOMAINS":[{"key":"research","index":"01","name":"科研领域","shortName":"科研","en":"RESEARCH & SCIENCE","tagline":"文献 · 方案 · 算法 · 科研成果表达","subtitle":"覆盖论文润色、基金申报、实验方案、科研绘图、算法开发与统计可视化全链路科研支持。","color":"#2B5FC7","tint":"#EDF3FC","borderTint":"#D6E4FA","badgeText":"8 项细分服务","highlights":["论文润色排版","基金申报辅助","科研绘图","算法与数据"]},{"key":"development","index":"02","name":"开发领域","shortName":"开发","en":"ENGINEERING & AI","tagline":"小程序 · 网站 · Agent 智能体 · Skills","subtitle":"围绕真实业务与科研场景，交付高可用微信小程序、品牌官网及大模型智能体工作流。","color":"#1F6E78","tint":"#E9F4F5","borderTint":"#CBE4E7","badgeText":"4 项细分服务","highlights":["小程序定制","品牌网站搭建","Agent智能体","自定义Skills"]},{"key":"design","index":"03","name":"设计领域","shortName":"设计","en":"DESIGN & BRAND","tagline":"品牌视觉 · 产品界面 · 路演与出版物","subtitle":"以克制的高级美学服务个人作品集、品牌标志、宣传册、UI 界面与产品方案呈现。","color":"#A46B33","tint":"#F8F1E8","borderTint":"#EBD9C3","badgeText":"7 项细分服务","highlights":["UI界面设计","品牌Logo/宣传册","路演与大创PPT","产品设计"]}],"SERVICES":[{"id":"01","domain":"research","name":"论文润色与排版","en":"MANUSCRIPT POLISHING","short":"优化论文表达与格式，整理稿件规范呈现。","homeNote":"表达优化 · 稿件整理","intro":"围绕已有中文或英文论文稿件，提供学术语言润色、逻辑衔接优化、图表与参考文献格式整理，以及目标期刊或学位论文规范排版，帮助研究成果获得更清晰、专业、符合发表标准的呈现。","deliverables":["润色修订版（含批注）","净稿定稿文件","期刊/学位格式排版稿","修改要点说明清单"],"cases":[{"title":"SCI 生物医药期刊英文稿件深度润色与返修排版","tag":"学术发表","summary":"针对生信与临床结合稿件进行逐段语言重构与审稿意见逐条回应整理，统一图表字体、分辨率与参考文献体例，助力稿件顺利进入二审录用。","metrics":["审稿周期缩短","图表与格式 100% 合规"]}],"flow":[{"title":"稿件与要求沟通","desc":"明确目标期刊/院校格式规范、语种与截止时间。"},{"title":"深度润色与排版","desc":"同领域硕博专家执行语言精修、逻辑梳理与版式统一。"},{"title":"批注核对与微调","desc":"交付带修订痕迹稿件，逐项确认专业术语与表述细节。"},{"title":"成稿定版交付","desc":"输出最终可直接投稿或提交的高规范文档。"}],"pricing":{"mode":"按字数 / 篇幅与服务深度阶梯计价","reference":"根据稿件字数、语种及排版复杂度透明报价","milestones":["需求确认后支付 50% 启动款","初稿验收满意后支付 50% 尾款交付定稿"],"guarantee":"支持正规对公合同与增值税发票，免费提供 2 轮细节微调。"}},{"id":"02","domain":"research","name":"基金申报辅助","en":"GRANT PROPOSAL SUPPORT","short":"梳理申报逻辑、技术路线与材料专业表达。","homeNote":"申报逻辑 · 技术路线","intro":"结合申请人的前期研究基础与项目申报指南，协助凝练关键科学问题、梳理研究内容与创新点、绘制高质量技术路线图，并对申请书整体结构与行文表达进行系统性打磨。","deliverables":["申请书结构与逻辑诊断报告","正文文字打磨稿","高清可编辑技术路线图","申报材料排版成稿"],"cases":[{"title":"国自然青年/面上项目技术路线重构与全文润色","tag":"基金申报","summary":"协助课题组从零散前期数据中提炼核心假说，构建三层递进式研究框架并配套重绘全部机制与技术路线图，大幅提升评审专家阅读效率。","metrics":["逻辑链条闭环","高可读性视觉路线图"]}],"flow":[{"title":"研究基础与指南沟通","desc":"了解前期成果、申报类别及重点评审维度。"},{"title":"逻辑框架与路线梳理","desc":"确立科学问题主线、研究模块与技术路线草图。"},{"title":"材料打磨与配图制作","desc":"优化立项依据与方案表述，同步完成高清配图。"},{"title":"多轮审校与定稿交付","desc":"结合专家视角复核细节，交付最终申报版本。"}],"pricing":{"mode":"按申报类别与辅导深度定制报价","reference":"提供逻辑诊断、全文润色、全案陪跑三种合作档位","milestones":["签约启动支付 50%","终稿核对通过后支付 50% 尾款"],"guarantee":"签署严格保密协议（NDA），保障研究思路与数据安全，支持科研报销开票。"}},{"id":"03","domain":"research","name":"实验方案设计","en":"EXPERIMENTAL DESIGN","short":"围绕研究目标梳理实验思路、对照与步骤。","homeNote":"研究思路 · 实验步骤","intro":"围绕具体科学问题与实验室现有条件，结合最新高水平文献，系统梳理实验总体路线、关键分组与对照设置、样本量估算、观测指标及统计分析路径，形成可直接讨论与落地的可执行方案。","deliverables":["完整实验设计方案书","分组与对照矩阵表","关键参考文献摘要包","数据分析与预期结果框架"],"cases":[{"title":"多组学联合验证实验方案与对照体系构建","tag":"方案设计","summary":"围绕生物标志物筛选与机制验证目标，统筹细胞、动物与临床队列样本设计，明确阳性/阴性对照与统计学检验方法，避免盲目试错成本。","metrics":["实验路径清晰可执行","显著降低预实验耗材损耗"]}],"flow":[{"title":"研究目标与条件沟通","desc":"确认科学假说、实验室设备条件与预算周期。"},{"title":"前沿文献与方法梳理","desc":"对标顶刊范式，检索并筛选最优实验方法学。"},{"title":"方案编写与对照设计","desc":"完成分组设计、关键参数设定与风险预案。"},{"title":"评审答疑与交付","desc":"线上逐条讲解方案逻辑，按反馈微调后交付。"}],"pricing":{"mode":"按课题复杂度与方案深度项目制计价","reference":"单模块方案或全周期课题设计分档透明报价","milestones":["启动确认支付 50%","完整方案验收交付支付 50%"],"guarantee":"全程一对一科研顾问对接，支持方案答辩前补充答疑。"}},{"id":"04","domain":"research","name":"科研PPT制作","en":"ACADEMIC PRESENTATION","short":"将研究内容整理成逻辑清晰的学术汇报。","homeNote":"学术汇报 · 内容呈现","intro":"面向课题组会、开题报告、中期检查、学位答辩、人才评审及国际学术会议，将论文与数据材料转化为节奏明快、重点突出、视觉高级的学术汇报演示文稿。","deliverables":["16:9 高清可编辑 PPTX 源文件","PDF 便携演示备份","配套图表重绘素材","可选逐页演讲思路提示"],"cases":[{"title":"博士学位答辩与国家级项目结题全套汇报PPT","tag":"学术答辩","summary":"将 60 余页论文精炼为 28 页结构化汇报，重构全部数据图表与机制动画，确保评委在 15 分钟内清晰捕捉核心创新点与工作量。","metrics":["信息密度精准可控","全原生矢量可二次编辑"]}],"flow":[{"title":"汇报场景与素材沟通","desc":"明确汇报时长、听众背景及核心展示成果。"},{"title":"汇报叙事结构整理","desc":"梳理页面目录与每页核心观点，确认大纲。"},{"title":"视觉风格与页面精制","desc":"先定 3 页风格样稿，确认后展开全套精修。"},{"title":"动画调试与成稿交付","desc":"细节微调后交付源文件与字体兼容版。"}],"pricing":{"mode":"按页数与视觉定制等级计价","reference":"提供标准学术排版与高定汇报设计两档方案","milestones":["确认大纲与样页后支付 50%","终稿验收后支付 50%"],"guarantee":"100% 原生可编辑，支持汇报前紧急微调响应。"}},{"id":"05","domain":"research","name":"科研绘图","en":"SCIENTIFIC ILLUSTRATION","short":"将研究机制、技术路线与流程绘成高质感图示。","homeNote":"机制表达 · 科研示意","intro":"依据论文、基金或专利的科学表达目标，绘制高质量机制示意图、TOC 摘要图、技术路线图、实验流程图及期刊封面图，兼顾科学严谨性与顶刊级视觉美感。","deliverables":["300-600 DPI 出版级高清图（TIFF/PNG/PDF）","矢量可编辑源文件（AI/SVG/PPT）","期刊尺寸适配版本"],"cases":[{"title":"Nature/Science 风格信号通路机制图与 TOC 摘要图","tag":"顶刊配图","summary":"依据课题组手绘草图与文字描述，统一分子结构比例与柔和科研配色体系，清晰呈现细胞内递送与靶向调控全过程。","metrics":["符合国际期刊印刷标准","矢量分层便于后续修改"]}],"flow":[{"title":"科学内容与草图沟通","desc":"理解机制细节、元素层级与目标期刊要求。"},{"title":"线稿布局与配色确认","desc":"输出构图草图与色板方案，确保科学无误。"},{"title":"精细矢量绘制","desc":"完成元素精绘、标注规范化与视觉层次打磨。"},{"title":"审校修改与多格式交付","desc":"按反馈调整细节，交付高清图与矢量源文件。"}],"pricing":{"mode":"按单图复杂度与风格类型计价","reference":"流程图/路线图、机制示意图、期刊封面图分档报价","milestones":["启动绘制支付 50%","终图验收后支付 50% 交付无水印源文件"],"guarantee":"交付前不限次科学细节校正，确保投稿格式零返工。"}},{"id":"06","domain":"research","name":"算法开发","en":"ALGORITHM ENGINEERING","short":"围绕科研与业务难题开发算法与计算程序。","homeNote":"算法研发 · 程序实现","intro":"针对科研计算、图像视觉、生信分析与产业业务中的核心技术难题，提供算法方案论证、模型设计与训练、性能调优及工程化封装，依托千卡级 GPU 算力集群高效交付可复现的程序与指标结果。","deliverables":["完整可运行源代码与权重文件","环境配置文档与运行说明","测试集指标评估报告","可选 API/界面封装"],"cases":[{"title":"前方科技纸媒图像处理与高精度 OCR 算法研发","tag":"标杆案例 · 产业落地","summary":"针对历史扫描报纸普遍存在的背透干扰、油污噪点、纸张发黄、版面倾斜及模糊残缺文字等痛点，研发端到端图像增强复原与复杂版面 OCR 识别算法，显著提升数字化归档准确率与自动化效率。","metrics":["攻克背透/发黄/模糊难题","已转化落地为全生命周期纸媒软件"]}],"flow":[{"title":"问题定义与数据评估","desc":"分析输入数据特征、基线效果与目标评价指标。"},{"title":"算法方案与架构设计","desc":"制定技术路线、模型选型与实验验证计划。"},{"title":"编码实现与算力调优","desc":"依托集群算力开展训练、消融实验与效果优化。"},{"title":"结果验证与代码交付","desc":"演示运行效果，交付源码、权重与复现文档。"}],"pricing":{"mode":"按技术难度、算力消耗与里程碑分阶段报价","reference":"需求评估后出具书面技术方案与透明报价单","milestones":["方案确认启动支付 30%-40%","核心指标达标验收后分期结清尾款"],"guarantee":"代码规范注释清晰、支持本地复现指导，签署知识产权与保密协议。"}},{"id":"07","domain":"research","name":"文献筛选","en":"LITERATURE CURATION","short":"按研究主题系统检索、筛选并结构化整理文献。","homeNote":"主题检索 · 文献整理","intro":"围绕特定研究方向、综述撰写或开题调研需求，制定检索策略，跨数据库系统检索并执行初筛、精筛、分类标签化与核心信息抽取，交付清晰的结构化文献台账与研究脉络摘要。","deliverables":["结构化文献筛选表格（Excel/CSV）","分级分类文献全文包","研究现状与脉络梳理摘要","检索式与筛选记录"],"cases":[{"title":"前沿靶点与临床管线专题文献系统筛选与信息抽取","tag":"文献调研","summary":"在 3 天内完成数千篇中英文文献的去重、纳排标准筛选与核心实验参数提取，形成可视化分类台账，助力团队快速锁定研究切入点。","metrics":["纳排标准透明可追溯","大幅压缩前期调研周期"]}],"flow":[{"title":"主题与纳排标准沟通","desc":"明确关键词、时间跨度、期刊范围与抽取字段。"},{"title":"多库系统检索","desc":"在 PubMed/WoS/CNKI 等数据库执行规范检索。"},{"title":"筛选分类与信息抽取","desc":"按标准精筛并提取方法、样本、结论等关键字段。"},{"title":"台账与资料交付","desc":"交付结构化表格与整理好的文献包。"}],"pricing":{"mode":"按文献体量与信息抽取深度计价","reference":"基础检索筛选与深度精读抽取分档报价","milestones":["确认检索范围后支付 50%","验收交付完整台账支付 50%"],"guarantee":"所有文献来源真实可查，严格遵循学术规范。"}},{"id":"08","domain":"research","name":"数据统计可视化","en":"DATA & VISUALIZATION","short":"完成严谨统计分析，并用出版级图表呈现结果。","homeNote":"统计分析 · 图表呈现","intro":"针对科研实验数据或业务数据集，完成数据清洗、假设检验、回归建模、生存分析或高维降维等统计计算，并采用 R/Python 绘制符合顶刊审美标准的矢量统计图表与结果解读。","deliverables":["出版级矢量统计图表（PDF/SVG/PNG）","完整统计分析结果表","可复现分析脚本（R/Python）","统计方法与结果解读说明"],"cases":[{"title":"临床队列多因素统计建模与组合统计图谱绘制","tag":"统计可视化","summary":"完成基线特征表、生存曲线、森林图、热图与 ROC 曲线全套分析，统一期刊配色与排版规范，同步交付可复现 R 脚本。","metrics":["图表直接达到投稿标准","代码完整可复现"]}],"flow":[{"title":"分析目标与数据沟通","desc":"审阅数据结构、变量类型与核心统计问题。"},{"title":"数据清洗与统计建模","desc":"匹配恰当统计方法并输出检验结果。"},{"title":"出版级图表精绘","desc":"统一配色、字号与布局，输出高清晰度图表。"},{"title":"结果核对与脚本交付","desc":"核对统计结论并交付图表与代码。"}],"pricing":{"mode":"按分析模块数量与图表复杂度计价","reference":"单图绘制或全套数据统计打包优惠报价","milestones":["数据确认后支付 50%","图表与结果核对通过支付 50%"],"guarantee":"统计方法严谨可溯源，免费协助响应审稿人关于统计细节的提问。"}},{"id":"09","domain":"development","name":"小程序定制开发","en":"MINI PROGRAM DEVELOPMENT","short":"根据品牌与业务需求定制高颜值微信小程序。","homeNote":"功能规划 · 定制开发","intro":"围绕品牌展示、服务预约、科研工具、垂直社区或企业数字化业务，提供从需求梳理、原型与高定 UI 设计、前后端开发调试到微信审核上线的全链路定制开发服务。","deliverables":["微信小程序完整源码","后端服务与管理后台（按需）","UI 设计稿与交互规范","部署上线与操作手册"],"cases":[{"title":"品牌官网级展示小程序与多端业务小程序矩阵","tag":"小程序开发","summary":"打造高辨识度品牌展示、产品跳转、在线工具与用户留资一体化小程序，兼顾极致视觉表现与丝滑交互体验，助力企业建立对外信任背书。","metrics":["高定美学界面","顺畅通过微信官方审核上线"]}],"flow":[{"title":"业务目标与功能规划","desc":"梳理核心页面、用户路径与技术架构方案。"},{"title":"UI 视觉与交互确认","desc":"输出关键页面高保真视觉稿，定调品牌美学。"},{"title":"全栈开发与真机联调","desc":"完成前端页面、接口联调与多机型适配测试。"},{"title":"提审发布与运维交接","desc":"协助完成备案与微信审核发布，移交全部源码。"}],"pricing":{"mode":"按功能模块与定制等级项目制报价","reference":"品牌展示型 / 业务交互型 / 全栈平台型分档透明报价","milestones":["首付款不超过总额 30%","视觉/开发中节点验收分期支付","上线验收结清尾款"],"guarantee":"源码 100% 归属客户，提供上线后免费质保与 Bug 修复期。"}},{"id":"10","domain":"development","name":"网站搭建","en":"WEB PLATFORM & SITE","short":"为品牌、公司、实验室与产品搭建高质感网站。","homeNote":"品牌官网 · 网站开发","intro":"面向科技企业、高校课题组、初创品牌与软件产品，提供品牌官网、产品文档站、实验室主页及 Web 应用的全流程设计与开发，支持 PC 与移动端自适应及高速云端部署。","deliverables":["响应式网站完整源码","域名解析与 HTTPS 安全部署","SEO 基础优化配置","内容更新维护指南"],"cases":[{"title":"科技企业品牌官网与产品发布门户（FloLab 等）","tag":"官网建设","summary":"以国际一线科技官网的版式与微动效标准，整合产品演示、核心能力与转化入口，打造具备强背书力的线上第一门面。","metrics":["全端自适应丝滑浏览","加载速度与视觉表现兼得"]}],"flow":[{"title":"站点定位与内容梳理","desc":"确定栏目架构、核心卖点与目标访客路径。"},{"title":"视觉风格与版式定稿","desc":"输出首页与内页视觉方案，把控品牌调性。"},{"title":"响应式开发与动效实现","desc":"高质量编码实现 PC/移动端自适应与微交互。"},{"title":"测试上线与部署交付","desc":"配置域名、SSL 证书与性能优化后正式上线。"}],"pricing":{"mode":"按页面规模与交互功能定制报价","reference":"课题组主页 / 企业品牌官网 / 定制 Web 系统分档报价","milestones":["确认方案支付 30% 首款","测试站验收支付 40%","正式上线结清 30%"],"guarantee":"无隐形年费绑架，代码完全交付，支持后续灵活扩展。"}},{"id":"11","domain":"development","name":"Agent智能体编排","en":"AI AGENT ORCHESTRATION","short":"连接大模型、知识库与业务工具，落地自动化执行流。","homeNote":"模型与工具 · 流程编排","intro":"围绕企业运营、科研检索分析与客户服务等高频多步骤任务，连接主流大模型、私有知识库（RAG）与外部 API/业务工具，构建稳定可控的 Multi-Agent 智能体工作流，将重复性脑力工作转化为自动化生产力。","deliverables":["可运行的 Agent 工作流与配置","私有知识库接入与 Prompt 工程资产","评测用例与效果报告","团队使用与维护手册"],"cases":[{"title":"科研资料多智能体调研与结构化报告生成系统","tag":"AI 智能体","summary":"编排文献检索、全文抽取、交叉验证与报告撰写多个专用 Agent 协同工作，将原本数天的资料调研压缩至分钟级自动化输出。","metrics":["多工具稳定协同","输出结构高度可控"]}],"flow":[{"title":"业务流程与痛点诊断","desc":"拆解现有人工流程，锁定高 ROI 自动化节点。"},{"title":"智能体架构与工具设计","desc":"规划模型选型、知识库结构与工具调用边界。"},{"title":"编排开发与提示词调优","desc":"完成流程编排、异常处理与真实任务压测。"},{"title":"部署交付与团队培训","desc":"接入业务环境（飞书/企微/Web）并指导使用。"}],"pricing":{"mode":"按工作流复杂度与集成系统数量报价","reference":"单流程智能体试点与企业级多智能体系统分档计价","milestones":["需求与架构确认后支付 30%","原型联调通过支付 40%","正式交付结清 30%"],"guarantee":"支持私有化与合规部署，保障企业敏感数据不外泄。"}},{"id":"12","domain":"development","name":"自定义Skills开发","en":"CUSTOM AI SKILLS","short":"将专家经验与标准流程封装为可复用的 AI 技能包。","homeNote":"工作方法 · 技能复用","intro":"把团队沉淀的成熟工作方法、SOP 规范、模板脚本与质检标准封装为标准化 AI Skills，让团队成员在不同 AI 助手与工作环境中一键调用，实现“专家能力资产化、输出质量稳定化”。","deliverables":["标准 SKILL.md 与配套脚本资产包","领域参考模板与质检规则","典型场景测试验证记录","安装配置与二次迭代说明"],"cases":[{"title":"合同拆分、学术润色与项目规划系列专业 Skills 套件","tag":"Skills 工程","summary":"将复杂的行业排版规范、审查清单与自动化脚本封装为开箱即用的 Skills，显著降低团队新人上手成本并保持专家级交付一致性。","metrics":["标准化复用率极高","输出规范度稳定可控"]}],"flow":[{"title":"工作方法与 SOP 提炼","desc":"访谈业务专家，梳理输入、步骤与质量红线。"},{"title":"Skill 结构与脚本设计","desc":"规划指令分层、自动化脚本与模板资产。"},{"title":"开发调试与边界测试","desc":"用真实历史任务反复测试，消除幻觉与偏差。"},{"title":"打包交付与持续优化","desc":"交付标准 Skill 目录包并完成团队环境配置。"}],"pricing":{"mode":"按 Skill 复杂度与配套脚本数量计价","reference":"单技能定制或团队技能库批量建设透明报价","milestones":["方案确认支付 50%","真机实测验收通过支付 50%"],"guarantee":"完全开源可控的本地文件交付，支持后续自行微调与版本管理。"}},{"id":"13","domain":"design","name":"个人简历/作品集","en":"RESUME & PORTFOLIO","short":"梳理个人经历与代表作品，打造高辨识度专业展示。","homeNote":"经历梳理 · 专业展示","intro":"面向名企求职、硕博深造申请、海外留学与个人品牌展示，深度梳理履历亮点与项目成果，完成信息层级重构与高级杂志感版式设计，让你在数秒内赢得面试官与导师的青睐。","deliverables":["高清打印/投递版 PDF","可自行更新编辑的源文件","中英文双语版本（按需）"],"cases":[{"title":"顶尖高校硕博申请个人学术简历与项目作品集","tag":"个人展示","summary":"重构研究经历、论文列表与代表项目视觉卡片，消除密集文字压迫感，以极简克制的排版突出核心学术竞争力。","metrics":["3 秒抓住核心亮点","打印与屏幕阅读双优化"]}],"flow":[{"title":"目标场景与履历沟通","desc":"了解申请方向、目标岗位与已有素材。"},{"title":"内容提炼与结构重组","desc":"精简冗余信息，突出量化成果与核心优势。"},{"title":"专属版式与视觉精修","desc":"定制字体层级、网格布局与作品展示页。"},{"title":"细节调整与多格式交付","desc":"确认无误后交付高清 PDF 与可编辑源文件。"}],"pricing":{"mode":"按简历页数或作品集篇幅计价","reference":"单页精英简历与多页深度作品集分档透明报价","milestones":["沟通确认后支付 50%","定稿满意后支付 50%"],"guarantee":"交付可编辑源文件，方便后续随时更新履历内容。"}},{"id":"14","domain":"design","name":"宣传册","en":"BRAND BROCHURE","short":"将企业形象、核心产品与服务整理成高质感画册。","homeNote":"图文编排 · 品牌展示","intro":"围绕企业招商、展会推广、科研机构介绍与产品发布需求，统筹内容阅读节奏与视觉叙事，完成封面创意、内页网格编排、信息图表绘制及印前规范输出，塑造沉稳可信的品牌形象。","deliverables":["印刷级 CMYK 含出血 PDF","线上传播轻量化电子画册 PDF","可编辑设计源文件"],"cases":[{"title":"生物医药与科技企业中英文双语品牌画册全案","tag":"品牌物料","summary":"将复杂技术平台、研发管线与合作案例梳理为极具秩序感的现代编辑画册，助力企业在国际展会与融资接洽中迅速建立专业信任。","metrics":["线上转发与线下印刷双适配","统一品牌视觉语言"]}],"flow":[{"title":"宣传目标与素材盘点","desc":"明确受众场景、开本规格与图文素材。"},{"title":"目录架构与风格样页","desc":"规划章节节奏并输出封面+内页风格定调稿。"},{"title":"全册精排与图表美化","desc":"完成全页图文设计、数据图重绘与视觉统一。"},{"title":"印前检查与成稿交付","desc":"校对文字出血与色彩模式，交付印刷/电子双版。"}],"pricing":{"mode":"按 P 数（页数）与内容策划深度计价","reference":"折页 / 企业画册 / 产品目录册按页透明报价","milestones":["启动支付 40%","样页确认后推进全册，定稿支付 60% 尾款"],"guarantee":"免费对接印厂技术参数，确保成品色彩与裁切零误差。"}},{"id":"15","domain":"design","name":"海报","en":"VISUAL POSTER","short":"围绕学术活动、品牌传播与产品发布完成高吸睛海报。","homeNote":"主题表达 · 视觉传播","intro":"针对学术论坛、新品发布、招生招聘、展会易拉宝及朋友圈裂变传播，提炼核心视觉焦点与信息层次，打造构图考究、风格鲜明且适配多终端比例的传播海报。","deliverables":["高清印刷/大屏原图","微信/小红书等社媒适配尺寸图","可编辑源文件（按需）"],"cases":[{"title":"高端科技峰会与高校学术论坛主视觉海报系列","tag":"视觉传播","summary":"融合建筑几何与科技光影语言，一套主视觉延展至主 KV、议程长图、邀请函与现场易拉宝，整体形象高度统一。","metrics":["远距高辨识度","多尺寸延展一致"]}],"flow":[{"title":"主题与传播渠道沟通","desc":"确认投放尺寸、核心文案与情绪基调。"},{"title":"视觉构图与方向确认","desc":"确定主视觉创意与版式草图。"},{"title":"海报精细化设计","desc":"完善光影质感、字体排版与细节层级。"},{"title":"多尺寸适配与交付","desc":"确认后输出对应渠道高清成图。"}],"pricing":{"mode":"按单张创意难度或系列延展数量计价","reference":"常规传播海报与主视觉 KV 延展分档报价","milestones":["确认需求后支付 50%","定稿后支付 50% 交付高清无水印图"],"guarantee":"支持加急通道响应，保证活动上线节点。"}},{"id":"16","domain":"design","name":"Logo","en":"BRAND IDENTITY & LOGO","short":"为品牌设计克制、独特且易于识别的视觉标志。","homeNote":"品牌识别 · 标志设计","intro":"结合品牌理念、行业属性与长期延展需求，深度提炼专属图形符号与定制字体组合，完成标志规范制图、标准色板及基础场景应用展示，为品牌建立清晰持久的视觉识别资产。","deliverables":["矢量标志源文件（AI/SVG/EPS）","高清透明底 PNG（深浅双色版）","品牌标准色与字体规范页","名片/工牌/App图标等基础应用样机"],"cases":[{"title":"科技初创品牌与自研软件产品视觉标识全套设计","tag":"品牌识别","summary":"以极简几何结构隐喻品牌内核，在极小尺寸（小程序图标）与大幅户外场景下均保持锐利清晰与高度记忆点。","metrics":["全场景尺寸高识别度","100% 原创可注册商用"]}],"flow":[{"title":"品牌基因与调性沟通","desc":"梳理品牌命名含义、目标客群与竞品区隔。"},{"title":"多方向创意提案","desc":"提供 2-3 套差异化标志创意方向与释义。"},{"title":"深化细化与规范制图","desc":"选定方向后精修几何比例、字体与配色体系。"},{"title":"全套资产打包交付","desc":"交付全部矢量文件与基础应用规范手册。"}],"pricing":{"mode":"按标志单案或基础 VI 体系打包计价","reference":"标志设计 / 标志+基础VI规范两档清晰报价","milestones":["启动支付 50%","方案定稿后支付 50% 移交全部源文件与版权"],"guarantee":"坚持原创设计，版权完整归属客户。"}},{"id":"17","domain":"design","name":"UI设计","en":"UI / UX INTERFACE","short":"为小程序、网站与软件打造高定级产品界面体系。","homeNote":"产品界面 · 视觉规范","intro":"面向微信小程序、Web 平台、B 端控制台及桌面软件，从用户体验与信息架构出发，建立完整的设计系统（Design System）、关键页面高保真视觉稿与切图标注，让产品兼具高级美学与顺滑操作体验。","deliverables":["完整 Figma/MasterGo 高保真设计稿","组件库与视觉规范（颜色/字体/间距）","开发可直接对接的切图与标注链接"],"cases":[{"title":"科研与科技类小程序及 B 端软件工作台 UI 重构","tag":"界面设计","summary":"梳理复杂专业功能层级，构建深海蓝与建筑白双主题视觉规范，显著提升产品高级感与用户首次上手效率。","metrics":["组件化规范便于前端开发","视觉高级感与易用性兼备"]}],"flow":[{"title":"产品功能与页面盘点","desc":"明确核心业务流程、终端类型与页面清单。"},{"title":"主界面风格定调","desc":"先设计 2-3 个核心页面确立整套视觉语言。"},{"title":"全量页面与组件化设计","desc":"展开全部页面、空状态与交互细节设计。"},{"title":"标注交付与开发走查","desc":"交付规范设计稿并协助开发还原视觉细节。"}],"pricing":{"mode":"按页面数量与交互复杂度项目制报价","reference":"核心页面风格改版或全套产品 UI/UX 定制报价","milestones":["启动支付 30%","风格稿确认支付 40%","全量交付结清 30%"],"guarantee":"设计稿严格按前端工程可落地标准输出，无缝衔接开发团队。"}},{"id":"18","domain":"design","name":"大创汇报PPT","en":"COMPETITION PITCH DECK","short":"梳理创新创业项目逻辑，打造高胜率路演汇报。","homeNote":"项目梳理 · 汇报设计","intro":"面向大学生创新创业训练计划、“互联网+”、挑战杯及各类创新大赛的立项、中期、结题与决赛路演，协助梳理痛点、技术壁垒、商业模式与阶段成果，打造兼具说服力与视觉冲击力的路演演示稿。","deliverables":["高定 16:9 可编辑 PPTX 源文件","高清 PDF 备份稿","项目架构图与数据信息图重绘"],"cases":[{"title":"国家级大创与“互联网+”金奖路演 PPT 视觉升级","tag":"竞赛路演","summary":"将技术原理、市场数据与团队进展转化为高节奏叙事结构，强化评委最关注的创新性与落地佐证，助力团队脱颖而出。","metrics":["评委视角精准提炼","视觉呈现远超常规模板"]}],"flow":[{"title":"赛事阶段与材料沟通","desc":"了解评审打分维度、路演时长与现有资料。"},{"title":"路演逻辑与分页策划","desc":"重构痛点-方案-壁垒-成果的黄金叙事线。"},{"title":"视觉设计与图表精制","desc":"定制专属科技/学术视觉风格与动态过渡。"},{"title":"彩排微调与定稿交付","desc":"配合路演节奏微调节拍并交付全套源文件。"}],"pricing":{"mode":"按页数与逻辑策划深度透明报价","reference":"学生竞赛团队享专属友好定价","milestones":["确认大纲启动支付 50%","定稿验收支付 50%"],"guarantee":"赛前支持快速文字与数据微调，护航答辩全程。"}},{"id":"19","domain":"design","name":"产品设计","en":"PRODUCT CONCEPT & DESIGN","short":"将抽象产品构想转化为直观可落地的产品方案。","homeNote":"产品构想 · 方案呈现","intro":"围绕从 0 到 1 的产品创意或业务升级需求，梳理目标用户、核心场景、功能架构与交互原型，并结合概念视觉呈现，帮助创始人与项目团队在研发投入前验证构想、对齐团队并高效对外展示。","deliverables":["产品功能架构图（信息架构）","交互原型与核心流程图","重点场景概念视觉呈现","研发落地建议清单"],"cases":[{"title":"垂直领域 AI 工具从 0 到 1 产品架构与原型设计","tag":"产品策划","summary":"在 1 周内将创始人的一句话想法拆解为清晰的 MVP 功能边界、可点击交互原型与核心视觉样稿，直接用于种子轮沟通与研发立项。","metrics":["大幅降低盲目开发试错成本","原型可直接用于汇报与立项"]}],"flow":[{"title":"产品愿景与场景访谈","desc":"深度对齐业务目标、用户画像与核心痛点。"},{"title":"架构规划与 MVP 定义","desc":"输出功能清单、优先级划分与业务主流程。"},{"title":"交互原型与概念视觉","desc":"完成关键界面原型与代表页面视觉表现。"},{"title":"方案评审与落地交付","desc":"逐页讲解方案细节，移交全部原型与文档。"}],"pricing":{"mode":"按产品复杂度与交付深度阶段报价","reference":"MVP 原型策划或全案产品设计透明报价","milestones":["启动支付 40%","架构原型验收后支付 60% 尾款"],"guarantee":"兼顾商业可行性与工程可实现性，拒绝华而不实的纸面方案。"}}],"PRODUCTS":[{"id":"flolab","index":"01","name":"FloLab","enName":"FLOLAB RESEARCH WORKSPACE","categoryLabel":"科研工作台 · 微信小程序 / Web","linkType":"miniprogram","linkBadge":"微信小程序","miniProgramAppId":"","miniProgramPath":"pages/index/index","websiteUrl":"https://flolab.cn","tagline":"面向科研工作者的一站式智能科研与成果转化平台","summary":"聚合文献深度梳理、实验思路构建、数据分析可视化与科研服务协同，4 天汇聚 4,182 名硕博用户，让专业研究高效落地。","accentColor":"#2868D9","accentTint":"#EDF3FC","heroGradient":"linear-gradient(135deg, #0D1B35 0%, #19376B 60%, #2868D9 100%)","statusText":"已上线运营","metrics":[{"value":"4,182","label":"4天汇聚硕博用户"},{"value":"1,200+","label":"科研付费服务交付"},{"value":"千卡级","label":"底层算力集群支撑"}],"features":[{"title":"全链路科研协同","desc":"串联文献检索、方案设计、数据统计、论文润色与顶刊科研绘图，减少跨工具切换成本。"},{"title":"垂直学术智能体引擎","desc":"结合领域知识库与结构化工作流，输出严谨可溯源的科研辅助结果。"},{"title":"专家级质量把关","desc":"AI 提效与顶尖高校硕博专家复核双轨结合，确保学术表达与图表质量。"}],"scenarios":["高校课题组日常科研","SCI 论文投稿与返修","国自然基金申报筹备","科研团队协作管理"],"ctaLabel":"打开 FloLab 小程序","secondaryCtaLabel":"复制官网地址"},{"id":"floloo","index":"02","name":"Floloo","enName":"FLOLOO SMART COMPANION","categoryLabel":"轻量化智能应用 · 微信小程序","linkType":"miniprogram","linkBadge":"微信小程序","miniProgramAppId":"","miniProgramPath":"pages/index/index","websiteUrl":"","tagline":"极简流畅的移动端智能效率与轻协作小程序","summary":"专为高频移动场景设计的轻量化产品，将复杂的信息处理与日常协作化繁为简，即开即用，带来零负担的指尖体验。","accentColor":"#1F6E78","accentTint":"#E9F4F5","heroGradient":"linear-gradient(135deg, #0D2228 0%, #16444D 60%, #1F6E78 100%)","statusText":"微信小程序直达","metrics":[{"value":"即开即用","label":"无需下载安装"},{"value":"轻量流畅","label":"原生交互体验"},{"value":"持续迭代","label":"深屿自研产品"}],"features":[{"title":"极简交互架构","desc":"摒弃冗余层级，核心操作三步直达，适配碎片化移动办公与学习场景。"},{"title":"智能内容处理","desc":"内置轻量化 AI 辅助能力，快速完成信息记录、整理与结构化沉淀。"},{"title":"微信生态无缝联动","desc":"支持一键转发分享与高效协作，天然融入日常沟通工作流。"}],"scenarios":["移动端轻量记录与整理","微信生态快速协作分享","日常效率提升工具"],"ctaLabel":"打开 Floloo 小程序","secondaryCtaLabel":"咨询产品详情"},{"id":"xingxiaoxia","index":"03","name":"星小匣","enName":"STARBOX MINI PROGRAM","categoryLabel":"创意工具生态 · 微信小程序","linkType":"miniprogram","linkBadge":"微信小程序","miniProgramAppId":"","miniProgramPath":"pages/index/index","websiteUrl":"","tagline":"收纳灵感与实用工具的精致随身数字匣","summary":"聚焦个人日常高频需求与精致交互体验，将实用功能与温润克制的视觉美学融于一体，打造令人爱不释手的微信原生工具小程序。","accentColor":"#6C52B8","accentTint":"#F2EEFB","heroGradient":"linear-gradient(135deg, #16132B 0%, #2D235C 60%, #5B43A6 100%)","statusText":"微信小程序直达","metrics":[{"value":"多维工具","label":"一站式随身收纳"},{"value":"美学优先","label":"精致微交互打磨"},{"value":"微信原生","label":"丝滑启动响应"}],"features":[{"title":"模块化功能百宝箱","desc":"围绕日常记录、查询与实用小工具进行清晰分区，打开即用、井然有序。"},{"title":"高质感视觉体验","desc":"延续深屿科技一贯的精致排版与柔和动效，让工具产品同样具备审美温度。"},{"title":"安全轻量化存储","desc":"注重用户隐私与数据轻盈同步，随时随地安心留存重要片段。"}],"scenarios":["日常实用工具速查","个人灵感与信息收纳","微信端轻量数字助手"],"ctaLabel":"打开星小匣小程序","secondaryCtaLabel":"咨询产品详情"},{"id":"quant-platform","index":"04","name":"深屿量化平台","enName":"SHENYU QUANT ENGINE","categoryLabel":"策略研发与回测 · Web 平台","linkType":"web","linkBadge":"Web 平台","miniProgramAppId":"","miniProgramPath":"","websiteUrl":"https://flolab.cn","tagline":"面向量化投研的因子挖掘、策略回测与风控分析平台","summary":"集成多市场历史行情数据清洗、高速向量化与事件驱动回测引擎、参数稳健性压力测试及组合归因分析，帮助研究团队系统化验证交易逻辑。","accentColor":"#1E4C8A","accentTint":"#ECF2FA","heroGradient":"linear-gradient(135deg, #091324 0%, #132C52 60%, #1E4C8A 100%)","statusText":"内部展示 / 预约演示","metrics":[{"value":"毫秒级","label":"历史行情回测引擎"},{"value":"多维度","label":"夏普/回撤/归因评估"},{"value":"全流程","label":"数据→因子→风控闭环"}],"features":[{"title":"高质量行情与因子底座","desc":"自动化数据清洗与复权对齐，杜绝未来函数与幸存者偏差，保障研究结论真实可信。"},{"title":"真实滑点与交易成本建模","desc":"精细模拟手续费、冲击成本与流动性约束，支持样本外滚动验证（Walk-Forward）与蒙特卡洛压力测试。"},{"title":"可视化归因与风控看板","desc":"直观呈现收益曲线、最大回撤区间、行业暴露与因子贡献度，辅助策略持续迭代。"}],"scenarios":["量化策略研发与验证","高校金融工程教学实训","机构投研因子回测系统"],"ctaLabel":"查阅平台说明","secondaryCtaLabel":"预约产品演示"},{"id":"paper-media-suite","index":"05","name":"全生命周期纸媒处理软件","enName":"PRINT MEDIA LIFECYCLE SUITE","categoryLabel":"纸媒数字化 · 专业桌面软件","linkType":"software","linkBadge":"专业软件","miniProgramAppId":"","miniProgramPath":"","websiteUrl":"","tagline":"面向报社、档案馆与出版机构的纸媒全生命周期智能数字化系统","summary":"脱胎于前方科技真实产业合作项目，集成批量扫描接入、背透消除、油污噪点修复、发黄文档还原、复杂多栏版面分析与高精度 OCR 识别归档全流程。","accentColor":"#A46B33","accentTint":"#F8F1E8","heroGradient":"linear-gradient(135deg, #1E1710 0%, #4A341D 60%, #8C5B2B 100%)","statusText":"产业落地 / 定制部署","metrics":[{"value":"全流程","label":"扫描→修复→OCR→归档"},{"value":"自研算法","label":"专攻背透/发黄/模糊"},{"value":"批量高效","label":"支持海量历史报刊处理"}],"features":[{"title":"历史纸媒深度图像复原","desc":"针对扫描报纸与古旧档案中的背透字迹、油污墨渍、折痕噪点及纸张泛黄，实现自动化无损级增强修复。"},{"title":"复杂多栏版面智能切分","desc":"精准识别报纸多栏排版、跨栏标题、插图与表格区域，还原符合人类阅读顺序的逻辑结构。"},{"title":"高精度 OCR 与结构化入库","desc":"针对低清晰度、粘连及异体字专项优化识别引擎，一键导出双层 PDF、XML/JSON 与全文检索数据库。"}],"scenarios":["报社历史报刊数字化工程","图书馆与档案馆文献抢救","出版机构纸质资产结构化入库"],"ctaLabel":"查阅软件详情","secondaryCtaLabel":"申请试用与部署"}],"ASSETS":{"heroArt":"data:image/png;base64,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","tabHome":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAALPUlEQVR4nO2ca2wc1RXHz7n3zs7sru3EgYTmQyXUCEr50IJQKlVppVp95EvVqh+8IgmGPkKcN4HEeQDV7Kg0jUNDQvMgFlX5kDjAGFVqValEojVSRdMWVahSrVbqByQEWCUkjvc5O3PvPf2wu8E269fauzsL85NWkeNZ753zv+ece889OwAREREREREREREREREREREREREREfNh2zbrdV3e6nF8GkHbJlb9gYiQiLCVA/rUYNv2TcM//eyFu0+ed79S/bkdvaGtZo3rujyVSqlt24aMO+/tOs4Y38UYM5SSf8hM5rY6h7a+X72m1WNdKG0jQNWwTz1zYa2VECOWldhQyOeAiHQ8kWRB4I+rUtB7cO8Db1Su1QBArR73fLSDAGiPjnKnp0f+7JcXN1imMSKEWOsVixIROQAgaa1ELMYZMhkotfvgjvuHXNflY2Nj5DiObvUNzEWoBSAiHBkZYalUSh0/c+lhwzTOaa2FDHyFyDgAaCIiRORApAER44kkesXC0MDOzdsBPvKcFt/KrIRWgKmGe/rsiycN09gX+D5prQkRGZFWsZjJGefgFYsKETkREQDoeCLJA9+/nMlnNjv7H75uj44Kp6dHtviWahJKAaoGO3z09C2rV60ZjpnmxmIhr8uTHRGIZKKjUxTy2TEiHE8mk9/MF3IEBFD9fTyRFIEM/ut7hQcO7/3B34eGhoz+/v6g1fc2Ezb/Jc1laGjIcHp65NFTF9avufW2K7FYbGMxn5NQGSsRKSuRFCXPu2wkgq8e2r3lW8Vi4VnTtJAxBlQORaJQyEtEvMOMJ18bPHPhR/39/YHrujxs+4XQDGZqvH/6zKUUN8R5xnl3yStKRBSzxfiqt9TKEUSkOBecCwFSBs7Ajk1pgHDlhVAIMC3eP/di2jAMW0oJSgYKGeeklRLG7Kuc0dFR0TNzlVQoKGSMV5I0JTs6mecV3KvXr28/dmTnRFjyQssFqBri5+eGu2Ocn7esRCqfyygiYIiIRCRNyxJKqXGvFPQ+Mcs6f+Y+wTTjG4r5nAREAQBAREFHR6fh+8FbXjH/4yOPPPRWGERoaQ6w7bIBBk8N3xFj4rJlJVO5TCYAQF41fkdnl5BB8GYx7983xfgKZmyyUqmUcl2XP/lY33h2/D9fLxWLz3d0rRAApCpeYOSyGck4uzdmWX88dnp4o9PTI22bWCvzQks+mIgwnQZ0HNTHTg9vFAa/ZAhjlecVJCITFYPpZEcn90rer+VEZt+hQ1uzC4ndtm2zdDpNiEjHz7+0L8bFSanK4YwxzrVWinPBhTBAKfno/u33n6q+rxWbtqYL0AwDNVLg5aapAlRv0LZt0XnbXecSHR0P57KTH8V7raWVSAopg4nAl5sO79ly2baJpdNAiLjouo5tjwrHKYc4YYlhK55Yn8tMBsjQAACohrhiIf+mV5Tfe/KxvvFmi9A0AVqVJJcryTeKZghQu5jWxGXiUpe5yzGG2WioAPMV05q5Uap3o9fokNQwAeYvppGMmaYAgKxf8vYd2t33a9d1eW9vr64n3i+Uak3o6KkL662EOWwI445iIS8BUbSimNcQARZSTGtlsSxM41t2AcI2w2YjLB66bALMF2MryRbCdGAye44KNGOMaa0bnqOWRYA5VxnlZEtCCGSMyUDpsB0ZfmyVxjlfW/KKhMiw0au0JQuwgHU2cc6BMf6hLPnfD+uh+bR9Stz4HePsPun7BIjVc4iG7FOWVIybr5hWuUwbpoWBX/rnwb0PvGHbJGoV01pNKpVStvuv2JOP9Y1LKX9jmhYCwE3vbFQxb0kCOE6PPHZ6eCO3+F+FEOtz2Ruyus2fBhEgY6LSVNXqkDM7q6+WV0IM4uX1wnSQMeEV84q07rYs89UT51/a5zhYTcp1iVCPAGjbNrPPuB2/eO7FRyzLfBUAVnleQSHjAoA01Bo9QRji/byUjYk1x0lECpFxpRT5fklZ8cTJE0MvP//M0IW1NhFCHZ6waAFc12WO4+gOJr/c2bXyVBCUpFZKIzKulVKxmMW4EEi1RGhzrHiCl0VABACezU6WVnbfslUqvt1B1O7I4u256DeUq5nEDuzYNHrj+rXnrHhSEJEmgqBrRTcv+f6VQMpHDCNGAO0vAhGpeDwBQPis73lDK1Z2l/uRtJbxeMKcuHb1bwrolG3brLd38eG1rhyQTpcT6MHdW3Z5hcKVeDwhksmkUSoWXhGe+AaS+osQgkHIEm09IAAxzgFR/29g1+btuWzmKSMWY2Y8LpRUVykINh3ZuWUCIA31bNDqEgARKZ1OIyISCvquH/jvFQuFo4/2p3r3708VCYxuTaEP9wuGiEADxG3bZgd2bPpJqeT1Cs7f9/1i38DeB98unzvUzhvzUfcqyHEcTUR4oH/Lh35Q+tLArs1PVPtukOmWdxssP6gdx9H2Cy9Yh3f3vfLu+LtfPLznoctEhI5T/15gScvQyj4LH9/z0DXbttnY2Bg2spIZCm6/Xbquy489vucaANQVdqYiljqeqgiIqF3XbXmbSzNIpVKqcs9LnmxLFgBg6bNgQRAt6kMaPabl+vuh6w2theu6HBAJF/EKYx9oLZbFAxpNKpVSJ0648fhnElbpg6vkmbGahrXiCQIAKPkBpVKpyeaOsj5CLUC5vyeNHbd9/nHksC03mUmCEUM+y4IvyBcAEMjgXD0z9PLvNciDB7ZtvkbQpDBZB6ENQa5LHBEpuebOIytWrvqp1uqzDHEVE7x7zhfjq7TWq5OdXT9UAQ3b6TSm063vgZ2NUHpA5fBMDw7+qpMI9mazGaWUAqhMmNlm89SYPzlxXcZM89tszRfuG9iFb4apJX0qofUAAKTCqi4DEWJEmgOUD3gQERnjjPEaL3bzEgQoe5Am6mr1ncxFKD2gihUEBDPOD4iItJIZANQEhAhI1X8BqROQiSk1QGQcQjfrpxJiD6hA5fiNiJWiGE4qzu9RDNZ1dq/8nGKwTpi3rlMM1gHhFTNmAhHdNLrWKrTxHyDkHlATAmJG/tqhrVuzM381eOZiABhqe3+M8HtADQR1GZUHdDAiQtelchGw3awPbSqAHwTVdnVCRBobq699PQy0pQCfJCIBWkwkQIuJBGgxkQAtJhKgxUQCtJhIgBbTlgKQksy2iY2MAKs8vpLZNjGC8B9BzqT9akEIVFoTzzp7pjVCaQCAwTPDbdeP1DQBCABd1+UTE/9g87WvvP766+i6Lr0zEXBdMTMRIWkNQNSV/CB47XhtY98T+CWAsmdT5Y3MLT9PlLuuO+cYx4tF7rouvX3Vb1pkaJoAiBBUTqQWXJ+3R0dvJMfeu1njISIAxoQZM79Wq+4W+CXQWkPlQIYAABRQbhGfqwAAjp29VMQm1fUaLgAiotYaCGD14NmLPUCcAao5+ygZMtSkCf79bicgM6Z1uhOB5xVrGhMRGFSUIQLUWgMjvmHw7MVE5aF+c4qAKDiRVED6LiklQPlLFw0t8jVEAMb41EGzwC8BZ+weYRh/Kv/Xx79EUxMC8P0S0M1ZXabyvNA5QUSUQQCmGTuBbDGzWYCSCkpeAaD8OMyyEtiYVvuGCKAVcDCmzxytNfklb5E3gQBLXKkFga8XO4mJAKcKTkSkCRtiq8Z4AGIGytZTS/umTCWMN58pwybFORdIdKMRH7Tsmaa8Lk9DcvWdv+1cufI7Jc+DZiW0ZYcIRCwGhVz2HQC5fmBn31Wi5W3yWn7LVHpz7JERo+u63gKI9yulOJFGpDZSAkFzYSAA/TmTKZ1zBh78AIAQoD1P3j4BNGaX3cgZia7rshEAuHust41nTZql02nVrmfOEREREREREREREREREREREREREREREQDwf4ag3x+WEskQAAAAAElFTkSuQmCC","tabHomeActive":"data:image/png;base64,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","tabProducts":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAFZklEQVR4nO3bzWscdRgH8O/z+83LZpM0ocUeerPQgkTqofgHCAXBg+ihC1p8aREKUbwJLSqzA6JtUTwYBFEQxXqYPXmS3qoHxULRy160KEWl2oPbVLsvM/P7PR52U9KYZGdfJjOtzweWQLJ59jvz7LzszjyAEEIIIYQQQgghhBBCCJE7yrM4M49dn4j4Xs2SuyiKdBAEasIyFASBM8mKK1uWTQtPsxgzExEA9N8xZz6IFnzPJQDodtqZXqsyE7Pf8Wh5+Vhr7XdBEKgwDO3dmmU7U2tAf4H7C/v2+5+fUFo/nabpIRA5sCNuwYrY0c4VBn95vXXj3bOnTq6OsuBlyjLMVBqwtmm+tfLpbt+tnPcrlUeNSZEkCcBjvAoD2tHwPB9x3PvxVufWM6+9/PylIGAVhrTtgpcpSxZTaUAQsALqqN538MKuhcUjN1dbMQBNg53AuKxlM1OtumnSu97VfOjVF566HtTrtN27r0xZspj04IQoinQYkp3be/C52bm5I3+vtmIi8gjQAJTSWiml+z+HPQbPI1KKmUkpcjvtduJXqnudnj0HIl5aWtpyRZYpS1YTN6DZPMrMTAwcN8YwAxrMrLQGAGtT0zLW3LCpaQ173H4em47juMTMIILT6bSZiJ54871P9tRqNbPV2UiZsmTlTPLPg4OdxeLHi1XXfSBJYiIiAgFEqsswj1lFP7BJFWln6Ka6AODPrktzbnfBkr3get6BNEmYrYHn+3Omy0sAvm40GgqAKWuWUUzUgDUV3yNYvl1LKU1pmrTbs8m34fHj3TFK/nV25fwvvlM5kMQxD1ajgrVD85YpSxZTKQIAhDs/LRKI/H/ULDP30D/YZzr/azSgms06E8FjvvNflFaZapQpyzATHwO2Q9qxg/NxJqJMj2YTHIahBWdbSXdjlvVybYAYThpQMGlAwaQBBZMGFEwaUDBpQMGkAQXLtQFd1x33iypiTPfyX5myrDe1ryI2YjDP2JYJAlaNRoOCgDN8mqzj2rXLGkACUHovZtloKg3odtpU9au33yXMzI7WbtKtzochrY5WrX+BQyksWmuB9ReNmIdusWXKksVEDSAiZmaqX7x4k5q/X9XaWTBpCjYGynHnSauvzq2cv8rERJz91g4GdhGpw0ncAwACKSRJ3GHX/gQAzWbzP7XKlGUUE28B9fpFHYaPpGdWPvvC87yH4m43JUVumiZwXW+/dpz9o9ZkaxH3FxgAjO9XnF6nfanzx8+/bXcttkxZspr44MLMVK/XaWbf0rxj0u9dv3J/t9OOicjt/znL/naTUESKmY3WWiul0DPpw6eXj11mZkW0+UKXKUtWE+/H+l/x1nHqZG3VmKRmTXptdm7eU0oNsoNGffTLElVmqo7juCbudU+eXj52ORiywGXKknn9TVpgzdq9MsHZj/bNL86/QeDHFek9pBQyXv+4g0nTW0rpb9K48/orLz37XRRFularZbr0V6Ysw0z1/Hb9DUvvfBjttiZ+UJGj03S0szjHcVBx/SsvnnjyVwA4GkW6MeIClynLjmJmiqJIT6vWJPd1linLVqb+QWxw2c8wMw3uGBhLs9nkwT527NO8MmURQgghNpIRpQKy5K5MY0FlyrJp4WkWK9NYUJmybEdGlHLOMoyMKOWYJQsZUcoxSxYyoiQjSjKiNLYyjQWVKcsoZEQpxyxZyIhSzlmGkRElGVH6f5MGFEwaUDBpQMGkAQWTBhRMGlAwaUDBZESpgCzryYjSDmfZSEaUcsyShYwo5ZBlFDKilFOWrGREKacsWcmIkowobU5GlMZQprGgMmXZUWUaCypTlq3IiNIOZRFCCCGEEEIIIYQQQgghCvQvSx5H3dYYAcIAAAAASUVORK5CYII=","tabProductsActive":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAFIUlEQVR4nO3bz2scZRgH8O/3fWem2SbpT6g/EMRISRtLe1DPRSgIHsTLFlRE7KEVehD/AEkWPHlQEKSYmwcv5uRJepJ6UCyWCmoa2xqxCrEpKjEm2Z2deR8Pm5RtSHbf3ZnNjPX5wBAI5M135pl3ZvadfQCllFJKKaWUUkoppZRSauA42OElw/iU/HIA5coyYNWqWEyKyTaK8OTk50G2A1euLFvJecCNgK0zZuzsT3tHK4YA4OJlr/9lolFxseF3Fx796+4vJ8WgRvffzbK9HAsg3NjZo69fP0MbvuTS+DiIQHqMS2OEJrwJ8LNG885789NPLfW242XK0mX8PAbZONuOnL92gLLrYxONPCuuCUka/Y4HmggMhuCStetJc/mVGx8eu+y342XK0l0+BZgUA0xh/PcXL4bDh041VxdjAJZCAv3fv4SS2mhP6JL6YhDg+Pfvjy22MnfY8TJl8ZDx5gSgKhY1uvHFl18NKvtPNVfuxAQjAhakoQ173mCsAUDChmnj76aNRg416813AAqqHU6aMmXxFGQdABMQQEj342vimkKKBSA0ASVNnUuTJVIo4vMo17p2ExiijSqSxiAZuMay0PCFI+dnD859wD/ar/GlzeIpYwGEqNGdeOPqvkZj91FJGoSAoAFg6mLkuQhr3zb/CUw0knhM1b1I42UmlWCvSdOLDIYOS1IXkQQm3D0iLnkCwBeowmAGaXmz+Ms+AwC42FJEgo35SGPp0nj1wfrCV5c+eqbex5B/jp+b+9mEw4clrUvrQNKkznXNW6YsPnIZpGXzNCRvjzwwDEgDrZu93zStwmBiSriAaPOfkOI51cuUpbPsN+EOQpe49YMhrZ8e2wQEtZoDMzyylDxLu4EWQHWnBSiYFqBgWoCCaQEKpgUomBagYFqAgg20AGls+l0tbK3j3KdZ2uW4FLGZSMXWU0yKwSyICc+P7gtXLIAmKEl+L+zKlOVeuRQgjQ0RtCUUJ7RhGMfhKGpc6nG41kol7T5IgvazT8iuM7ZMWXxkL6sIT07B3l6Y+8ZEw8ddc1UAkDaipPE8gF9AEOKxnkICIgC4h8Y+KZIAoJCEwNRNWj8yO33sFiBmyzdRZcriKfsMmIK9VGMyfvbapwwrJ6S5kpA2lDQGg11jtNFYayWxh1q7FC5ZBUCISGqikcA1li/PPjTzW8d3sWXK4imHC5sQk+DYwvxoZNxVE+1+LG0sxyRCtFbP+1hJJAAYEUmNCSyMhbj603MXjl7pvNNlyuInh+tYa+19fvrxJXHJaUmThaCyPyLX34nI+lNET5sQIO2ukQA2SqWxcs5vh8uUxfPoZR3grvVA42euPMyh/W8TeB7GHuz3XuXS5gpN8GUSr711Y3r8a1TFYoZ+r/7KlKWLfJ+t2s6KiTdvHZCVtWPOGgsk8L7dpAkCOwRUwps/vPvIrwCA6icWM6d72+EyZdlRIkRVbG5jZfleZ5mybCP/D2KkAEgBIaoZ7jETUwLSIcu3qcqURSmllNpEW5S8aIvSfZFlK9qitCNZtqctSgPP0mX8PAYpV1tQmbJ0py1Kg8ziQVuUtEWpnbYo9ahMbUFlyuJPW5QGmMWHtigNPEtn2qKkLUr/b1qAgmkBCqYFKJgWoGBagIJpAQqmBSiYtigVkKWdtijteJZ7aYvSALP40BalQWXxpC1Kg8riSVuUBpbFj7YoaYvS1rRFqR9lagsqU5YdVaa2oDJl2Ya2KO1UFqWUUkoppZRSSimllFKqOP8Ci8f1rUo5hx8AAAAASUVORK5CYII=","tabAbout":"data:image/png;base64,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","tabAboutActive":"data:image/png;base64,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"}};
+let current = 'home', historyStack = [], productFilter = 'all', toastTimer;
+
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function showToast(msg){
+  const el = document.getElementById('toast');
+  clearTimeout(toastTimer);
+  el.textContent = msg;
+  el.classList.add('show');
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+}
+function copyText(text, msg){
+  if (navigator.clipboard) navigator.clipboard.writeText(text).catch(()=>{});
+  showToast(msg || '已复制到剪贴板');
+}
+function go(route, push = true){
+  if (push && current && current !== route) historyStack.push(current);
+  current = route;
+  render();
+  document.getElementById('viewport').scrollTop = 0;
+}
+function back(){
+  const prev = historyStack.pop();
+  go(prev || 'home', false);
+}
+
+function footerHtml(sub){
+  return '<div class="brand-footer"><div class="brand-footer-line"></div><div class="brand-footer-row"><span class="brand-footer-mark">深屿科技</span><span class="brand-footer-dot"></span><span class="brand-footer-sub">' + esc(sub || 'SHENYU TECH · 科研 / 开发 / 设计') + '</span></div></div>';
+}
+
+function contactHtml(heading, subtitle, showLoc){
+  const c = D.CONTACT;
+  return `<div class="contact-card">
+    <div class="contact-eyebrow">DIRECT CONSULTATION</div>
+    <div class="contact-title">${esc(heading)}</div>
+    <div class="contact-sub">${esc(subtitle)}</div>
+    <div class="contact-main">
+      <button class="qr-box" onclick="copyText('${esc(c.wechat)}','微信号已复制，去微信添加')">
+        <strong style="font-size:11px;letter-spacing:1px;">WECHAT</strong>
+        <span style="font-size:9px;color:#74849B;margin-top:4px;">点击复制微信</span>
+      </button>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:10px;color:#93B5F6;">商务微信 · 1对1顾问</div>
+        <div class="wechat-id">${esc(c.wechat)}</div>
+        <div style="font-size:10px;color:#9EB0CA;margin-top:2px;">${esc(c.wechatNote)}</div>
+        <button class="copy-btn" onclick="copyText('${esc(c.wechat)}','微信号已复制，去微信添加')">复制微信号 <span style="color:#C9A96E">→</span></button>
+      </div>
+    </div>
+    <button class="info-row" onclick="copyText('${esc(c.website)}','官网地址已复制')">
+      <span style="color:#9EB0CA">官方网站</span><span>${esc(c.websiteDisplay)} <span class="info-action">复制</span></span>
+    </button>
+    ${showLoc ? `<button class="info-row" onclick="copyText('${esc(c.email)}','商务邮箱已复制')"><span style="color:#9EB0CA">商务邮箱</span><span>${esc(c.email)} <span class="info-action">复制</span></span></button>
+    <button class="info-row" onclick="showToast('微信端将一键唤起地图导航至研发中心')"><span style="color:#9EB0CA">研发中心</span><span>${esc(c.locationName)} <span class="info-action">导航</span></span></button>` : ''}
+  </div>`;
+}
+
+function renderHome(){
+  const domainsHtml = D.DOMAINS.map(d => {
+    const items = D.SERVICES.filter(s => s.domain === d.key);
+    const countStr = String(items.length).padStart(2, '0');
+    const chips = items.slice(0, 4).map(s => `<span class="domain-chip" onclick="event.stopPropagation();go('service/${s.id}')">${esc(s.name)}</span>`).join('')
+      + (items.length > 4 ? `<span class="domain-chip chip-more">+${items.length - 4} 更多</span>` : '');
+    return `<div class="domain-card" onclick="go('domain/${d.key}')">
+      <div class="domain-accent-bar" style="background:${d.color}"></div>
+      <div class="domain-card-top">
+        <div>
+          <span class="domain-index-pill" style="color:${d.color};background:${d.tint};border-color:${d.borderTint}">${d.index} / ${d.en}</span>
+          <div class="domain-name">${esc(d.name)}</div>
+        </div>
+        <div class="domain-count-box">
+          <div class="domain-count-num tabular-nums" style="color:${d.color}">${countStr}</div>
+          <div class="domain-count-unit">项细分</div>
+        </div>
+      </div>
+      <div class="domain-desc">${esc(d.subtitle)}</div>
+      <div class="domain-chips">${chips}</div>
+      <div class="domain-card-foot">
+        <span class="domain-tagline">${esc(d.tagline)}</span>
+        <span class="domain-enter" style="color:${d.color}">进入细分板块 →</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `<div class="page">
+    <section class="hero-section">
+      <div class="hero-grid-bg"></div>
+      <div class="hero-glow-orb"></div>
+      <img class="hero-art" src="${D.ASSETS.heroArt}" alt="">
+      <div class="hero-inner">
+        <div class="hero-badge"><span class="hero-badge-dot"></span><span class="eyebrow hero-eyebrow">${esc(D.BRAND.heroEyebrow)}</span></div>
+        <h1 class="hero-title">${esc(D.BRAND.heroTitleLine1)}<br>${esc(D.BRAND.heroTitleLine2)}<span class="hero-title-accent">${esc(D.BRAND.heroTitleAccent)}</span></h1>
+        <p class="hero-subtitle">${esc(D.BRAND.heroSubtitle)}</p>
+        <div class="stats-bar">
+          ${D.HERO_STATS.map(s => `<div class="stat-item"><div class="stat-num-row tabular-nums"><span class="stat-num">${esc(s.value)}</span><span class="stat-unit">${esc(s.unit)}</span></div><div class="stat-label">${esc(s.label)}</div></div>`).join('')}
+        </div>
+      </div>
+    </section>
+    <div class="quick-strip">
+      ${D.DOMAINS.map(d => `<button class="quick-tab" onclick="go('domain/${d.key}')"><span class="quick-dot" style="background:${d.color}"></span><span class="quick-name">${esc(d.name)}</span><span class="quick-count tabular-nums">${String(D.SERVICES.filter(s=>s.domain===d.key).length).padStart(2,'0')}</span></button>`).join('')}
+    </div>
+    <div class="content-wrap">
+      <div class="section-head">
+        <div><span class="eyebrow section-eyebrow">CORE CAPABILITIES</span><div class="section-title">三大核心技术板块</div></div>
+        <span class="section-meta tabular-nums">03 大板块 · 19 项服务</span>
+      </div>
+      <div class="domain-list">${domainsHtml}</div>
+      <button class="products-banner" onclick="go('products')">
+        <div class="banner-head">
+          <div><span class="eyebrow banner-eyebrow">SELF-DEVELOPED PRODUCTS</span><div class="banner-title">深屿自研产品矩阵</div></div>
+          <span class="banner-cta">全部产品 →</span>
+        </div>
+        <div class="banner-desc">FloLab · Floloo · 星小匣 · 深屿量化平台 · 全生命周期纸媒处理软件</div>
+        <div class="banner-tags">
+          ${D.PRODUCTS.slice(0,3).map(p => `<div class="banner-tag"><div class="banner-tag-name">${esc(p.name)}</div><div class="banner-tag-type">${esc(p.linkBadge)}</div></div>`).join('')}
+        </div>
+      </button>
+      <button class="trust-card" onclick="go('about')">
+        <div class="trust-top">
+          <div><span class="eyebrow trust-eyebrow">TRUSTED BY ${D.CLIENTS.length}+ INSTITUTIONS</span><div class="trust-title">每份交付，都有专业支撑</div></div>
+          <span class="trust-arrow-circle">→</span>
+        </div>
+        <div class="trust-marquee">${D.CLIENTS.slice(0,8).map(c => `<span class="trust-client">${esc(c.name)}</span>`).join('')}</div>
+        <div class="trust-foot">了解深屿科技团队、核心算力与全部合作伙伴</div>
+      </button>
+      ${footerHtml()}
+    </div>
+    <div class="tab-bottom"></div>
+  </div>`;
+}
+
+function renderDomain(key){
+  const d = D.DOMAINS.find(x => x.key === key) || D.DOMAINS[0];
+  const list = D.SERVICES.filter(s => s.domain === d.key);
+  return `<div class="page">
+    <div class="domain-switcher">
+      ${D.DOMAINS.map(x => `<button class="switch-pill" style="${x.key===d.key ? 'background:'+x.color+';color:#fff;border-color:'+x.color : ''}" onclick="go('domain/${x.key}', false)">${esc(x.name)}</button>`).join('')}
+    </div>
+    <div class="domain-hero" style="background:linear-gradient(135deg,${d.tint},#fff);border-bottom-color:${d.borderTint}">
+      <div class="domain-hero-top">
+        <span class="eyebrow" style="color:${d.color}">${d.index} / ${d.en}</span>
+        <span class="domain-hero-count tabular-nums" style="color:${d.color};border-color:${d.borderTint}">${String(list.length).padStart(2,'0')} 项服务</span>
+      </div>
+      <div class="domain-hero-title">${esc(d.name)}</div>
+      <div class="domain-hero-sub">${esc(d.subtitle)}</div>
+    </div>
+    <div class="modules-wrap">
+      <div class="modules-head"><span class="modules-title">细分服务模块</span><span class="modules-hint">点击查看案例、流程与付费说明</span></div>
+      <div class="modules-grid">
+        ${list.map(s => `<button class="module-card" onclick="go('service/${s.id}')">
+          <div class="module-top"><span class="module-badge tabular-nums" style="color:${d.color};background:${d.tint}">${s.id}</span><span style="color:${d.color};font-weight:700">→</span></div>
+          <div class="module-name">${esc(s.name)}</div>
+          <div class="module-note">${esc(s.homeNote)}</div>
+          <div class="module-short">${esc(s.short)}</div>
+          <div class="module-foot" style="color:${d.color}">查看案例与报价</div>
+        </button>`).join('')}
+      </div>
+      ${contactHtml('未找到您的定制需求？','深屿科技支持跨科研、软件与设计的联合定制方案，欢迎直接沟通。',false)}
+      ${footerHtml()}
+    </div>
+    <div class="detail-bottom"></div>
+  </div>`;
+}
+
+function renderService(id){
+  const s = D.SERVICES.find(x => x.id === id) || D.SERVICES[0];
+  const d = D.DOMAINS.find(x => x.key === s.domain);
+  return `<div class="page">
+    <div class="detail-hero" style="background:linear-gradient(135deg,${d.tint},#fff);border-bottom-color:${d.borderTint}">
+      <div class="hero-top-row">
+        <span class="hero-cat-pill" style="color:${d.color};border-color:${d.borderTint}">${esc(d.name)} / ${s.id}</span>
+        <span class="eyebrow" style="color:var(--ink-muted)">${s.en}</span>
+      </div>
+      <div class="hero-name">${esc(s.name)}</div>
+      <div class="hero-short">${esc(s.short)}</div>
+      <div class="hero-watermark tabular-nums" style="color:${d.color}">${s.id}</div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-section">
+        <div class="sec-head"><span class="sec-no" style="color:${d.color}">01</span><span class="sec-title">服务介绍与交付物</span></div>
+        <div class="card-block">
+          <div class="intro-text">${esc(s.intro)}</div>
+          <div class="deliverables-wrap">
+            <span class="sub-label">标准交付清单</span>
+            ${s.deliverables.map(item => `<div class="deliver-item"><span class="deliver-dot" style="background:${d.color}"></span><span>${esc(item)}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <div class="sec-head"><span class="sec-no" style="color:${d.color}">02</span><span class="sec-title">代表案例展示</span></div>
+        ${s.cases.map(c => `<div class="case-card">
+          <div class="case-card-head"><span class="case-tag" style="color:${d.color};background:${d.tint}">${esc(c.tag)}</span><span class="case-verified">真实项目沉淀</span></div>
+          <div class="case-title">${esc(c.title)}</div>
+          <div class="case-summary">${esc(c.summary)}</div>
+          <div class="case-metrics">${c.metrics.map(m => `<span class="case-metric"><strong style="color:${d.color}">✓</strong> ${esc(m)}</span>`).join('')}</div>
+        </div>`).join('')}
+        <button class="more-case-bar" onclick="copyText('${esc(D.CONTACT.wechat)}','已复制微信号，欢迎联系查阅脱敏案例')">
+          <span class="more-case-text">涉及保密协议的高校与企业完整脱敏案例，可联系顾问定向查阅</span>
+          <span class="more-case-link" style="color:${d.color}">获取案例 →</span>
+        </button>
+      </div>
+      <div class="detail-section">
+        <div class="sec-head"><span class="sec-no" style="color:${d.color}">03</span><span class="sec-title">服务过程流程</span></div>
+        <div class="card-block">
+          ${s.flow.map((f, i) => `<div class="step-row">
+            <div class="step-rail">
+              <div class="step-node tabular-nums" style="background:${d.tint};color:${d.color};border-color:${d.borderTint}">0${i+1}</div>
+              ${i < s.flow.length - 1 ? '<div class="step-line"></div>' : ''}
+            </div>
+            <div class="step-content"><div class="step-title">${esc(f.title)}</div><div class="step-desc">${esc(f.desc)}</div></div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="detail-section">
+        <div class="sec-head"><span class="sec-no" style="color:${d.color}">04</span><span class="sec-title">付费说明与服务保障</span></div>
+        <div class="pricing-card">
+          <div class="pricing-top">
+            <div class="pricing-eyebrow">TRANSPARENT PRICING</div>
+            <div class="pricing-mode">${esc(s.pricing.mode)}</div>
+            <div class="pricing-ref">${esc(s.pricing.reference)}</div>
+          </div>
+          <div class="pricing-milestones">
+            <span class="sub-label" style="margin-bottom:2px">付款节点说明</span>
+            ${s.pricing.milestones.map((m, i) => `<div class="milestone-item"><span class="milestone-num">${i+1}</span><span>${esc(m)}</span></div>`).join('')}
+          </div>
+          <div class="pricing-guarantee"><span class="guarantee-badge">交付保障</span><span>${esc(s.pricing.guarantee)}</span></div>
+        </div>
+      </div>
+      ${contactHtml('咨询「' + s.name + '」','发送您的需求背景或资料，我们将在第一时间提供清晰方案与报价单。',false)}
+      ${footerHtml()}
+    </div>
+    <div class="detail-bottom"></div>
+  </div>`;
+}
+
+function renderProducts(){
+  const list = productFilter === 'all' ? D.PRODUCTS
+    : productFilter === 'miniprogram' ? D.PRODUCTS.filter(p => p.linkType === 'miniprogram')
+    : D.PRODUCTS.filter(p => p.linkType !== 'miniprogram');
+  const miniCount = D.PRODUCTS.filter(p => p.linkType === 'miniprogram').length;
+  const softCount = D.PRODUCTS.length - miniCount;
+
+  return `<div class="page">
+    <div class="catalog-hero">
+      <span class="eyebrow" style="color:var(--ink-muted)">SELF-DEVELOPED PRODUCTS</span>
+      <div class="catalog-watermark tabular-nums">0${D.PRODUCTS.length}</div>
+      <div class="catalog-title">深屿自研<br>产品矩阵。</div>
+      <div class="catalog-sub">微信小程序一键直达，软件与 Web 平台可在内部深度查阅架构与功能说明。</div>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-pill ${productFilter==='all'?'is-active':''}" onclick="productFilter='all';render()">全部产品 <small>${D.PRODUCTS.length}</small></button>
+      <button class="filter-pill ${productFilter==='miniprogram'?'is-active':''}" onclick="productFilter='miniprogram';render()">微信小程序 <small>${miniCount}</small></button>
+      <button class="filter-pill ${productFilter==='software'?'is-active':''}" onclick="productFilter='software';render()">平台与软件 <small>${softCount}</small></button>
+    </div>
+    <div class="catalog-body">
+      <div class="product-list">
+        ${list.map(p => `<div class="product-card" onclick="go('product/${p.id}')">
+          <div class="product-banner" style="background:${p.heroGradient}">
+            <div class="banner-top"><span class="banner-index">${p.index} / ${p.enName}</span><span class="type-badge">${esc(p.linkBadge)}</span></div>
+            <div class="banner-name-row"><span class="product-name">${esc(p.name)}</span><span class="product-status">${esc(p.statusText)}</span></div>
+            <div class="product-tagline">${esc(p.tagline)}</div>
+          </div>
+          <div class="product-body">
+            <div class="product-summary">${esc(p.summary)}</div>
+            <div class="product-metrics">
+              ${p.metrics.map(m => `<div class="p-metric"><div class="p-metric-val tabular-nums" style="color:${p.accentColor}">${esc(m.value)}</div><div class="p-metric-lab">${esc(m.label)}</div></div>`).join('')}
+            </div>
+            <div class="product-actions">
+              ${p.linkType === 'miniprogram'
+                ? `<button class="btn-primary" style="background:${p.accentColor}" onclick="event.stopPropagation();showToast('微信端配置 AppID 后将一键直达 ${esc(p.name)} 小程序')">打开小程序 ↗</button>
+                   <button class="btn-ghost" onclick="event.stopPropagation();go('product/${p.id}')">查看详情</button>`
+                : `<button class="btn-primary" style="background:${p.accentColor}" onclick="event.stopPropagation();go('product/${p.id}')">内部查阅说明 →</button>
+                   <button class="btn-ghost" onclick="event.stopPropagation();${p.websiteUrl ? "copyText('"+esc(p.websiteUrl)+"','官网链接已复制')" : "go('product/"+p.id+"')"}">${p.websiteUrl ? '复制网址' : '架构与演示'}</button>`
+              }
+            </div>
+          </div>
+        </div>`).join('')}
+      </div>
+      ${footerHtml('SHENYU TECH · 自研产品生态')}
+    </div>
+    <div class="tab-bottom"></div>
+  </div>`;
+}
+
+function renderProductDetail(id){
+  const p = D.PRODUCTS.find(x => x.id === id) || D.PRODUCTS[0];
+  return `<div class="page">
+    <div class="pdetail-hero" style="background:${p.heroGradient}">
+      <div class="banner-top"><span class="type-badge">${esc(p.linkBadge)}</span><span class="product-status">${esc(p.statusText)}</span></div>
+      <div class="eyebrow" style="margin-top:14px;color:rgba(255,255,255,0.65)">${p.enName}</div>
+      <div style="margin-top:6px;font-size:26px;font-weight:700">${esc(p.name)}</div>
+      <div style="margin-top:7px;font-size:12.5px;color:rgba(255,255,255,0.85)">${esc(p.tagline)}</div>
+      <div class="stats-bar" style="margin-top:16px;padding:14px 0 0">
+        ${p.metrics.map(m => `<div class="stat-item"><div class="stat-num" style="font-size:15px">${esc(m.value)}</div><div class="stat-label">${esc(m.label)}</div></div>`).join('')}
+      </div>
+      <div class="hero-cta-row">
+        ${p.linkType==='miniprogram' ? `<button class="hero-btn-primary" onclick="showToast('微信端将调用 wx.navigateToMiniProgram 跳转')">${esc(p.ctaLabel)} ↗</button>` : ''}
+        ${p.websiteUrl ? `<button class="hero-btn-secondary" onclick="copyText('${esc(p.websiteUrl)}','官网地址已复制')">复制官网链接</button>` : ''}
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-section">
+        <div class="sec-head"><span class="sec-no" style="color:${p.accentColor}">01</span><span class="sec-title">产品定位与概述</span></div>
+        <div class="card-block">
+          <span class="case-tag" style="color:${p.accentColor};background:${p.accentTint};display:inline-block;margin-bottom:9px">${esc(p.categoryLabel)}</span>
+          <div class="intro-text">${esc(p.summary)}</div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <div class="sec-head"><span class="sec-no" style="color:${p.accentColor}">02</span><span class="sec-title">核心能力与架构亮点</span></div>
+        ${p.features.map((f, i) => `<div class="feature-card">
+          <div class="feature-top"><span class="feature-num" style="background:${p.accentTint};color:${p.accentColor}">0${i+1}</span><span class="feature-title">${esc(f.title)}</span></div>
+          <div class="feature-desc">${esc(f.desc)}</div>
+        </div>`).join('')}
+      </div>
+      <div class="detail-section">
+        <div class="sec-head"><span class="sec-no" style="color:${p.accentColor}">03</span><span class="sec-title">典型应用场景</span></div>
+        <div class="card-block">
+          ${p.scenarios.map(sc => `<div class="deliver-item"><span class="deliver-dot" style="background:${p.accentColor}"></span><span>${esc(sc)}</span></div>`).join('')}
+        </div>
+      </div>
+      ${contactHtml('体验 / 定制部署「'+p.name+'」','如需获取产品演示账号、私有化部署方案或二次定制开发，欢迎添加微信联系。',false)}
+      ${footerHtml('SHENYU TECH · 自研产品矩阵')}
+    </div>
+    <div class="detail-bottom"></div>
+  </div>`;
+}
+
+function renderAbout(){
+  const c = D.CONTACT;
+  return `<div class="page">
+    <section class="about-hero">
+      <div class="about-orbit orbit-1"></div>
+      <div class="about-orbit orbit-2"></div>
+      <div style="position:relative;z-index:2">
+        <span class="eyebrow" style="color:#C9A96E">ABOUT SHENYU TECH</span>
+        <h1 class="about-title">技术的深度，<br>与<span style="color:#93B8FF">创作的温度。</span></h1>
+        <p class="about-sub">科研赋能 · 软件研发 · 品牌设计<br>让研究、业务与产品构想得到可信赖的专业支撑。</p>
+      </div>
+    </section>
+    <div class="about-body">
+      <div class="about-section">
+        <div class="ab-head"><span class="ab-title">认识深屿科技</span><span class="eyebrow" style="color:#9BA8B9">WHO WE ARE</span></div>
+        <div class="card-block"><div class="intro-text">${esc(D.TEAM_INTRO.summary)}</div></div>
+      </div>
+      <div class="about-section">
+        <div class="ab-head"><span class="ab-title">跨学科专业团队</span><span class="eyebrow" style="color:#9BA8B9">OUR TEAM</span></div>
+        ${D.TEAM_INTRO.groups.map(g => `<div class="team-card">
+          <div class="team-card-top"><span class="team-index">${g.index}</span><div><div class="team-name">${esc(g.name)}</div><div class="team-en">${g.en}</div></div></div>
+          <span class="team-member-note">${esc(g.membersNote)}</span>
+          <div class="team-desc">${esc(g.desc)}</div>
+          <div class="team-tags">${g.tags.map(t => `<span class="team-tag">${esc(t)}</span>`).join('')}</div>
+        </div>`).join('')}
+      </div>
+      <div class="about-section">
+        <div class="ab-head"><span class="ab-title">专业，从基础做起</span><span class="eyebrow" style="color:#9BA8B9">FOUNDATION</span></div>
+        <div class="cap-grid">
+          ${D.TRUST_HIGHLIGHTS.map((cap, i) => `<div class="cap-card ${i===0?'cap-featured':''}">
+            <div style="display:flex;align-items:center;justify-content:space-between"><span class="tabular-nums" style="font-size:11px;font-weight:700;color:${cap.accent}">${cap.code}</span><span style="width:6px;height:6px;border-radius:50%;background:${cap.accent}"></span></div>
+            <div class="cap-title">${esc(cap.title)}</div>
+            <div class="cap-desc">${esc(cap.desc)}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="about-section">
+        <div class="ab-head"><span class="ab-title">客户与合作伙伴</span><span class="eyebrow" style="color:#9BA8B9">CLIENTS</span></div>
+        <div class="client-wall">${D.CLIENTS.map(cl => `<div class="client-cell ${cl.type==='institution'?'is-inst':''}">${esc(cl.name)}</div>`).join('')}</div>
+      </div>
+      <div class="about-section">
+        <div class="ab-head"><span class="ab-title">如何找到我们</span><span class="eyebrow" style="color:#9BA8B9">FIND US</span></div>
+        <button class="find-card" onclick="showToast('微信端将一键打开地图导航至研发中心')">
+          <div class="find-label">研发中心位置</div>
+          <div class="find-val">${esc(c.locationName)}</div>
+          <div class="find-sub">${esc(c.address)}</div>
+          <div class="find-action">打开地图导航 →</div>
+        </button>
+        <button class="find-card" onclick="copyText('${esc(c.email)}','商务邮箱已复制')">
+          <div class="find-label">服务响应时间</div>
+          <div class="find-val">${esc(c.workHours)}</div>
+          <div class="find-sub">商务邮箱：${esc(c.email)}</div>
+          <div class="find-action">点击复制邮箱 →</div>
+        </button>
+        ${contactHtml('联系深屿科技','添加商务微信，发送您的合作想法、科研需求或产品咨询。',true)}
+      </div>
+      ${footerHtml()}
+    </div>
+    <div class="tab-bottom"></div>
+  </div>`;
+}
+
+function render(){
+  const phone = document.getElementById('phone');
+  const topbar = document.getElementById('topbar');
+  const viewport = document.getElementById('viewport');
+  const tabbar = document.getElementById('tabbar');
+
+  const isTab = current === 'home' || current === 'products' || current === 'about';
+  const isLight = current === 'products' || current.startsWith('domain/') || current.startsWith('service/');
+  phone.classList.toggle('light-header', isLight);
+
+  let titleHtml = '';
+  if (current === 'home') {
+    titleHtml = '<div class="nav-brand"><span class="nav-monogram"></span><span class="brand-cn">深屿科技</span><span class="brand-dot">·</span><span class="brand-en">SHENYU</span></div>';
+  } else if (current === 'products') {
+    titleHtml = '<span class="nav-title">产品矩阵</span>';
+  } else if (current === 'about') {
+    titleHtml = '<span class="nav-title">关于我们</span>';
+  } else if (current.startsWith('domain/')) {
+    const d = D.DOMAINS.find(x => x.key === current.split('/')[1]) || D.DOMAINS[0];
+    titleHtml = '<span class="nav-title">' + esc(d.name) + '</span>';
+  } else if (current.startsWith('service/')) {
+    const s = D.SERVICES.find(x => x.id === current.split('/')[1]) || D.SERVICES[0];
+    titleHtml = '<span class="nav-title">' + esc(s.name) + '</span>';
+  } else if (current.startsWith('product/')) {
+    const p = D.PRODUCTS.find(x => x.id === current.split('/')[1]) || D.PRODUCTS[0];
+    titleHtml = '<span class="nav-title">' + esc(p.name) + '</span>';
+  }
+
+  topbar.innerHTML = (isTab ? '' : '<button class="nav-back" onclick="back()" aria-label="返回"><span class="nav-back-chevron"></span></button>')
+    + titleHtml
+    + '<div class="capsule"><span class="cap-dots">•••</span><span class="cap-circle"></span></div>';
+
+  tabbar.hidden = !isTab;
+  if (isTab) {
+    const tabs = [
+      ['home', '首页', D.ASSETS.tabHome, D.ASSETS.tabHomeActive],
+      ['products', '产品', D.ASSETS.tabProducts, D.ASSETS.tabProductsActive],
+      ['about', '关于我们', D.ASSETS.tabAbout, D.ASSETS.tabAboutActive]
+    ];
+    tabbar.innerHTML = '<div class="tabbar-glass">' + tabs.map(([r, label, ic, icA]) => {
+      const active = current === r;
+      return `<button class="tabbar-item ${active?'is-active':''}" onclick="go('${r}', false)">
+        <span class="tabbar-pill ${active?'is-active':''}"><img class="tabbar-icon" src="${active?icA:ic}" alt=""></span>
+        <span class="tabbar-label">${label}</span>
+      </button>`;
+    }).join('') + '</div>';
+  }
+
+  if (current === 'home') viewport.innerHTML = renderHome();
+  else if (current === 'products') viewport.innerHTML = renderProducts();
+  else if (current === 'about') viewport.innerHTML = renderAbout();
+  else if (current.startsWith('domain/')) viewport.innerHTML = renderDomain(current.split('/')[1]);
+  else if (current.startsWith('service/')) viewport.innerHTML = renderService(current.split('/')[1]);
+  else if (current.startsWith('product/')) viewport.innerHTML = renderProductDetail(current.split('/')[1]);
+}
+
+render();
+</script>
+</body>
+</html>
