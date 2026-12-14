@@ -1,0 +1,7 @@
+# WeChat DevTools local private config
+project.private.config.json
+miniprogram_npm/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

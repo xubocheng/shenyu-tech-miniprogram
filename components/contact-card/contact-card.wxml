@@ -1,0 +1,58 @@
+<view class="contact-card">
+  <view class="contact-glow"></view>
+  <view class="contact-ring"></view>
+
+  <view class="contact-head">
+    <view class="contact-eyebrow">DIRECT CONSULTATION</view>
+    <text class="contact-title">{{heading}}</text>
+    <text class="contact-sub">{{subtitle}}</text>
+  </view>
+
+  <view class="contact-main">
+    <view class="qr-box" bindtap="onPreviewQr" hover-class="qr-box-hover">
+      <image wx:if="{{contact.qrImage}}" class="qr-img" src="{{contact.qrImage}}" mode="aspectFit" />
+      <view wx:else class="qr-placeholder">
+        <view class="qr-corner c-tl"></view>
+        <view class="qr-corner c-tr"></view>
+        <view class="qr-corner c-bl"></view>
+        <view class="qr-corner c-br"></view>
+        <text class="qr-badge">WECHAT</text>
+        <text class="qr-tip">点击复制微信号</text>
+      </view>
+    </view>
+
+    <view class="wechat-col">
+      <view class="wechat-tag">商务微信 · 1对1顾问</view>
+      <text class="wechat-id">{{contact.wechat || '微信号待补充'}}</text>
+      <text class="wechat-hint">{{contact.wechatNote}}</text>
+      <view class="copy-btn" bindtap="onCopyWechat" hover-class="copy-btn-hover">
+        <text>复制微信号</text>
+        <text class="btn-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showWebsite}}" class="info-row" bindtap="onCopyWebsite" hover-class="info-row-hover">
+    <text class="info-label">官方网站</text>
+    <view class="info-value-wrap">
+      <text class="info-value">{{contact.websiteDisplay}}</text>
+      <text class="info-action">复制</text>
+    </view>
+  </view>
+
+  <view wx:if="{{showLocation}}" class="info-row" bindtap="onCopyEmail" hover-class="info-row-hover">
+    <text class="info-label">商务邮箱</text>
+    <view class="info-value-wrap">
+      <text class="info-value">{{contact.email}}</text>
+      <text class="info-action">复制</text>
+    </view>
+  </view>
+
+  <view wx:if="{{showLocation}}" class="info-row" bindtap="onOpenMap" hover-class="info-row-hover">
+    <text class="info-label">研发中心</text>
+    <view class="info-value-wrap">
+      <text class="info-value">{{contact.locationName}}</text>
+      <text class="info-action">导航</text>
+    </view>
+  </view>
+</view>

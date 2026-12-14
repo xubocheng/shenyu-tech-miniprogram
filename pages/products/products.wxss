@@ -1,0 +1,264 @@
+.products-page {
+  min-height: 100vh;
+  background: var(--bg-paper);
+}
+
+.catalog-hero {
+  position: relative;
+  overflow: hidden;
+  background: #FFFFFF;
+  padding: 36rpx 38rpx 34rpx;
+}
+
+.catalog-eyebrow {
+  display: block;
+  color: var(--ink-muted);
+}
+
+.catalog-watermark {
+  position: absolute;
+  right: 34rpx;
+  top: 28rpx;
+  font-size: 168rpx;
+  font-weight: 800;
+  line-height: 1;
+  color: #EEF2F7;
+  letter-spacing: -8rpx;
+  pointer-events: none;
+}
+
+.catalog-title {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 16rpx;
+  font-size: 52rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink-primary);
+  letter-spacing: 1rpx;
+}
+
+.catalog-sub {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 16rpx;
+  font-size: 23rpx;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.filter-bar {
+  display: flex;
+  gap: 16rpx;
+  padding: 16rpx 32rpx 26rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid var(--line-subtle);
+}
+
+.filter-pill {
+  flex: 1;
+  height: 68rpx;
+  border-radius: 16rpx;
+  background: #F3F6FA;
+  color: #6B7B90;
+  font-size: 23rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  transition: all 0.18s ease;
+}
+
+.filter-pill.is-active {
+  background: #0F1D35;
+  color: #FFFFFF;
+}
+
+.filter-num {
+  font-size: 19rpx;
+  opacity: 0.7;
+}
+
+.catalog-body {
+  padding: 30rpx 30rpx 0;
+}
+
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+.product-card {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  border: 1rpx solid var(--line-subtle);
+  overflow: hidden;
+  box-shadow: 0 12rpx 34rpx rgba(19, 32, 51, 0.055);
+}
+
+.product-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 30rpx 30rpx 28rpx;
+  color: #FFFFFF;
+}
+
+.banner-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.2rpx, transparent 1.2rpx);
+  background-size: 26rpx 26rpx;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.banner-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.banner-index {
+  font-size: 18rpx;
+  letter-spacing: 2rpx;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.type-badge {
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1rpx solid rgba(255, 255, 255, 0.25);
+  font-size: 19rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.banner-name-row {
+  position: relative;
+  z-index: 1;
+  margin-top: 20rpx;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.product-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.6rpx;
+}
+
+.product-status {
+  font-size: 20rpx;
+  color: #E2C58E;
+  flex-shrink: 0;
+}
+
+.product-tagline {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.6;
+}
+
+.product-body {
+  padding: 28rpx 30rpx 30rpx;
+}
+
+.product-summary {
+  display: block;
+  font-size: 24rpx;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+}
+
+.product-metrics {
+  margin-top: 24rpx;
+  padding: 20rpx 18rpx;
+  border-radius: 18rpx;
+  background: #F6F8FC;
+  border: 1rpx solid #EAF0F7;
+  display: flex;
+  gap: 12rpx;
+}
+
+.p-metric {
+  flex: 1;
+  min-width: 0;
+}
+
+.p-metric + .p-metric {
+  border-left: 1rpx solid #E3EAF3;
+  padding-left: 14rpx;
+}
+
+.p-metric-val {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.p-metric-lab {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 19rpx;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-actions {
+  margin-top: 24rpx;
+  display: flex;
+  gap: 16rpx;
+}
+
+.btn-primary {
+  flex: 1.3;
+  height: 76rpx;
+  border-radius: 16rpx;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.btn-icon {
+  font-size: 24rpx;
+}
+
+.btn-ghost {
+  flex: 1;
+  height: 76rpx;
+  border-radius: 16rpx;
+  background: #F4F7FB;
+  border: 1rpx solid #E2E9F3;
+  color: #364860;
+  font-size: 24rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

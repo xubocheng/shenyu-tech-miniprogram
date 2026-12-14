@@ -1,0 +1,173 @@
+<view class="home-page">
+  <nav-bar brandMode="{{true}}" theme="dark" />
+
+  <!-- 品牌深海视觉 Hero -->
+  <view class="hero-section">
+    <view class="hero-grid-bg"></view>
+    <view class="hero-glow-orb"></view>
+    <image class="hero-art" src="/assets/visuals/hero-isometric.png" mode="aspectFit" />
+
+    <view class="hero-inner">
+      <view class="hero-badge">
+        <view class="hero-badge-dot"></view>
+        <text class="eyebrow hero-eyebrow">{{brand.heroEyebrow}}</text>
+      </view>
+
+      <view class="hero-title">
+        <text class="hero-title-line">{{brand.heroTitleLine1}}</text>
+        <view class="hero-title-line">
+          <text>{{brand.heroTitleLine2}}</text>
+          <text class="hero-title-accent">{{brand.heroTitleAccent}}</text>
+        </view>
+      </view>
+
+      <text class="hero-subtitle">{{brand.heroSubtitle}}</text>
+
+      <!-- 核心信任数据栏 -->
+      <view class="stats-bar">
+        <view class="stat-item" wx:for="{{heroStats}}" wx:key="label">
+          <view class="stat-num-row tabular-nums">
+            <text class="stat-num">{{item.value}}</text>
+            <text wx:if="{{item.unit}}" class="stat-unit">{{item.unit}}</text>
+          </view>
+          <text class="stat-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 三大技术板块快捷入口 -->
+  <view class="quick-strip">
+    <view
+      wx:for="{{domains}}"
+      wx:key="key"
+      class="quick-tab"
+      data-key="{{item.key}}"
+      bindtap="onOpenDomain"
+      hover-class="quick-tab-hover"
+    >
+      <view class="quick-dot" style="background: {{item.color}};"></view>
+      <text class="quick-name">{{item.name}}</text>
+      <text class="quick-count tabular-nums">{{item.countStr}}</text>
+    </view>
+  </view>
+
+  <!-- 主体内容区 -->
+  <view class="content-wrap">
+    <!-- Section 1: 三大核心技术板块 -->
+    <view class="section-head">
+      <view>
+        <text class="eyebrow section-eyebrow">CORE CAPABILITIES</text>
+        <text class="section-title">三大核心技术板块</text>
+      </view>
+      <text class="section-meta tabular-nums">03 大板块 · 19 项服务</text>
+    </view>
+
+    <view class="domain-list">
+      <view
+        wx:for="{{domains}}"
+        wx:key="key"
+        class="domain-card tap-feedback"
+        data-key="{{item.key}}"
+        bindtap="onOpenDomain"
+        hover-class="tap-hover"
+      >
+        <view class="domain-accent-bar" style="background: {{item.color}};"></view>
+
+        <view class="domain-card-top">
+          <view class="domain-title-group">
+            <view class="domain-index-pill" style="color: {{item.color}}; background: {{item.tint}}; border-color: {{item.borderTint}};">
+              <text class="tabular-nums">{{item.index}}</text>
+              <text class="domain-index-sep">/</text>
+              <text>{{item.en}}</text>
+            </view>
+            <text class="domain-name">{{item.name}}</text>
+          </view>
+
+          <view class="domain-count-box">
+            <text class="domain-count-num tabular-nums" style="color: {{item.color}};">{{item.countStr}}</text>
+            <text class="domain-count-unit">项细分</text>
+          </view>
+        </view>
+
+        <text class="domain-desc">{{item.subtitle}}</text>
+
+        <!-- 细分模块快捷预览胶囊 -->
+        <view class="domain-chips">
+          <view
+            wx:for="{{item.previewItems}}"
+            wx:for-item="svc"
+            wx:key="id"
+            class="domain-chip"
+            data-id="{{svc.id}}"
+            catchtap="onOpenService"
+          >
+            <text class="chip-name">{{svc.name}}</text>
+          </view>
+          <view wx:if="{{item.count > 4}}" class="domain-chip chip-more">
+            <text>+{{item.count - 4}} 更多</text>
+          </view>
+        </view>
+
+        <view class="domain-card-foot">
+          <text class="domain-tagline">{{item.tagline}}</text>
+          <view class="domain-enter" style="color: {{item.color}};">
+            <text>进入细分板块</text>
+            <text class="enter-arrow">→</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Section 2: 自研产品矩阵预览入口 -->
+    <view class="products-banner tap-feedback" bindtap="onGoProducts" hover-class="tap-hover">
+      <view class="banner-glow"></view>
+      <view class="banner-head">
+        <view>
+          <text class="eyebrow banner-eyebrow">SELF-DEVELOPED PRODUCTS</text>
+          <text class="banner-title">深屿自研产品矩阵</text>
+        </view>
+        <view class="banner-cta">
+          <text>全部产品</text>
+          <text>→</text>
+        </view>
+      </view>
+      <text class="banner-desc">FloLab · Floloo · 星小匣 · 深屿量化平台 · 全生命周期纸媒处理软件</text>
+      <view class="banner-tags">
+        <view class="banner-tag" wx:for="{{featuredProducts}}" wx:key="id">
+          <text class="banner-tag-name">{{item.name}}</text>
+          <text class="banner-tag-type">{{item.linkBadge}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Section 3: 信任背书与关于我们引导 -->
+    <view class="trust-card tap-feedback" bindtap="onGoAbout" hover-class="tap-hover">
+      <view class="trust-top">
+        <view>
+          <text class="eyebrow trust-eyebrow">TRUSTED BY {{clientCount}}+ INSTITUTIONS</text>
+          <text class="trust-title">每份交付，都有专业支撑</text>
+        </view>
+        <view class="trust-arrow-circle">→</view>
+      </view>
+
+      <view class="trust-marquee">
+        <text class="trust-client" wx:for="{{featuredClients}}" wx:key="name">{{item.name}}</text>
+      </view>
+
+      <text class="trust-foot">了解深屿科技团队、核心算力与全部合作伙伴</text>
+    </view>
+
+    <!-- 品牌页脚 -->
+    <view class="brand-footer">
+      <view class="brand-footer-line"></view>
+      <view class="brand-footer-row">
+        <text class="brand-footer-mark">深屿科技</text>
+        <view class="brand-footer-dot"></view>
+        <text class="brand-footer-sub">SHENYU TECH · 科研 / 开发 / 设计</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tab-page-bottom"></view>
+</view>

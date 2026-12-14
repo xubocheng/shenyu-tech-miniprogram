@@ -1,0 +1,356 @@
+.about-page {
+  min-height: 100vh;
+  background: var(--bg-paper);
+}
+
+/* ==================== Hero ==================== */
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(165deg, #0B1426 0%, #11203B 65%, #172D54 100%);
+  color: #FFFFFF;
+  padding: 40rpx 42rpx 56rpx;
+}
+
+.about-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1rpx solid rgba(147, 184, 255, 0.16);
+  pointer-events: none;
+}
+
+.orbit-1 {
+  width: 440rpx;
+  height: 440rpx;
+  right: -170rpx;
+  top: -40rpx;
+}
+
+.orbit-2 {
+  width: 330rpx;
+  height: 330rpx;
+  right: -115rpx;
+  top: 15rpx;
+  border-color: rgba(201, 169, 110, 0.18);
+}
+
+.orbit-3 {
+  width: 220rpx;
+  height: 220rpx;
+  right: -60rpx;
+  top: 70rpx;
+}
+
+.about-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.about-eyebrow {
+  color: #C9A96E;
+}
+
+.about-title {
+  margin-top: 24rpx;
+  font-size: 56rpx;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: 2rpx;
+}
+
+.about-title-line {
+  display: block;
+}
+
+.about-title-accent {
+  color: #93B8FF;
+}
+
+.about-sub {
+  display: block;
+  margin-top: 22rpx;
+  font-size: 24rpx;
+  line-height: 1.85;
+  color: #A7B8D1;
+}
+
+/* ==================== Body ==================== */
+.about-body {
+  padding: 12rpx 32rpx 0;
+}
+
+.about-section {
+  margin-top: 42rpx;
+}
+
+.ab-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.ab-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.ab-en {
+  color: #9BA8B9;
+  font-size: 17rpx;
+  letter-spacing: 2rpx;
+}
+
+.story-card {
+  background: #FFFFFF;
+  border: 1rpx solid var(--line-subtle);
+  border-radius: 24rpx;
+  padding: 32rpx 30rpx;
+  box-shadow: 0 8rpx 24rpx rgba(19, 32, 51, 0.03);
+}
+
+.story-text {
+  display: block;
+  font-size: 25rpx;
+  line-height: 1.95;
+  color: #46576E;
+  text-align: justify;
+}
+
+/* ==================== Team Cards ==================== */
+.team-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.team-card {
+  background: #FFFFFF;
+  border: 1rpx solid var(--line-subtle);
+  border-radius: 24rpx;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 24rpx rgba(19, 32, 51, 0.035);
+}
+
+.team-card-top {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.team-index {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 16rpx;
+  background: #0F1D35;
+  color: #E2C58E;
+  font-size: 22rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.team-title-col {
+  flex: 1;
+}
+
+.team-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.team-en {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 17rpx;
+  letter-spacing: 2rpx;
+  color: var(--ink-muted);
+}
+
+.team-member-note {
+  display: inline-block;
+  margin-top: 18rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 10rpx;
+  background: #EDF3FC;
+  color: #2868D9;
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+.team-desc {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+}
+
+.team-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 18rpx;
+}
+
+.team-tag {
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  background: #F4F7FB;
+  border: 1rpx solid #E5ECF5;
+  font-size: 20rpx;
+  color: #50627A;
+}
+
+/* ==================== Capabilities Grid ==================== */
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18rpx;
+}
+
+.cap-card {
+  background: #FFFFFF;
+  border: 1rpx solid var(--line-subtle);
+  border-radius: 22rpx;
+  padding: 28rpx 24rpx;
+}
+
+.cap-card.cap-featured {
+  background: #EAF1FC;
+  border-color: #D7E5FA;
+}
+
+.cap-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+
+.cap-code {
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.cap-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+}
+
+.cap-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.cap-desc {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 21rpx;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+/* ==================== Client Wall ==================== */
+.client-sub {
+  display: block;
+  margin-top: -8rpx;
+  margin-bottom: 22rpx;
+  font-size: 22rpx;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+.client-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #FFFFFF;
+  border-top: 1rpx solid #E2E8F0;
+  border-left: 1rpx solid #E2E8F0;
+  border-radius: 22rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 24rpx rgba(19, 32, 51, 0.03);
+}
+
+.client-cell {
+  min-height: 102rpx;
+  padding: 16rpx 18rpx;
+  border-right: 1rpx solid #E2E8F0;
+  border-bottom: 1rpx solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.client-name {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #53647A;
+  letter-spacing: 0.4rpx;
+}
+
+.client-cell.is-inst .client-name {
+  color: #1D3458;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+/* ==================== Find Us ==================== */
+.find-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.find-card {
+  background: #FFFFFF;
+  border: 1rpx solid var(--line-subtle);
+  border-radius: 22rpx;
+  padding: 28rpx 30rpx;
+  box-shadow: 0 6rpx 20rpx rgba(19, 32, 51, 0.03);
+}
+
+.find-label {
+  display: block;
+  font-size: 20rpx;
+  color: var(--ink-muted);
+  letter-spacing: 1rpx;
+}
+
+.find-val {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.find-sub {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+.find-action {
+  display: inline-block;
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #2868D9;
+}
+
+.about-contact {
+  margin-top: 24rpx;
+}

@@ -1,0 +1,158 @@
+<view class="detail-page" wx:if="{{service && domain}}">
+  <nav-bar title="{{service.name}}" theme="light" showBack="{{true}}" />
+
+  <!-- 服务详情 Hero -->
+  <view class="detail-hero" style="background: linear-gradient(135deg, {{domain.tint}} 0%, #FFFFFF 100%); border-bottom-color: {{domain.borderTint}};">
+    <view class="hero-top-row">
+      <view class="hero-cat-pill" style="color: {{domain.color}}; background: #FFFFFF; border-color: {{domain.borderTint}};">
+        <text>{{domain.name}}</text>
+        <text class="pill-sep">/</text>
+        <text class="tabular-nums">{{service.id}}</text>
+      </view>
+      <text class="eyebrow hero-en">{{service.en}}</text>
+    </view>
+
+    <text class="hero-name">{{service.name}}</text>
+    <text class="hero-short">{{service.short}}</text>
+
+    <view class="hero-watermark tabular-nums" style="color: {{domain.color}};">{{service.id}}</view>
+  </view>
+
+  <view class="detail-body">
+    <!-- 01 服务介绍与交付物 -->
+    <view class="detail-section">
+      <view class="sec-head">
+        <text class="sec-no tabular-nums" style="color: {{domain.color}};">01</text>
+        <text class="sec-title">服务介绍与交付物</text>
+      </view>
+      <view class="card-block">
+        <text class="intro-text">{{service.intro}}</text>
+        <view class="deliverables-wrap" wx:if="{{service.deliverables && service.deliverables.length}}">
+          <text class="sub-label">标准交付清单</text>
+          <view class="deliverables-grid">
+            <view class="deliver-item" wx:for="{{service.deliverables}}" wx:key="*this">
+              <view class="deliver-dot" style="background: {{domain.color}};"></view>
+              <text class="deliver-text">{{item}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 02 详细案例 -->
+    <view class="detail-section">
+      <view class="sec-head">
+        <text class="sec-no tabular-nums" style="color: {{domain.color}};">02</text>
+        <text class="sec-title">代表案例展示</text>
+      </view>
+
+      <view class="case-list">
+        <view class="case-card" wx:for="{{service.cases}}" wx:key="title">
+          <view class="case-card-head">
+            <view class="case-tag" style="color: {{domain.color}}; background: {{domain.tint}};">
+              {{item.tag}}
+            </view>
+            <text class="case-verified">真实项目沉淀</text>
+          </view>
+
+          <text class="case-title">{{item.title}}</text>
+          <text class="case-summary">{{item.summary}}</text>
+
+          <view class="case-metrics" wx:if="{{item.metrics && item.metrics.length}}">
+            <view class="case-metric" wx:for="{{item.metrics}}" wx:for-item="m" wx:key="*this">
+              <text class="metric-check" style="color: {{domain.color}};">✓</text>
+              <text>{{m}}</text>
+            </view>
+          </view>
+
+          <image
+            wx:if="{{item.image}}"
+            class="case-img"
+            src="{{item.image}}"
+            mode="widthFix"
+            data-url="{{item.image}}"
+            bindtap="onPreviewCaseImage"
+          />
+        </view>
+
+        <!-- 案例补充提示条 -->
+        <view class="more-case-bar" bindtap="onQuickConsult" hover-class="tap-hover">
+          <text class="more-case-text">涉及保密协议的高校与企业完整脱敏案例，可联系顾问定向查阅</text>
+          <text class="more-case-link" style="color: {{domain.color}};">获取案例 →</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 03 服务过程流程 -->
+    <view class="detail-section">
+      <view class="sec-head">
+        <text class="sec-no tabular-nums" style="color: {{domain.color}};">03</text>
+        <text class="sec-title">服务过程流程</text>
+      </view>
+
+      <view class="card-block timeline-card">
+        <view class="step-row" wx:for="{{service.flow}}" wx:key="title">
+          <view class="step-rail">
+            <view class="step-node tabular-nums" style="background: {{domain.tint}}; color: {{domain.color}}; border-color: {{domain.borderTint}};">
+              0{{index + 1}}
+            </view>
+            <view wx:if="{{index < service.flow.length - 1}}" class="step-line"></view>
+          </view>
+          <view class="step-content">
+            <text class="step-title">{{item.title}}</text>
+            <text class="step-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 04 付费说明 -->
+    <view class="detail-section" wx:if="{{service.pricing}}">
+      <view class="sec-head">
+        <text class="sec-no tabular-nums" style="color: {{domain.color}};">04</text>
+        <text class="sec-title">付费说明与服务保障</text>
+      </view>
+
+      <view class="pricing-card">
+        <view class="pricing-top">
+          <text class="pricing-eyebrow">TRANSPARENT PRICING</text>
+          <text class="pricing-mode">{{service.pricing.mode}}</text>
+          <text class="pricing-ref">{{service.pricing.reference}}</text>
+        </view>
+
+        <view class="pricing-milestones">
+          <text class="pricing-sub-title">付款节点说明</text>
+          <view class="milestone-item" wx:for="{{service.pricing.milestones}}" wx:key="*this">
+            <view class="milestone-num tabular-nums">{{index + 1}}</view>
+            <text class="milestone-text">{{item}}</text>
+          </view>
+        </view>
+
+        <view class="pricing-guarantee">
+          <text class="guarantee-badge">交付保障</text>
+          <text class="guarantee-text">{{service.pricing.guarantee}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 联系我们 -->
+    <view class="detail-contact">
+      <contact-card
+        heading="咨询「{{service.name}}」"
+        subtitle="发送您的需求背景或资料，我们将在第一时间提供清晰方案与报价单。"
+        showWebsite="{{true}}"
+      />
+    </view>
+
+    <view class="brand-footer">
+      <view class="brand-footer-line"></view>
+      <view class="brand-footer-row">
+        <text class="brand-footer-mark">深屿科技</text>
+        <view class="brand-footer-dot"></view>
+        <text class="brand-footer-sub">SHENYU TECH · 科研 / 开发 / 设计</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-page-bottom"></view>
+</view>
