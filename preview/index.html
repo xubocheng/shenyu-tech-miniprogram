@@ -191,6 +191,7 @@ h1, h2, h3, p { margin: 0; }
 
 .moat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .moat-card { background: var(--surface); border-radius: 16px; padding: 16px 14px 15px; display: flex; flex-direction: column; }
+.moat-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .moat-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .moat-icon { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
 .moat-metric { font-size: 10.5px; font-weight: 600; color: var(--ink-2); text-align: right; }
