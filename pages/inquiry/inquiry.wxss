@@ -1,0 +1,158 @@
+.inq-page {
+  min-height: 100vh;
+  background: #FFFFFF;
+}
+
+.form-wrap {
+  padding: 40rpx 44rpx 0;
+}
+
+.form-title {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 700;
+  letter-spacing: -1.2rpx;
+  color: #1D1D1F;
+}
+
+.form-sub {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  line-height: 1.65;
+  color: #6E6E73;
+}
+
+.field-group {
+  margin-top: 40rpx;
+}
+
+.field-label {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  margin-bottom: 16rpx;
+}
+
+.topic-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.topic-item {
+  padding: 16rpx 26rpx;
+  border-radius: 999rpx;
+  background: #F5F5F7;
+  color: #424245;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.topic-item.is-active {
+  background: #1D1D1F;
+  color: #FFFFFF;
+}
+
+.field-input {
+  width: 100%;
+  height: 92rpx;
+  padding: 0 28rpx;
+  border-radius: 22rpx;
+  background: #F5F5F7;
+  font-size: 27rpx;
+  color: #1D1D1F;
+}
+
+.field-textarea {
+  width: 100%;
+  height: 220rpx;
+  padding: 24rpx 28rpx;
+  border-radius: 22rpx;
+  background: #F5F5F7;
+  font-size: 27rpx;
+  line-height: 1.65;
+  color: #1D1D1F;
+}
+
+.field-ph {
+  color: #86868B;
+}
+
+.submit-wrap {
+  margin-top: 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.btn-primary {
+  width: 100%;
+  height: 92rpx;
+  border-radius: 999rpx;
+  background: #0071E3;
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary.is-disabled {
+  opacity: 0.6;
+}
+
+.alt-link,
+.btn-link {
+  font-size: 25rpx;
+  font-weight: 500;
+  color: #0071E3;
+}
+
+/* ==================== Done State ==================== */
+.done-wrap {
+  padding: 160rpx 56rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.done-circle {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #1D1D1F;
+  color: #FFFFFF;
+  font-size: 56rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.done-title {
+  margin-top: 36rpx;
+  font-size: 46rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+}
+
+.done-sub {
+  margin-top: 18rpx;
+  font-size: 26rpx;
+  line-height: 1.75;
+  color: #6E6E73;
+}
+
+.done-actions {
+  width: 100%;
+  margin-top: 56rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+}

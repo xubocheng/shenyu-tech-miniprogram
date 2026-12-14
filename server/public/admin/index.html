@@ -142,9 +142,10 @@ h1, h2, h3, p { margin: 0; }
       <div class="side-logo-sub">小程序前后端内容中心</div>
     </div>
     <nav class="nav-list">
-      <button class="nav-btn active" data-tab="brand" onclick="switchTab('brand')"><span>品牌与联系方式</span></button>
+      <button class="nav-btn active" data-tab="brand" onclick="switchTab('brand')"><span>品牌与愿景</span></button>
       <button class="nav-btn" data-tab="services" onclick="switchTab('services')"><span>板块与服务案例</span><span class="nav-count" id="cnt-services">19</span></button>
       <button class="nav-btn" data-tab="products" onclick="switchTab('products')"><span>自研产品矩阵</span><span class="nav-count" id="cnt-products">5</span></button>
+      <button class="nav-btn" data-tab="inquiries" onclick="switchTab('inquiries')"><span>合作咨询线索</span><span class="nav-count" id="cnt-inquiries">0</span></button>
       <button class="nav-btn" data-tab="media" onclick="switchTab('media')"><span>图片素材库</span><span class="nav-count" id="cnt-media">0</span></button>
     </nav>
     <div class="side-foot">
@@ -175,6 +176,7 @@ const API = '/api/v1';
 let token = localStorage.getItem('shenyu_cms_token') || '';
 let db = null;
 let uploads = [];
+let inquiries = [];
 let activeTab = 'brand';
 let serviceDomainFilter = 'all';
 
@@ -222,11 +224,13 @@ async function bootApp(){
 }
 
 async function refreshAll(){
-  const [bRes, uRes] = await Promise.all([req('/bootstrap'), req('/admin/uploads')]);
+  const [bRes, uRes, iRes] = await Promise.all([req('/bootstrap'), req('/admin/uploads'), req('/admin/inquiries')]);
   db = bRes.data;
   uploads = uRes.data || [];
+  inquiries = iRes.data || [];
   document.getElementById('cnt-services').textContent = db.services.length;
   document.getElementById('cnt-products').textContent = db.products.length;
+  document.getElementById('cnt-inquiries').textContent = inquiries.length;
   document.getElementById('cnt-media').textContent = uploads.length;
   document.getElementById('updated-at').textContent = '最近更新：' + new Date(db.updatedAt).toLocaleTimeString();
   renderMain();
@@ -265,6 +269,7 @@ function renderMain(){
   if (activeTab === 'brand') renderBrandTab(root);
   else if (activeTab === 'services') renderServicesTab(root);
   else if (activeTab === 'products') renderProductsTab(root);
+  else if (activeTab === 'inquiries') renderInquiriesTab(root);
   else if (activeTab === 'media') renderMediaTab(root);
 }
 
@@ -295,8 +300,17 @@ function renderBrandTab(root){
       </div>
     </div>
     <div class="card">
-      <div class="card-title">团队介绍摘要与核心数据</div>
+      <div class="card-title">首页定位与关于我们 · 愿景</div>
+      <div class="grid-2">
+        <div class="field"><label>首页主标题（第一行）</label><input id="b-h1" class="input" value="${esc(db.brand.heroTitleLine1 || '')}"></div>
+        <div class="field"><label>首页主标题（第二行）</label><input id="b-h2" class="input" value="${esc(db.brand.heroTitleLine2 || '')}"></div>
+      </div>
+      <div class="field"><label>首页副文案</label><textarea id="b-sub" class="textarea">${esc(db.brand.heroSubtitle || '')}</textarea></div>
       <div class="field"><label>关于我们 · 团队总述</label><textarea id="t-summary" class="textarea">${esc(db.teamIntro.summary)}</textarea></div>
+      <div class="grid-2">
+        <div class="field"><label>为什么出发</label><textarea id="v-start" class="textarea">${esc((db.aboutVision && db.aboutVision.whyWeStart) || '')}</textarea></div>
+        <div class="field"><label>走向哪里</label><textarea id="v-go" class="textarea">${esc((db.aboutVision && db.aboutVision.whereWeGo) || '')}</textarea></div>
+      </div>
       <div class="grid-3">
         ${db.heroStats.map((st, i) => `<div class="field"><label>首页指标 0${i+1}</label><input id="st-val-${i}" class="input" value="${esc(st.value)}" placeholder="数值"><input id="st-lab-${i}" class="input" style="margin-top:6px" value="${esc(st.label)}" placeholder="说明"></div>`).join('')}
       </div>
@@ -327,6 +341,15 @@ async function saveBrandForm(){
     .split(/\r?\n/).map(s => s.trim()).filter(Boolean)
     .map(name => ({ name, fullName: name, type: /大学|学院|政府/.test(name) ? 'institution' : 'enterprise' }));
   const payload = {
+    brand: {
+      heroTitleLine1: document.getElementById('b-h1').value.trim(),
+      heroTitleLine2: document.getElementById('b-h2').value.trim(),
+      heroSubtitle: document.getElementById('b-sub').value.trim()
+    },
+    aboutVision: {
+      whyWeStart: document.getElementById('v-start').value.trim(),
+      whereWeGo: document.getElementById('v-go').value.trim()
+    },
     contact: {
       wechat: document.getElementById('c-wechat').value.trim(),
       website: document.getElementById('c-website').value.trim(),
@@ -559,6 +582,54 @@ async function deleteProduct(id){
   if (!confirm('确认删除该产品？')) return;
   try {
     await req('/admin/products/' + id, { method: 'DELETE' });
+    await refreshAll();
+    toast('已删除');
+  } catch (e) { toast(e.message); }
+}
+
+function renderInquiriesTab(root){
+  const statusLabel = { pending: '待跟进', following: '跟进中', done: '已完成' };
+  root.innerHTML = `
+    <div class="page-head">
+      <div><h1 class="page-title">合作咨询线索</h1><p class="page-sub">实时接收小程序端用户提交的合作意向与联系方式。</p></div>
+      <button class="btn btn-ghost" onclick="refreshAll()">刷新线索</button>
+    </div>
+    <div class="card">
+      ${inquiries.length ? `<div class="item-list">
+        ${inquiries.map(inq => `<div class="item-row" style="align-items:flex-start">
+          <div class="item-info">
+            <div class="item-name">${esc(inq.name)} <span style="font-size:12px;color:var(--blue);font-weight:500">· ${esc(inq.contact)}</span> <span style="font-size:11px;color:var(--ink-3);font-weight:500">[${esc(inq.topic)}]</span></div>
+            <div class="item-desc" style="white-space:normal;margin-top:6px">${esc(inq.message || '（未填写补充说明）')}</div>
+            <div style="font-size:11px;color:var(--ink-3);margin-top:6px">${new Date(inq.createdAt).toLocaleString()}</div>
+          </div>
+          <div class="item-actions" style="flex-direction:column;align-items:flex-end">
+            <select class="select" style="width:110px;padding:6px 10px;font-size:12px" onchange="updateInquiryStatus('${inq.id}', this.value)">
+              <option value="pending" ${inq.status==='pending'?'selected':''}>待跟进</option>
+              <option value="following" ${inq.status==='following'?'selected':''}>跟进中</option>
+              <option value="done" ${inq.status==='done'?'selected':''}>已完成</option>
+            </select>
+            <div style="display:flex;gap:6px;margin-top:6px">
+              <button class="btn btn-ghost btn-sm" onclick="navigator.clipboard?.writeText('${esc(inq.contact)}');toast('联系方式已复制')">复制联系</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteInquiry('${inq.id}')">删除</button>
+            </div>
+          </div>
+        </div>`).join('')}
+      </div>` : '<p style="color:var(--ink-3);text-align:center;padding:36px 0">暂无客户在线提交的线索。用户在小程序点击「在线提交需求」后将实时出现在这里。</p>'}
+    </div>`;
+}
+
+async function updateInquiryStatus(id, status){
+  try {
+    await req('/admin/inquiries/' + id, { method: 'PUT', body: JSON.stringify({ status }) });
+    await refreshAll();
+    toast('线索状态已更新');
+  } catch (e) { toast(e.message); }
+}
+
+async function deleteInquiry(id){
+  if (!confirm('确认删除该条线索？')) return;
+  try {
+    await req('/admin/inquiries/' + id, { method: 'DELETE' });
     await refreshAll();
     toast('已删除');
   } catch (e) { toast(e.message); }

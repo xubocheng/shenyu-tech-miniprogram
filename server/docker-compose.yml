@@ -1,0 +1,16 @@
+services:
+  shenyu-backend:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    container_name: shenyu-tech-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-shenyu2026}"
+      TOKEN_SECRET: "${TOKEN_SECRET:-shenyu-tech-prod-secret-please-change}"
+    volumes:
+      - ./storage:/app/server/storage
+      - ./uploads:/app/server/uploads

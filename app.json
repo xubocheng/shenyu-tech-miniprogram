@@ -5,7 +5,8 @@
     "pages/about/about",
     "pages/domain/domain",
     "pages/service-detail/service-detail",
-    "pages/product-detail/product-detail"
+    "pages/product-detail/product-detail",
+    "pages/inquiry/inquiry"
   ],
   "window": {
     "navigationStyle": "custom",

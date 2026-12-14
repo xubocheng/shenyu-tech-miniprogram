@@ -27,7 +27,8 @@ function buildSeedData() {
     contact: brandMod.CONTACT,
     domains: servicesMod.DOMAINS,
     services: servicesMod.SERVICES,
-    products: productsMod.PRODUCTS
+    products: productsMod.PRODUCTS,
+    inquiries: []
   };
 }
 

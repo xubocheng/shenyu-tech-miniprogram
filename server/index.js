@@ -239,6 +239,34 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    // 2.5 小程序公开提交合作意向（在线留资）
+    if (req.method === 'POST' && pathname === '/api/v1/inquiries') {
+      const body = await readJsonBody(req, 64 * 1024);
+      const name = String(body.name || '').trim().slice(0, 60);
+      const contact = String(body.contact || '').trim().slice(0, 80);
+      const topic = String(body.topic || '综合合作咨询').trim().slice(0, 80);
+      const message = String(body.message || '').trim().slice(0, 1000);
+      if (!name || !contact) {
+        sendJson(res, 400, { ok: false, message: '请填写您的称呼与联系方式（微信或手机号）' });
+        return;
+      }
+      const db = store.loadDb();
+      if (!Array.isArray(db.inquiries)) db.inquiries = [];
+      const item = {
+        id: 'INQ-' + Date.now(),
+        name,
+        contact,
+        topic,
+        message,
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      };
+      db.inquiries.unshift(item);
+      store.saveDb(db);
+      sendJson(res, 201, { ok: true, data: item });
+      return;
+    }
+
     // 3. 管理后台登录
     if (req.method === 'POST' && pathname === '/api/v1/admin/login') {
       const body = await readJsonBody(req);
@@ -286,12 +314,49 @@ const server = http.createServer(async (req, res) => {
         const db = store.loadDb();
         if (body.brand) db.brand = { ...db.brand, ...body.brand };
         if (Array.isArray(body.heroStats)) db.heroStats = body.heroStats;
+        if (Array.isArray(body.coreMoats)) db.coreMoats = body.coreMoats;
+        if (body.aboutVision) db.aboutVision = { ...db.aboutVision, ...body.aboutVision };
+        if (Array.isArray(body.supportedBusiness)) db.supportedBusiness = body.supportedBusiness;
+        if (body.partnershipInfo) db.partnershipInfo = { ...db.partnershipInfo, ...body.partnershipInfo };
         if (Array.isArray(body.trustHighlights)) db.trustHighlights = body.trustHighlights;
         if (body.teamIntro) db.teamIntro = { ...db.teamIntro, ...body.teamIntro };
         if (Array.isArray(body.clients)) db.clients = body.clients;
         if (body.contact) db.contact = { ...db.contact, ...body.contact };
         store.saveDb(db);
         sendJson(res, 200, { ok: true, data: db });
+        return;
+      }
+
+      // 客户合作意向线索管理
+      if (req.method === 'GET' && pathname === '/api/v1/admin/inquiries') {
+        const db = store.loadDb();
+        sendJson(res, 200, { ok: true, data: db.inquiries || [] });
+        return;
+      }
+
+      if (req.method === 'PUT' && pathname.startsWith('/api/v1/admin/inquiries/')) {
+        const id = pathname.split('/').pop();
+        const body = await readJsonBody(req);
+        const db = store.loadDb();
+        const list = db.inquiries || [];
+        const idx = list.findIndex((x) => x.id === id);
+        if (idx === -1) {
+          sendJson(res, 404, { ok: false, message: '线索不存在' });
+          return;
+        }
+        list[idx] = { ...list[idx], status: body.status || list[idx].status };
+        db.inquiries = list;
+        store.saveDb(db);
+        sendJson(res, 200, { ok: true, data: list[idx] });
+        return;
+      }
+
+      if (req.method === 'DELETE' && pathname.startsWith('/api/v1/admin/inquiries/')) {
+        const id = pathname.split('/').pop();
+        const db = store.loadDb();
+        db.inquiries = (db.inquiries || []).filter((x) => x.id !== id);
+        store.saveDb(db);
+        sendJson(res, 200, { ok: true });
         return;
       }
 

@@ -4,7 +4,10 @@
 
   <view class="contact-action-row">
     <view class="contact-btn" bindtap="onCopyWechat" hover-class="tap-hover">
-      <text>复制微信号 · {{contact.wechat}}</text>
+      <text>复制微信 · {{contact.wechat}}</text>
+    </view>
+    <view class="contact-btn-ghost" bindtap="onOpenInquiry" hover-class="tap-hover">
+      <text>在线提交需求</text>
     </view>
   </view>
 

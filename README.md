@@ -132,9 +132,19 @@ node index.js
 | `GET` | `/api/v1/bootstrap` | 公开 | 小程序一次性拉取全部品牌、板块、服务与产品数据 |
 | `GET` | `/api/v1/services?domain=research` | 公开 | 按板块获取细分服务列表 |
 | `GET` | `/api/v1/products` | 公开 | 获取自研产品矩阵列表 |
+| `POST` | `/api/v1/inquiries` | 公开 | 小程序端在线提交合作意向与联系方式（直达 CMS 线索管理） |
 | `POST` | `/api/v1/admin/login` | 公开 | 管理后台密码登录，签发 HMAC Bearer Token |
-| `PUT` | `/api/v1/admin/brand` | 需鉴权 | 更新品牌文案、核心指标、团队介绍、客户墙与联系方式 |
+| `PUT` | `/api/v1/admin/brand` | 需鉴权 | 更新品牌定位、愿景、核心指标、团队介绍、客户墙与联系方式 |
 | `POST/PUT/DELETE` | `/api/v1/admin/services[/:id]` | 需鉴权 | 增删改细分服务、案例图片、交付流程与付费说明 |
-| `POST/PUT/DELETE` | `/api/v1/admin/products[/:id]` | 需鉴权 | 增删改自研产品、小程序 `AppID`、官网链接与封面图 |
+| `POST/PUT/DELETE` | `/api/v1/admin/products[/:id]` | 需鉴权 | 增删改自研产品、栏目分类、小程序 `AppID`、官网链接与封面图 |
+| `GET/PUT/DELETE` | `/api/v1/admin/inquiries[/:id]` | 需鉴权 | 查看小程序端提交的合作线索、更新跟进状态（待跟进/跟进中/已完成） |
 | `POST` | `/api/v1/admin/upload` | 需鉴权 | 上传图片素材（Base64 DataURL），返回 `/uploads/...` |
 | `GET` | `/api/v1/admin/uploads` | 需鉴权 | 获取已上传素材库列表 |
+
+### 生产环境 Docker 一键部署
+```bash
+cd server
+cp .env.example .env   # 修改 ADMIN_PASSWORD 与 TOKEN_SECRET
+docker compose up -d --build
+```
+配合 Nginx 反向代理（HTTPS）指向 `127.0.0.1:3000`，即可作为深屿科技正式小程序线上后端长期运行。

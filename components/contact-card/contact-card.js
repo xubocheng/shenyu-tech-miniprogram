@@ -50,6 +50,11 @@ Component({
     onOpenMap() {
       openOfficeMap(this.data.contact);
     },
+    onOpenInquiry() {
+      wx.navigateTo({
+        url: '/pages/inquiry/inquiry'
+      });
+    },
     onPreviewQr() {
       const qr = this.data.contact.qrImage;
       if (qr) {

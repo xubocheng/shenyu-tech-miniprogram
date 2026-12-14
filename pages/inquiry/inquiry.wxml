@@ -1,0 +1,78 @@
+<view class="inq-page">
+  <nav-bar title="提交合作需求" theme="light" showBack="{{true}}" />
+
+  <view wx:if="{{submitted}}" class="done-wrap">
+    <view class="done-circle">✓</view>
+    <text class="done-title">需求已收到</text>
+    <text class="done-sub">深屿科技技术顾问将在工作时间第一时间通过您预留的联系方式与您对接。</text>
+    <view class="done-actions">
+      <view class="btn-primary" bindtap="onBackHome" hover-class="tap-hover">返回首页</view>
+      <text class="btn-link" bindtap="onCopyWechat">或直接复制商务微信 ›</text>
+    </view>
+  </view>
+
+  <view wx:else class="form-wrap">
+    <view class="form-head">
+      <text class="form-title">告诉我们你的需求</text>
+      <text class="form-sub">提交后将直达深屿科技技术顾问，支持签署保密协议与清单化报价</text>
+    </view>
+
+    <view class="field-group">
+      <text class="field-label">合作方向</text>
+      <view class="topic-grid">
+        <view
+          wx:for="{{topics}}"
+          wx:key="*this"
+          class="topic-item {{topicIndex === index ? 'is-active' : ''}}"
+          data-index="{{index}}"
+          bindtap="onSelectTopic"
+        >
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="field-group">
+      <text class="field-label">您的称呼</text>
+      <input
+        class="field-input"
+        placeholder="如：陈老师 / 张先生"
+        placeholder-class="field-ph"
+        value="{{name}}"
+        bindinput="onInputName"
+      />
+    </view>
+
+    <view class="field-group">
+      <text class="field-label">微信号或手机号</text>
+      <input
+        class="field-input"
+        placeholder="方便技术顾问直接联系您"
+        placeholder-class="field-ph"
+        value="{{contact}}"
+        bindinput="onInputContact"
+      />
+    </view>
+
+    <view class="field-group">
+      <text class="field-label">需求简述（选填）</text>
+      <textarea
+        class="field-textarea"
+        placeholder="可简述研究方向、系统目标、交付节点或预算范围"
+        placeholder-class="field-ph"
+        maxlength="1000"
+        value="{{message}}"
+        bindinput="onInputMessage"
+      />
+    </view>
+
+    <view class="submit-wrap">
+      <view class="btn-primary {{submitting ? 'is-disabled' : ''}}" bindtap="onSubmit" hover-class="tap-hover">
+        <text>{{submitting ? '提交中...' : '提交需求'}}</text>
+      </view>
+      <text class="alt-link" bindtap="onCopyWechat">或直接复制商务微信 · {{wechatId}} ›</text>
+    </view>
+  </view>
+
+  <view class="detail-page-bottom"></view>
+</view>

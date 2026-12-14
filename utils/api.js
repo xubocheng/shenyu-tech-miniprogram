@@ -113,8 +113,35 @@ function fetchBootstrap(force = false) {
   });
 }
 
+function submitInquiry(payload) {
+  return new Promise((resolve, reject) => {
+    if (!ENABLE_REMOTE_API) {
+      reject(new Error('OFFLINE_MODE'));
+      return;
+    }
+    wx.request({
+      url: `${API_ORIGIN.replace(/\/$/, '')}/api/v1/inquiries`,
+      method: 'POST',
+      timeout: REQUEST_TIMEOUT,
+      header: { 'Content-Type': 'application/json' },
+      data: payload,
+      success(res) {
+        if ((res.statusCode === 200 || res.statusCode === 201) && res.data && res.data.ok) {
+          resolve(res.data.data);
+        } else {
+          reject(new Error((res.data && res.data.message) || '提交失败'));
+        }
+      },
+      fail() {
+        reject(new Error('NETWORK_ERROR'));
+      }
+    });
+  });
+}
+
 module.exports = {
   getCachedOrLocal,
   fetchBootstrap,
+  submitInquiry,
   resolveAssetUrl
 };
