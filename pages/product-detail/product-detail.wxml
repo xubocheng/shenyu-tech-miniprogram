@@ -1,112 +1,76 @@
 <view class="pdetail-page" wx:if="{{product}}">
-  <nav-bar title="{{product.name}}" theme="dark" showBack="{{true}}" />
+  <nav-bar title="{{product.name}}" theme="light" showBack="{{true}}" />
 
-  <!-- 深色沉浸产品头 -->
-  <view class="pdetail-hero" style="background: {{product.heroGradient}};">
-    <view class="pdetail-grid"></view>
-    <view class="pdetail-hero-inner">
-      <view class="hero-badges">
-        <view class="badge-type">{{product.linkBadge}}</view>
-        <text class="badge-status">{{product.statusText}}</text>
+  <!-- 极简顶部产品展示 -->
+  <view class="pd-hero">
+    <text class="pd-type">{{product.linkBadge}} · {{product.statusText}}</text>
+    <text class="pd-name">{{product.name}}</text>
+    <text class="pd-tagline">{{product.tagline}}</text>
+
+    <view class="pd-cta-row">
+      <view
+        wx:if="{{product.linkType === 'miniprogram'}}"
+        class="pd-btn-primary"
+        bindtap="onLaunchMiniProgram"
+        hover-class="tap-hover"
+      >
+        <text>{{product.ctaLabel}}</text>
       </view>
-      <text class="eyebrow hero-en">{{product.enName}}</text>
-      <text class="hero-title">{{product.name}}</text>
-      <text class="hero-tagline">{{product.tagline}}</text>
+      <text
+        wx:if="{{product.websiteUrl}}"
+        class="pd-link"
+        bindtap="onCopyWebsite"
+      >复制官网链接 ›</text>
+    </view>
 
-      <!-- 核心指标栏 -->
-      <view class="hero-metrics">
-        <view class="hm-item" wx:for="{{product.metrics}}" wx:key="label">
-          <text class="hm-val tabular-nums">{{item.value}}</text>
-          <text class="hm-lab">{{item.label}}</text>
-        </view>
-      </view>
-
-      <!-- 顶部主操作按钮 -->
-      <view class="hero-cta-row">
-        <view
-          wx:if="{{product.linkType === 'miniprogram'}}"
-          class="hero-btn-primary"
-          bindtap="onLaunchMiniProgram"
-          hover-class="tap-hover"
-        >
-          <text>{{product.ctaLabel}}</text>
-          <text>↗</text>
-        </view>
-
-        <view
-          wx:if="{{product.websiteUrl}}"
-          class="hero-btn-secondary"
-          bindtap="onCopyWebsite"
-          hover-class="tap-hover"
-        >
-          <text>复制官网链接</text>
-        </view>
+    <view class="pd-metrics">
+      <view class="hm" wx:for="{{product.metrics}}" wx:key="label">
+        <text class="hm-val tabular-nums">{{item.value}}</text>
+        <text class="hm-lab">{{item.label}}</text>
       </view>
     </view>
   </view>
 
-  <view class="pdetail-body">
-    <!-- 01 产品定位 -->
-    <view class="pd-section">
-      <view class="pd-head">
-        <text class="pd-no tabular-nums" style="color: {{product.accentColor}};">01</text>
-        <text class="pd-title">产品定位与概述</text>
-      </view>
-      <view class="pd-card">
-        <text class="pd-category" style="color: {{product.accentColor}}; background: {{product.accentTint}};">{{product.categoryLabel}}</text>
-        <text class="pd-summary">{{product.summary}}</text>
-      </view>
+  <view class="pd-body">
+    <!-- 概述 -->
+    <view class="pd-sec">
+      <text class="pd-sec-title">产品概述</text>
+      <text class="pd-prose">{{product.summary}}</text>
     </view>
 
-    <!-- 02 核心能力模块 -->
-    <view class="pd-section">
-      <view class="pd-head">
-        <text class="pd-no tabular-nums" style="color: {{product.accentColor}};">02</text>
-        <text class="pd-title">核心能力与架构亮点</text>
-      </view>
-      <view class="feature-list">
+    <!-- 核心能力 -->
+    <view class="pd-sec">
+      <text class="pd-sec-title">核心能力</text>
+      <view class="feature-stack">
         <view class="feature-card" wx:for="{{product.features}}" wx:key="title">
-          <view class="feature-top">
-            <view class="feature-num tabular-nums" style="background: {{product.accentTint}}; color: {{product.accentColor}};">
-              0{{index + 1}}
-            </view>
-            <text class="feature-title">{{item.title}}</text>
-          </view>
+          <text class="feature-no tabular-nums">0{{index + 1}}</text>
+          <text class="feature-title">{{item.title}}</text>
           <text class="feature-desc">{{item.desc}}</text>
         </view>
       </view>
     </view>
 
-    <!-- 03 适用场景 -->
-    <view class="pd-section">
-      <view class="pd-head">
-        <text class="pd-no tabular-nums" style="color: {{product.accentColor}};">03</text>
-        <text class="pd-title">典型应用场景</text>
-      </view>
-      <view class="pd-card scenarios-wrap">
-        <view class="scenario-item" wx:for="{{product.scenarios}}" wx:key="*this">
-          <view class="scenario-dot" style="background: {{product.accentColor}};"></view>
+    <!-- 适用场景 -->
+    <view class="pd-sec">
+      <text class="pd-sec-title">适用场景</text>
+      <view class="scenario-list">
+        <view class="scenario-row" wx:for="{{product.scenarios}}" wx:key="*this">
           <text class="scenario-text">{{item}}</text>
         </view>
       </view>
     </view>
 
-    <!-- 04 访问与部署咨询 -->
+    <!-- 咨询 -->
     <view class="pd-contact">
       <contact-card
-        heading="体验 / 定制部署「{{product.name}}」"
-        subtitle="如需获取产品演示账号、私有化部署方案或二次定制开发，欢迎添加微信联系。"
+        heading="体验「{{product.name}}」"
+        subtitle="如需演示账号、私有化部署或定制开发，欢迎联系我们。"
         showWebsite="{{true}}"
       />
     </view>
 
     <view class="brand-footer">
-      <view class="brand-footer-line"></view>
-      <view class="brand-footer-row">
-        <text class="brand-footer-mark">深屿科技</text>
-        <view class="brand-footer-dot"></view>
-        <text class="brand-footer-sub">SHENYU TECH · 自研产品矩阵</text>
-      </view>
+      <text class="brand-footer-text">深屿科技 SHENYU TECH</text>
     </view>
   </view>
 

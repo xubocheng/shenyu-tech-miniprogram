@@ -1,86 +1,44 @@
 <view class="about-page">
-  <nav-bar title="关于我们" theme="dark" />
+  <nav-bar title="关于我们" theme="light" />
 
-  <!-- 顶部深色品牌哲学 Hero -->
-  <view class="about-hero">
-    <view class="about-orbit orbit-1"></view>
-    <view class="about-orbit orbit-2"></view>
-    <view class="about-orbit orbit-3"></view>
-
-    <view class="about-hero-inner">
-      <text class="eyebrow about-eyebrow">ABOUT SHENYU TECH</text>
-      <view class="about-title">
-        <text class="about-title-line">技术的深度，</text>
-        <view class="about-title-line">
-          <text>与</text>
-          <text class="about-title-accent">创作的温度。</text>
-        </view>
-      </view>
-      <text class="about-sub">科研赋能 · 软件研发 · 品牌设计\n让研究、业务与产品构想得到可信赖的专业支撑。</text>
-    </view>
+  <!-- 品牌哲学标题 -->
+  <view class="about-head">
+    <text class="about-kicker">深屿科技</text>
+    <text class="about-title">技术的深度，\n与创作的温度。</text>
+    <text class="about-prose">{{team.summary}}</text>
   </view>
 
   <view class="about-body">
-    <!-- 01 品牌与团队概览 -->
-    <view class="about-section">
-      <view class="ab-head">
-        <text class="ab-title">认识深屿科技</text>
-        <text class="eyebrow ab-en">WHO WE ARE</text>
-      </view>
-      <view class="story-card">
-        <text class="story-text">{{team.summary}}</text>
-      </view>
-    </view>
-
-    <!-- 02 我们的团队结构 -->
-    <view class="about-section">
-      <view class="ab-head">
-        <text class="ab-title">跨学科专业团队</text>
-        <text class="eyebrow ab-en">OUR TEAM</text>
-      </view>
-      <view class="team-list">
+    <!-- 团队介绍 -->
+    <view class="ab-sec">
+      <text class="ab-title">我们的团队</text>
+      <view class="team-stack">
         <view class="team-card" wx:for="{{team.groups}}" wx:key="index">
-          <view class="team-card-top">
-            <view class="team-index tabular-nums">{{item.index}}</view>
-            <view class="team-title-col">
-              <text class="team-name">{{item.name}}</text>
-              <text class="team-en">{{item.en}}</text>
-            </view>
-          </view>
-          <view class="team-member-note">{{item.membersNote}}</view>
+          <text class="team-meta">{{item.membersNote}}</text>
+          <text class="team-name">{{item.name}}</text>
           <text class="team-desc">{{item.desc}}</text>
-          <view class="team-tags">
-            <text class="team-tag" wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this">{{t}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 核心能力 -->
+    <view class="ab-sec">
+      <text class="ab-title">基础能力</text>
+      <view class="cap-list">
+        <view class="cap-row" wx:for="{{capabilities}}" wx:key="code">
+          <text class="cap-no tabular-nums">{{item.code}}</text>
+          <view class="cap-copy">
+            <text class="cap-title">{{item.title}}</text>
+            <text class="cap-desc">{{item.desc}}</text>
           </view>
         </view>
       </view>
     </view>
 
-    <!-- 03 核心基础能力 -->
-    <view class="about-section">
-      <view class="ab-head">
-        <text class="ab-title">专业，从基础做起</text>
-        <text class="eyebrow ab-en">FOUNDATION</text>
-      </view>
-      <view class="cap-grid">
-        <view class="cap-card {{index === 0 ? 'cap-featured' : ''}}" wx:for="{{capabilities}}" wx:key="code">
-          <view class="cap-top">
-            <text class="cap-code tabular-nums" style="color: {{item.accent}};">{{item.code}}</text>
-            <view class="cap-dot" style="background: {{item.accent}};"></view>
-          </view>
-          <text class="cap-title">{{item.title}}</text>
-          <text class="cap-desc">{{item.desc}}</text>
-        </view>
-      </view>
-    </view>
-
-    <!-- 04 客户与合作伙伴墙 -->
-    <view class="about-section">
-      <view class="ab-head">
-        <text class="ab-title">客户与合作伙伴</text>
-        <text class="eyebrow ab-en">CLIENTS & PARTNERS</text>
-      </view>
-      <text class="client-sub">在真实的项目与长期协作中，持续赢得顶尖高校与标杆企业的信赖。</text>
+    <!-- 客户与合作伙伴 -->
+    <view class="ab-sec">
+      <text class="ab-title">合作伙伴</text>
+      <text class="ab-sub">在真实的项目与长期协作中，持续赢得顶尖高校与标杆企业的信赖。</text>
       <view class="client-wall">
         <view
           wx:for="{{clients}}"
@@ -92,47 +50,54 @@
       </view>
     </view>
 
-    <!-- 05 如何找到我们 -->
-    <view class="about-section">
-      <view class="ab-head">
-        <text class="ab-title">如何找到我们</text>
-        <text class="eyebrow ab-en">FIND US</text>
-      </view>
+    <!-- 如何找到我们 -->
+    <view class="ab-sec">
+      <text class="ab-title">找到我们</text>
 
-      <!-- 快捷联络通道 -->
-      <view class="find-grid">
-        <view class="find-card" bindtap="onOpenLocation" hover-class="tap-hover">
-          <text class="find-label">研发中心位置</text>
-          <text class="find-val">{{contact.locationName}}</text>
-          <text class="find-sub">{{contact.address}}</text>
-          <text class="find-action">打开地图导航 →</text>
+      <view class="ios-group">
+        <view class="ios-row" bindtap="onOpenLocation" hover-class="tap-hover">
+          <view class="ios-row-left">
+            <text class="ios-label">研发中心</text>
+            <text class="ios-val">{{contact.locationName}}</text>
+          </view>
+          <text class="ios-action">导航 ›</text>
         </view>
 
-        <view class="find-card" bindtap="onCopyEmail" hover-class="tap-hover">
-          <text class="find-label">服务响应时间</text>
-          <text class="find-val">{{contact.workHours}}</text>
-          <text class="find-sub">商务邮箱：{{contact.email}}</text>
-          <text class="find-action">点击复制邮箱 →</text>
+        <view class="ios-row" bindtap="onCopyWechat" hover-class="tap-hover">
+          <view class="ios-row-left">
+            <text class="ios-label">商务微信</text>
+            <text class="ios-val">{{contact.wechat}}</text>
+          </view>
+          <text class="ios-action">复制 ›</text>
+        </view>
+
+        <view class="ios-row" bindtap="onCopyEmail" hover-class="tap-hover">
+          <view class="ios-row-left">
+            <text class="ios-label">商务邮箱</text>
+            <text class="ios-val">{{contact.email}}</text>
+          </view>
+          <text class="ios-action">复制 ›</text>
+        </view>
+
+        <view class="ios-row">
+          <view class="ios-row-left">
+            <text class="ios-label">响应时间</text>
+            <text class="ios-val">{{contact.workHours}}</text>
+          </view>
         </view>
       </view>
 
       <view class="about-contact">
         <contact-card
-          heading="联系深屿科技"
-          subtitle="添加商务微信，发送您的合作想法、科研需求或产品咨询。"
+          heading="开启合作"
+          subtitle="添加商务微信，与我们的技术顾问直接沟通。"
           showWebsite="{{true}}"
-          showLocation="{{true}}"
         />
       </view>
     </view>
 
     <view class="brand-footer">
-      <view class="brand-footer-line"></view>
-      <view class="brand-footer-row">
-        <text class="brand-footer-mark">深屿科技</text>
-        <view class="brand-footer-dot"></view>
-        <text class="brand-footer-sub">SHENYU TECH · 科研 / 开发 / 设计</text>
-      </view>
+      <text class="brand-footer-text">深屿科技 SHENYU TECH</text>
     </view>
   </view>
 

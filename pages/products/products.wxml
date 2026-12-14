@@ -1,137 +1,108 @@
 <view class="products-page">
-  <nav-bar title="产品矩阵" theme="light" />
+  <nav-bar title="产品" theme="light" />
 
-  <!-- 顶部编辑风概览 -->
-  <view class="catalog-hero">
-    <text class="eyebrow catalog-eyebrow">SELF-DEVELOPED PRODUCTS</text>
-    <view class="catalog-watermark tabular-nums">0{{allCount}}</view>
-    <text class="catalog-title">深屿自研\n产品矩阵。</text>
-    <text class="catalog-sub">微信小程序一键直达，软件与 Web 平台可在内部深度查阅架构与功能说明。</text>
+  <!-- 顶部留白标题 -->
+  <view class="catalog-head">
+    <text class="catalog-title">产品。</text>
+    <text class="catalog-sub">微信小程序一键直达，软件与平台可在内部完整查阅。</text>
   </view>
 
-  <!-- 分类筛选栏 -->
-  <view class="filter-bar">
-    <view
-      class="filter-pill {{filter === 'all' ? 'is-active' : ''}}"
-      data-filter="all"
-      bindtap="onFilterChange"
-    >
-      <text>全部产品</text>
-      <text class="filter-num tabular-nums">{{allCount}}</text>
-    </view>
-    <view
-      class="filter-pill {{filter === 'miniprogram' ? 'is-active' : ''}}"
-      data-filter="miniprogram"
-      bindtap="onFilterChange"
-    >
-      <text>微信小程序</text>
-      <text class="filter-num tabular-nums">{{miniCount}}</text>
-    </view>
-    <view
-      class="filter-pill {{filter === 'software' ? 'is-active' : ''}}"
-      data-filter="software"
-      bindtap="onFilterChange"
-    >
-      <text>平台与软件</text>
-      <text class="filter-num tabular-nums">{{softCount}}</text>
+  <!-- iOS 分段控制器 -->
+  <view class="seg-wrap">
+    <view class="seg-track">
+      <view
+        class="seg-item {{filter === 'all' ? 'is-active' : ''}}"
+        data-filter="all"
+        bindtap="onFilterChange"
+      >
+        <text>全部</text>
+      </view>
+      <view
+        class="seg-item {{filter === 'miniprogram' ? 'is-active' : ''}}"
+        data-filter="miniprogram"
+        bindtap="onFilterChange"
+      >
+        <text>小程序</text>
+      </view>
+      <view
+        class="seg-item {{filter === 'software' ? 'is-active' : ''}}"
+        data-filter="software"
+        bindtap="onFilterChange"
+      >
+        <text>平台与软件</text>
+      </view>
     </view>
   </view>
 
-  <!-- 产品卡片列表 -->
+  <!-- 产品画廊列表 -->
   <view class="catalog-body">
     <view class="product-list">
       <view
         wx:for="{{products}}"
         wx:key="id"
-        class="product-card tap-feedback"
+        class="product-card {{index === 0 && filter === 'all' ? 'is-dark' : ''}} tap-feedback"
         data-id="{{item.id}}"
         bindtap="onOpenProductDetail"
         hover-class="tap-hover"
       >
-        <!-- 卡片顶部深色视觉头 -->
-        <view class="product-banner" style="background: {{item.heroGradient}};">
-          <view class="banner-grid"></view>
-          <view class="banner-top">
-            <text class="banner-index tabular-nums">{{item.index}} / {{item.enName}}</text>
-            <view class="type-badge">{{item.linkBadge}}</view>
-          </view>
-          <view class="banner-name-row">
-            <text class="product-name">{{item.name}}</text>
-            <text class="product-status">{{item.statusText}}</text>
-          </view>
-          <text class="product-tagline">{{item.tagline}}</text>
+        <view class="card-meta-row">
+          <text class="card-type">{{item.linkBadge}}</text>
+          <text class="card-status">{{item.statusText}}</text>
         </view>
 
-        <!-- 卡片主体内容 -->
-        <view class="product-body">
-          <text class="product-summary">{{item.summary}}</text>
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-tagline">{{item.tagline}}</text>
+        <text class="product-summary">{{item.summary}}</text>
 
-          <view class="product-metrics">
-            <view class="p-metric" wx:for="{{item.metrics}}" wx:for-item="m" wx:key="label">
-              <text class="p-metric-val tabular-nums" style="color: {{item.accentColor}};">{{m.value}}</text>
-              <text class="p-metric-lab">{{m.label}}</text>
-            </view>
+        <view class="product-metrics">
+          <view class="p-metric" wx:for="{{item.metrics}}" wx:for-item="m" wx:key="label">
+            <text class="p-metric-val tabular-nums">{{m.value}}</text>
+            <text class="p-metric-lab">{{m.label}}</text>
+          </view>
+        </view>
+
+        <view class="product-actions">
+          <view
+            wx:if="{{item.linkType === 'miniprogram'}}"
+            class="btn-primary"
+            data-id="{{item.id}}"
+            catchtap="onLaunchMiniProgram"
+          >
+            <text>打开小程序</text>
+          </view>
+          <view
+            wx:else
+            class="btn-primary"
+            data-id="{{item.id}}"
+            catchtap="onOpenProductDetail"
+          >
+            <text>查看说明</text>
           </view>
 
-          <!-- 交互操作栏 -->
-          <view class="product-actions">
-            <view
-              wx:if="{{item.linkType === 'miniprogram'}}"
-              class="btn-primary"
-              style="background: {{item.accentColor}};"
-              data-id="{{item.id}}"
-              catchtap="onLaunchMiniProgram"
-            >
-              <text>打开小程序</text>
-              <text class="btn-icon">↗</text>
-            </view>
-            <view
-              wx:else
-              class="btn-primary"
-              style="background: {{item.accentColor}};"
-              data-id="{{item.id}}"
-              catchtap="onOpenProductDetail"
-            >
-              <text>内部查阅说明</text>
-              <text class="btn-icon">→</text>
-            </view>
-
-            <view
-              wx:if="{{item.linkType === 'miniprogram'}}"
-              class="btn-ghost"
-              data-id="{{item.id}}"
-              catchtap="onOpenProductDetail"
-            >
-              <text>查看详情</text>
-            </view>
-            <view
-              wx:elif="{{item.websiteUrl}}"
-              class="btn-ghost"
-              data-url="{{item.websiteUrl}}"
-              catchtap="onCopyUrl"
-            >
-              <text>复制网址</text>
-            </view>
-            <view
-              wx:else
-              class="btn-ghost"
-              data-id="{{item.id}}"
-              catchtap="onOpenProductDetail"
-            >
-              <text>架构与演示</text>
-            </view>
-          </view>
+          <text
+            wx:if="{{item.linkType === 'miniprogram'}}"
+            class="btn-link"
+            data-id="{{item.id}}"
+            catchtap="onOpenProductDetail"
+          >了解更多 ›</text>
+          <text
+            wx:elif="{{item.websiteUrl}}"
+            class="btn-link"
+            data-url="{{item.websiteUrl}}"
+            catchtap="onCopyUrl"
+          >复制网址 ›</text>
+          <text
+            wx:else
+            class="btn-link"
+            data-id="{{item.id}}"
+            catchtap="onOpenProductDetail"
+          >架构与演示 ›</text>
         </view>
       </view>
     </view>
 
     <view class="brand-footer">
-      <view class="brand-footer-line"></view>
-      <view class="brand-footer-row">
-        <text class="brand-footer-mark">深屿科技</text>
-        <view class="brand-footer-dot"></view>
-        <text class="brand-footer-sub">SHENYU TECH · 自研产品生态</text>
-      </view>
+      <text class="brand-footer-text">深屿科技 SHENYU TECH</text>
     </view>
   </view>
 

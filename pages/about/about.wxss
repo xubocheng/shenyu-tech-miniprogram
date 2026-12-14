@@ -1,291 +1,154 @@
 .about-page {
   min-height: 100vh;
-  background: var(--bg-paper);
+  background: #FFFFFF;
 }
 
-/* ==================== Hero ==================== */
-.about-hero {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(165deg, #0B1426 0%, #11203B 65%, #172D54 100%);
-  color: #FFFFFF;
-  padding: 40rpx 42rpx 56rpx;
+.about-head {
+  padding: 48rpx 44rpx 44rpx;
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.08);
 }
 
-.about-orbit {
-  position: absolute;
-  border-radius: 50%;
-  border: 1rpx solid rgba(147, 184, 255, 0.16);
-  pointer-events: none;
-}
-
-.orbit-1 {
-  width: 440rpx;
-  height: 440rpx;
-  right: -170rpx;
-  top: -40rpx;
-}
-
-.orbit-2 {
-  width: 330rpx;
-  height: 330rpx;
-  right: -115rpx;
-  top: 15rpx;
-  border-color: rgba(201, 169, 110, 0.18);
-}
-
-.orbit-3 {
-  width: 220rpx;
-  height: 220rpx;
-  right: -60rpx;
-  top: 70rpx;
-}
-
-.about-hero-inner {
-  position: relative;
-  z-index: 2;
-}
-
-.about-eyebrow {
-  color: #C9A96E;
+.about-kicker {
+  display: block;
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #6E6E73;
 }
 
 .about-title {
-  margin-top: 24rpx;
-  font-size: 56rpx;
+  display: block;
+  margin-top: 16rpx;
+  font-size: 64rpx;
   font-weight: 700;
-  line-height: 1.42;
-  letter-spacing: 2rpx;
+  line-height: 1.2;
+  letter-spacing: -1.6rpx;
+  color: #1D1D1F;
 }
 
-.about-title-line {
+.about-prose {
   display: block;
-}
-
-.about-title-accent {
-  color: #93B8FF;
-}
-
-.about-sub {
-  display: block;
-  margin-top: 22rpx;
-  font-size: 24rpx;
+  margin-top: 30rpx;
+  font-size: 27rpx;
   line-height: 1.85;
-  color: #A7B8D1;
-}
-
-/* ==================== Body ==================== */
-.about-body {
-  padding: 12rpx 32rpx 0;
-}
-
-.about-section {
-  margin-top: 42rpx;
-}
-
-.ab-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 20rpx;
-}
-
-.ab-title {
-  font-size: 36rpx;
-  font-weight: 700;
-  color: var(--ink-primary);
-}
-
-.ab-en {
-  color: #9BA8B9;
-  font-size: 17rpx;
-  letter-spacing: 2rpx;
-}
-
-.story-card {
-  background: #FFFFFF;
-  border: 1rpx solid var(--line-subtle);
-  border-radius: 24rpx;
-  padding: 32rpx 30rpx;
-  box-shadow: 0 8rpx 24rpx rgba(19, 32, 51, 0.03);
-}
-
-.story-text {
-  display: block;
-  font-size: 25rpx;
-  line-height: 1.95;
-  color: #46576E;
+  color: #424245;
   text-align: justify;
 }
 
-/* ==================== Team Cards ==================== */
-.team-list {
+.about-body {
+  padding: 12rpx 44rpx 0;
+}
+
+.ab-sec {
+  margin-top: 58rpx;
+}
+
+.ab-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: -0.8rpx;
+  color: #1D1D1F;
+  margin-bottom: 24rpx;
+}
+
+.ab-sub {
+  display: block;
+  margin-top: -12rpx;
+  margin-bottom: 28rpx;
+  font-size: 25rpx;
+  line-height: 1.65;
+  color: #6E6E73;
+}
+
+/* ==================== Team ==================== */
+.team-stack {
   display: flex;
   flex-direction: column;
   gap: 20rpx;
 }
 
 .team-card {
-  background: #FFFFFF;
-  border: 1rpx solid var(--line-subtle);
-  border-radius: 24rpx;
-  padding: 30rpx;
-  box-shadow: 0 8rpx 24rpx rgba(19, 32, 51, 0.035);
+  background: #F5F5F7;
+  border-radius: 32rpx;
+  padding: 36rpx 34rpx;
 }
 
-.team-card-top {
-  display: flex;
-  align-items: center;
-  gap: 18rpx;
-}
-
-.team-index {
-  width: 56rpx;
-  height: 56rpx;
-  border-radius: 16rpx;
-  background: #0F1D35;
-  color: #E2C58E;
+.team-meta {
+  display: block;
   font-size: 22rpx;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.team-title-col {
-  flex: 1;
+  font-weight: 600;
+  color: #86868B;
 }
 
 .team-name {
   display: block;
-  font-size: 30rpx;
+  margin-top: 10rpx;
+  font-size: 34rpx;
   font-weight: 700;
-  color: var(--ink-primary);
-}
-
-.team-en {
-  display: block;
-  margin-top: 4rpx;
-  font-size: 17rpx;
-  letter-spacing: 2rpx;
-  color: var(--ink-muted);
-}
-
-.team-member-note {
-  display: inline-block;
-  margin-top: 18rpx;
-  padding: 6rpx 16rpx;
-  border-radius: 10rpx;
-  background: #EDF3FC;
-  color: #2868D9;
-  font-size: 20rpx;
-  font-weight: 600;
+  color: #1D1D1F;
 }
 
 .team-desc {
   display: block;
   margin-top: 14rpx;
-  font-size: 24rpx;
-  line-height: 1.8;
-  color: var(--ink-secondary);
+  font-size: 25rpx;
+  line-height: 1.75;
+  color: #6E6E73;
 }
 
-.team-tags {
+/* ==================== Capabilities ==================== */
+.cap-list {
+  border-top: 1rpx solid rgba(0, 0, 0, 0.08);
+}
+
+.cap-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10rpx;
-  margin-top: 18rpx;
+  gap: 24rpx;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.08);
 }
 
-.team-tag {
-  padding: 6rpx 16rpx;
-  border-radius: 999rpx;
-  background: #F4F7FB;
-  border: 1rpx solid #E5ECF5;
-  font-size: 20rpx;
-  color: #50627A;
-}
-
-/* ==================== Capabilities Grid ==================== */
-.cap-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18rpx;
-}
-
-.cap-card {
-  background: #FFFFFF;
-  border: 1rpx solid var(--line-subtle);
-  border-radius: 22rpx;
-  padding: 28rpx 24rpx;
-}
-
-.cap-card.cap-featured {
-  background: #EAF1FC;
-  border-color: #D7E5FA;
-}
-
-.cap-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 18rpx;
-}
-
-.cap-code {
+.cap-no {
   font-size: 22rpx;
-  font-weight: 700;
-  letter-spacing: 1rpx;
+  font-weight: 600;
+  color: #86868B;
+  padding-top: 4rpx;
+  width: 44rpx;
+  flex-shrink: 0;
 }
 
-.cap-dot {
-  width: 12rpx;
-  height: 12rpx;
-  border-radius: 50%;
+.cap-copy {
+  flex: 1;
 }
 
 .cap-title {
   display: block;
-  font-size: 28rpx;
-  font-weight: 700;
-  color: var(--ink-primary);
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #1D1D1F;
 }
 
 .cap-desc {
   display: block;
-  margin-top: 12rpx;
-  font-size: 21rpx;
-  line-height: 1.75;
-  color: var(--ink-secondary);
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #6E6E73;
 }
 
 /* ==================== Client Wall ==================== */
-.client-sub {
-  display: block;
-  margin-top: -8rpx;
-  margin-bottom: 22rpx;
-  font-size: 22rpx;
-  color: var(--ink-muted);
-  line-height: 1.7;
-}
-
 .client-wall {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  background: #FFFFFF;
-  border-top: 1rpx solid #E2E8F0;
-  border-left: 1rpx solid #E2E8F0;
-  border-radius: 22rpx;
-  overflow: hidden;
-  box-shadow: 0 8rpx 24rpx rgba(19, 32, 51, 0.03);
+  border-top: 1rpx solid rgba(0, 0, 0, 0.08);
+  border-left: 1rpx solid rgba(0, 0, 0, 0.08);
 }
 
 .client-cell {
-  min-height: 102rpx;
+  min-height: 96rpx;
   padding: 16rpx 18rpx;
-  border-right: 1rpx solid #E2E8F0;
-  border-bottom: 1rpx solid #E2E8F0;
+  border-right: 1rpx solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -294,63 +157,61 @@
 
 .client-name {
   font-size: 24rpx;
-  font-weight: 600;
-  color: #53647A;
-  letter-spacing: 0.4rpx;
+  font-weight: 500;
+  color: #6E6E73;
 }
 
 .client-cell.is-inst .client-name {
-  color: #1D3458;
-  font-weight: 700;
-  letter-spacing: 1rpx;
-}
-
-/* ==================== Find Us ==================== */
-.find-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 18rpx;
-}
-
-.find-card {
-  background: #FFFFFF;
-  border: 1rpx solid var(--line-subtle);
-  border-radius: 22rpx;
-  padding: 28rpx 30rpx;
-  box-shadow: 0 6rpx 20rpx rgba(19, 32, 51, 0.03);
-}
-
-.find-label {
-  display: block;
-  font-size: 20rpx;
-  color: var(--ink-muted);
-  letter-spacing: 1rpx;
-}
-
-.find-val {
-  display: block;
-  margin-top: 10rpx;
-  font-size: 28rpx;
-  font-weight: 700;
-  color: var(--ink-primary);
-}
-
-.find-sub {
-  display: block;
-  margin-top: 8rpx;
-  font-size: 22rpx;
-  color: var(--ink-secondary);
-  line-height: 1.6;
-}
-
-.find-action {
-  display: inline-block;
-  margin-top: 16rpx;
-  font-size: 22rpx;
+  color: #1D1D1F;
   font-weight: 600;
-  color: #2868D9;
+}
+
+/* ==================== iOS Grouped List ==================== */
+.ios-group {
+  background: #F5F5F7;
+  border-radius: 32rpx;
+  padding: 0 34rpx;
+}
+
+.ios-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.06);
+}
+
+.ios-row:last-child {
+  border-bottom: 0;
+}
+
+.ios-row-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.ios-label {
+  display: block;
+  font-size: 21rpx;
+  color: #86868B;
+}
+
+.ios-val {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #1D1D1F;
+}
+
+.ios-action {
+  font-size: 25rpx;
+  font-weight: 500;
+  color: #0071E3;
+  flex-shrink: 0;
 }
 
 .about-contact {
-  margin-top: 24rpx;
+  margin-top: 32rpx;
 }

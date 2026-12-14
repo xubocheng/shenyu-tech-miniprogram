@@ -9,20 +9,22 @@
   left: 0;
   right: 0;
   z-index: 900;
-  transition: background-color 0.2s ease;
-}
-
-.nav-fixed.theme-dark {
-  background: #0B1426;
-  color: #FFFFFF;
 }
 
 .nav-fixed.theme-light {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  color: #132033;
-  border-bottom: 1rpx solid #E6ECF4;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  color: #1D1D1F;
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.06);
+}
+
+.nav-fixed.theme-dark {
+  background: rgba(29, 29, 31, 0.92);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  color: #F5F5F7;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.08);
 }
 
 .nav-inner {
@@ -30,7 +32,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 100rpx;
+  padding: 0 110rpx;
 }
 
 .nav-back {
@@ -45,7 +47,7 @@
 }
 
 .nav-back-hover {
-  background: rgba(128, 148, 178, 0.14);
+  opacity: 0.5;
 }
 
 .nav-back-chevron {
@@ -57,77 +59,11 @@
   margin-left: 8rpx;
 }
 
-.nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 10rpx;
-}
-
-.brand-monogram {
-  width: 34rpx;
-  height: 34rpx;
-  border-radius: 10rpx;
-  background: linear-gradient(135deg, #2868D9, #5B9BFF);
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4rpx 14rpx rgba(40, 104, 217, 0.45);
-}
-
-.monogram-bar {
-  position: absolute;
-  height: 4rpx;
-  border-radius: 4rpx;
-  background: #FFFFFF;
-}
-
-.monogram-bar.bar-1 {
-  width: 18rpx;
-  top: 10rpx;
-  left: 8rpx;
-}
-
-.monogram-bar.bar-2 {
-  width: 12rpx;
-  bottom: 10rpx;
-  left: 8rpx;
-  opacity: 0.85;
-}
-
-.monogram-dot {
-  position: absolute;
-  width: 6rpx;
-  height: 6rpx;
-  border-radius: 50%;
-  background: #E8C98F;
-  right: 7rpx;
-  bottom: 9rpx;
-}
-
-.brand-cn {
-  font-size: 31rpx;
-  font-weight: 700;
-  letter-spacing: 1.5rpx;
-}
-
-.brand-divider {
-  opacity: 0.45;
-  font-size: 26rpx;
-}
-
-.brand-en {
-  font-size: 20rpx;
-  font-weight: 600;
-  letter-spacing: 2.5rpx;
-  opacity: 0.72;
-}
-
 .nav-title {
-  font-size: 32rpx;
+  font-size: 31rpx;
   font-weight: 600;
-  letter-spacing: 0.8rpx;
-  max-width: 420rpx;
+  letter-spacing: 0.4rpx;
+  max-width: 400rpx;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

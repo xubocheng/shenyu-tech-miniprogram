@@ -9,15 +9,15 @@
   ],
   "window": {
     "navigationStyle": "custom",
-    "navigationBarBackgroundColor": "#0B1426",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#F6F8FB",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFFFFF",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
     "custom": true,
-    "color": "#8A95A5",
-    "selectedColor": "#2868D9",
+    "color": "#86868B",
+    "selectedColor": "#0071E3",
     "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [

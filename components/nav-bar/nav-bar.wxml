@@ -1,24 +1,12 @@
 <view class="nav-placeholder" style="height: {{totalNavHeight}}px;"></view>
 <view
-  class="nav-fixed {{theme === 'light' ? 'theme-light' : 'theme-dark'}}"
+  class="nav-fixed {{theme === 'dark' ? 'theme-dark' : 'theme-light'}}"
   style="padding-top: {{statusBarHeight}}px; height: {{totalNavHeight}}px;"
 >
   <view class="nav-inner" style="height: {{navBarHeight}}px;">
     <view wx:if="{{showBack}}" class="nav-back" bindtap="onBack" hover-class="nav-back-hover">
       <view class="nav-back-chevron"></view>
     </view>
-
-    <view wx:if="{{brandMode}}" class="nav-brand">
-      <view class="brand-monogram">
-        <view class="monogram-bar bar-1"></view>
-        <view class="monogram-bar bar-2"></view>
-        <view class="monogram-dot"></view>
-      </view>
-      <text class="brand-cn">深屿科技</text>
-      <text class="brand-divider">·</text>
-      <text class="brand-en">SHENYU</text>
-    </view>
-
-    <text wx:else class="nav-title">{{title}}</text>
+    <text class="nav-title">{{brandMode ? '深屿科技' : title}}</text>
   </view>
 </view>

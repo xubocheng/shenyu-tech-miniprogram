@@ -1,32 +1,24 @@
 /**
- * 深屿科技（SHENYU TECH）全局视觉设计系统
- * 美学基调：深海礁屿 · 精密科技美学（Deep Abyssal Editorial & Precision Luxury）
+ * 深屿科技（SHENYU TECH）全局设计系统
+ * 极致苹果极简美学：纯白画布 · 浅灰雕琢面 · 纯黑排版 · 单一交互蓝 · 零冗余装饰
  */
 
 page {
-  --bg-paper: #F5F7FB;
-  --bg-card: #FFFFFF;
-  --bg-navy: #0B1426;
-  --bg-navy-elevated: #12203A;
-  --ink-primary: #132033;
-  --ink-secondary: #53637A;
-  --ink-muted: #8492A6;
-  --line-subtle: #E6ECF4;
-  --line-strong: #D3DFEE;
-  --accent-blue: #2868D9;
-  --accent-blue-soft: #EDF3FC;
-  --accent-gold: #C9A96E;
-  --accent-gold-soft: rgba(201, 169, 110, 0.14);
+  --canvas: #FFFFFF;
+  --surface: #F5F5F7;
+  --surface-dark: #1D1D1F;
+  --ink: #1D1D1F;
+  --ink-2: #6E6E73;
+  --ink-3: #86868B;
+  --hairline: rgba(0, 0, 0, 0.08);
+  --hairline-dark: rgba(255, 255, 255, 0.14);
+  --blue: #0071E3;
 
-  --domain-research: #2B5FC7;
-  --domain-development: #1F6E78;
-  --domain-design: #A46B33;
-
-  background-color: var(--bg-paper);
-  color: var(--ink-primary);
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
   font-size: 28rpx;
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   box-sizing: border-box;
 }
@@ -35,76 +27,34 @@ view, text, scroll-view, navigator, button, image {
   box-sizing: border-box;
 }
 
-/* 通用字体排版辅助 */
-.eyebrow {
-  font-size: 19rpx;
-  font-weight: 600;
-  letter-spacing: 3.5rpx;
-  text-transform: uppercase;
-  line-height: 1.3;
-}
-
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* 通用按下微反馈 */
 .tap-feedback {
-  transition: transform 0.16s ease, opacity 0.16s ease;
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 .tap-hover {
-  transform: scale(0.985);
-  opacity: 0.92;
+  opacity: 0.72;
 }
 
-/* 通用底部留白（避开自定义毛玻璃 TabBar） */
 .tab-page-bottom {
-  height: calc(176rpx + env(safe-area-inset-bottom));
+  height: calc(156rpx + env(safe-area-inset-bottom));
 }
 
 .detail-page-bottom {
-  height: calc(64rpx + env(safe-area-inset-bottom));
+  height: calc(72rpx + env(safe-area-inset-bottom));
 }
 
-/* 品牌页脚 */
+/* 极简品牌页脚 */
 .brand-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 52rpx 32rpx 24rpx;
+  padding: 64rpx 40rpx 28rpx;
+  text-align: center;
 }
 
-.brand-footer-line {
-  width: 64rpx;
-  height: 2rpx;
-  background: linear-gradient(90deg, transparent, #C2CFE0, transparent);
-  margin-bottom: 22rpx;
-}
-
-.brand-footer-row {
-  display: flex;
-  align-items: center;
-  gap: 16rpx;
-}
-
-.brand-footer-mark {
-  font-size: 26rpx;
-  font-weight: 700;
-  letter-spacing: 2rpx;
-  color: #5D6F88;
-}
-
-.brand-footer-dot {
-  width: 6rpx;
-  height: 6rpx;
-  border-radius: 50%;
-  background: #C9A96E;
-}
-
-.brand-footer-sub {
-  font-size: 20rpx;
-  color: #95A3B5;
-  letter-spacing: 2rpx;
+.brand-footer-text {
+  font-size: 22rpx;
+  color: var(--ink-3);
+  letter-spacing: 1rpx;
 }

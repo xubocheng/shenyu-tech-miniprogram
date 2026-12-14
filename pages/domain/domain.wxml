@@ -1,40 +1,29 @@
 <view class="domain-page" wx:if="{{domain}}">
   <nav-bar title="{{domain.name}}" theme="light" showBack="{{true}}" />
 
-  <!-- 板块切换胶囊栏 -->
-  <view class="domain-switcher">
-    <view
-      wx:for="{{domains}}"
-      wx:key="key"
-      class="switch-pill {{item.key === currentKey ? 'is-active' : ''}}"
-      style="{{item.key === currentKey ? 'background:' + item.color + '; color:#FFFFFF; border-color:' + item.color + ';' : ''}}"
-      data-key="{{item.key}}"
-      bindtap="onSwitchDomain"
-    >
-      <text>{{item.name}}</text>
+  <!-- iOS 分段控制器 -->
+  <view class="seg-wrap">
+    <view class="seg-track">
+      <view
+        wx:for="{{domains}}"
+        wx:key="key"
+        class="seg-item {{item.key === currentKey ? 'is-active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onSwitchDomain"
+      >
+        <text>{{item.shortName}}</text>
+      </view>
     </view>
   </view>
 
-  <!-- 板块顶部概览 -->
-  <view class="domain-hero" style="background: linear-gradient(135deg, {{domain.tint}} 0%, #FFFFFF 100%); border-bottom-color: {{domain.borderTint}};">
-    <view class="domain-hero-top">
-      <text class="eyebrow" style="color: {{domain.color}};">{{domain.index}} / {{domain.en}}</text>
-      <view class="domain-hero-count" style="color: {{domain.color}}; background: #FFFFFF; border-color: {{domain.borderTint}};">
-        <text class="tabular-nums">{{countStr}}</text>
-        <text class="count-label">项服务</text>
-      </view>
-    </view>
-    <text class="domain-hero-title">{{domain.name}}</text>
-    <text class="domain-hero-sub">{{domain.subtitle}}</text>
+  <!-- 板块标题区 -->
+  <view class="domain-head">
+    <text class="domain-title">{{domain.name}}</text>
+    <text class="domain-sub">{{domain.subtitle}}</text>
   </view>
 
   <!-- 细分小模块网格 -->
   <view class="modules-wrap">
-    <view class="modules-head">
-      <text class="modules-title">细分服务模块</text>
-      <text class="modules-hint">点击模块查看案例、流程与付费说明</text>
-    </view>
-
     <view class="modules-grid">
       <view
         wx:for="{{services}}"
@@ -44,39 +33,23 @@
         bindtap="onOpenService"
         hover-class="tap-hover"
       >
-        <view class="module-top">
-          <view class="module-badge tabular-nums" style="color: {{domain.color}}; background: {{domain.tint}};">
-            {{item.id}}
-          </view>
-          <text class="module-arrow" style="color: {{domain.color}};">→</text>
-        </view>
-
+        <text class="module-no tabular-nums">{{item.id}}</text>
         <text class="module-name">{{item.name}}</text>
-        <text class="module-note">{{item.homeNote}}</text>
         <text class="module-short">{{item.short}}</text>
-
-        <view class="module-foot">
-          <text class="module-cta" style="color: {{domain.color}};">查看案例与报价</text>
-        </view>
+        <text class="module-arrow">了解详情 ›</text>
       </view>
     </view>
 
-    <!-- 底部定制咨询 -->
     <view class="domain-contact">
       <contact-card
-        heading="未找到您的定制需求？"
-        subtitle="深屿科技支持跨科研、软件与设计的联合定制方案，欢迎直接沟通。"
+        heading="定制合作咨询"
+        subtitle="支持跨科研、软件与设计的联合定制方案。"
         showWebsite="{{true}}"
       />
     </view>
 
     <view class="brand-footer">
-      <view class="brand-footer-line"></view>
-      <view class="brand-footer-row">
-        <text class="brand-footer-mark">深屿科技</text>
-        <view class="brand-footer-dot"></view>
-        <text class="brand-footer-sub">SHENYU TECH · 科研 / 开发 / 设计</text>
-      </view>
+      <text class="brand-footer-text">深屿科技 SHENYU TECH</text>
     </view>
   </view>
 

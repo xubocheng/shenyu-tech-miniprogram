@@ -1,96 +1,62 @@
 .domain-page {
   min-height: 100vh;
-  background: var(--bg-paper);
-}
-
-.domain-switcher {
-  display: flex;
-  gap: 16rpx;
-  padding: 20rpx 32rpx;
   background: #FFFFFF;
-  border-bottom: 1rpx solid var(--line-subtle);
 }
 
-.switch-pill {
+/* iOS Segmented Control */
+.seg-wrap {
+  padding: 20rpx 40rpx 12rpx;
+}
+
+.seg-track {
+  display: flex;
+  background: #F5F5F7;
+  border-radius: 18rpx;
+  padding: 6rpx;
+}
+
+.seg-item {
   flex: 1;
-  height: 68rpx;
-  border-radius: 16rpx;
-  background: #F4F6FA;
-  border: 1rpx solid #E7ECF4;
-  color: #5C6C82;
-  font-size: 25rpx;
-  font-weight: 600;
+  height: 62rpx;
+  border-radius: 14rpx;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 25rpx;
+  font-weight: 500;
+  color: #6E6E73;
   transition: all 0.18s ease;
 }
 
-.domain-hero {
-  padding: 36rpx 36rpx 38rpx;
-  border-bottom: 1rpx solid var(--line-subtle);
+.seg-item.is-active {
+  background: #FFFFFF;
+  color: #1D1D1F;
+  font-weight: 600;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
 }
 
-.domain-hero-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.domain-head {
+  padding: 36rpx 40rpx 36rpx;
 }
 
-.domain-hero-count {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6rpx;
-  padding: 8rpx 20rpx;
-  border-radius: 999rpx;
-  border: 1rpx solid transparent;
-  font-size: 26rpx;
+.domain-title {
+  display: block;
+  font-size: 56rpx;
   font-weight: 700;
+  letter-spacing: -1.2rpx;
+  color: #1D1D1F;
 }
 
-.count-label {
-  font-size: 20rpx;
-  font-weight: 500;
-}
-
-.domain-hero-title {
+.domain-sub {
   display: block;
   margin-top: 16rpx;
-  font-size: 48rpx;
-  font-weight: 700;
-  color: var(--ink-primary);
-  letter-spacing: 1rpx;
-}
-
-.domain-hero-sub {
-  display: block;
-  margin-top: 14rpx;
-  font-size: 24rpx;
-  line-height: 1.8;
-  color: var(--ink-secondary);
+  font-size: 26rpx;
+  line-height: 1.65;
+  color: #6E6E73;
 }
 
 .modules-wrap {
-  padding: 34rpx 30rpx 0;
-}
-
-.modules-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 24rpx;
-  padding: 0 4rpx;
-}
-
-.modules-title {
-  font-size: 32rpx;
-  font-weight: 700;
-  color: var(--ink-primary);
-}
-
-.modules-hint {
-  font-size: 21rpx;
-  color: var(--ink-muted);
+  padding: 8rpx 40rpx 0;
 }
 
 .modules-grid {
@@ -100,49 +66,27 @@
 }
 
 .module-card {
-  background: #FFFFFF;
-  border: 1rpx solid var(--line-subtle);
-  border-radius: 24rpx;
-  padding: 26rpx 24rpx 24rpx;
+  background: #F5F5F7;
+  border-radius: 30rpx;
+  padding: 30rpx 28rpx 28rpx;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 8rpx 24rpx rgba(19, 32, 51, 0.035);
+  min-height: 272rpx;
 }
 
-.module-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.module-badge {
-  padding: 6rpx 16rpx;
-  border-radius: 10rpx;
+.module-no {
   font-size: 21rpx;
-  font-weight: 700;
-  letter-spacing: 1rpx;
-}
-
-.module-arrow {
-  font-size: 26rpx;
   font-weight: 600;
-  opacity: 0.75;
+  color: #86868B;
 }
 
 .module-name {
   display: block;
-  margin-top: 20rpx;
-  font-size: 29rpx;
-  font-weight: 700;
-  color: var(--ink-primary);
-  line-height: 1.4;
-}
-
-.module-note {
-  display: block;
-  margin-top: 8rpx;
-  font-size: 20rpx;
-  color: var(--ink-muted);
+  margin-top: 16rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  line-height: 1.35;
 }
 
 .module-short {
@@ -150,24 +94,21 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  margin-top: 14rpx;
+  margin-top: 12rpx;
   font-size: 22rpx;
-  line-height: 1.65;
-  color: var(--ink-secondary);
+  line-height: 1.6;
+  color: #6E6E73;
   flex: 1;
 }
 
-.module-foot {
+.module-arrow {
+  display: block;
   margin-top: 20rpx;
-  padding-top: 16rpx;
-  border-top: 1rpx solid #F0F3F8;
-}
-
-.module-cta {
-  font-size: 21rpx;
-  font-weight: 600;
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #0071E3;
 }
 
 .domain-contact {
-  margin-top: 40rpx;
+  margin-top: 56rpx;
 }
