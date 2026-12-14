@@ -77,6 +77,34 @@
       </view>
     </view>
 
+    <!-- 深屿交付原则 -->
+    <view class="sec">
+      <text class="sec-title">交付原则</text>
+      <view class="flow-list">
+        <view class="flow-row">
+          <text class="flow-no tabular-nums">01</text>
+          <view class="flow-copy">
+            <text class="flow-title">证据边界清晰</text>
+            <text class="flow-desc">所有研究、数据与技术方案严格以已有材料为准，区分已验证结论与待补证事项，不夸大、不代填。</text>
+          </view>
+        </view>
+        <view class="flow-row">
+          <text class="flow-no tabular-nums">02</text>
+          <view class="flow-copy">
+            <text class="flow-title">全部可继续编辑</text>
+            <text class="flow-desc">拒绝一次性扁平图片或零散建议，交付 Word、PPT、SVG 矢量图或完整源码，方便团队后续复用迭代。</text>
+          </view>
+        </view>
+        <view class="flow-row">
+          <text class="flow-no tabular-nums">03</text>
+          <view class="flow-copy">
+            <text class="flow-title">清单化里程碑保障</text>
+            <text class="flow-desc">签约前锁定交付物清单与验收标准，按节点确认后分期付款，支持保密协议（NDA）与正规对公开票。</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
     <!-- 商务咨询 -->
     <view class="detail-contact">
       <contact-card

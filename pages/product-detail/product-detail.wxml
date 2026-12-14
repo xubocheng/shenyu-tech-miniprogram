@@ -40,6 +40,17 @@
       <text class="pd-prose">{{product.summary}}</text>
     </view>
 
+    <!-- 功能板块矩阵 -->
+    <view class="pd-sec" wx:if="{{product.modules && product.modules.length}}">
+      <text class="pd-sec-title">功能板块</text>
+      <view class="module-list">
+        <view class="module-row" wx:for="{{product.modules}}" wx:key="name">
+          <text class="module-row-name">{{item.name}}</text>
+          <text class="module-row-items">{{item.items}}</text>
+        </view>
+      </view>
+    </view>
+
     <!-- 核心能力 -->
     <view class="pd-sec">
       <text class="pd-sec-title">核心能力</text>

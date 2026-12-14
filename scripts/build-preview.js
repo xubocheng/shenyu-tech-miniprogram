@@ -583,6 +583,14 @@ function renderService(id){
           <div class="guarantee-note">\${esc(s.pricing.guarantee)}</div>
         </div>
       </div>
+      <div class="sec">
+        <div class="sec-title">交付原则</div>
+        <div class="flow-list">
+          <div class="flow-row"><span class="flow-no tabular-nums">01</span><div><div class="flow-title">证据边界清晰</div><div class="flow-desc">所有研究、数据与技术方案严格以已有材料为准，区分已验证结论与待补证事项，不夸大、不代填。</div></div></div>
+          <div class="flow-row"><span class="flow-no tabular-nums">02</span><div><div class="flow-title">全部可继续编辑</div><div class="flow-desc">拒绝一次性扁平图片或零散建议，交付 Word、PPT、SVG 矢量图或完整源码，方便团队后续复用迭代。</div></div></div>
+          <div class="flow-row"><span class="flow-no tabular-nums">03</span><div><div class="flow-title">清单化里程碑保障</div><div class="flow-desc">签约前锁定交付物清单与验收标准，按节点确认后分期付款，支持保密协议（NDA）与正规对公开票。</div></div></div>
+        </div>
+      </div>
       \${contactHtml('咨询「'+s.name+'」','发送您的需求背景，我们将提供清晰的方案与报价。')}
       <div class="brand-footer">深屿科技 SHENYU TECH</div>
     </div>
@@ -648,6 +656,7 @@ function renderProductDetail(id){
     </div>
     <div class="detail-body">
       <div class="sec"><div class="sec-title">产品概述</div><div class="prose">\${esc(p.summary)}</div></div>
+      \${p.modules && p.modules.length ? \`<div class="sec"><div class="sec-title">功能板块</div><div style="border-top:1px solid var(--hairline)">\${p.modules.map(m => \`<div class="hairline-row"><div style="font-weight:600;color:var(--ink)">\${esc(m.name)}</div><div style="margin-top:4px;font-size:12px;color:var(--ink-2);line-height:1.65">\${esc(m.items)}</div></div>\`).join('')}</div></div>\` : ''}
       <div class="sec">
         <div class="sec-title">核心能力</div>
         \${p.features.map((f, i) => \`<div class="team-card"><div class="card-kicker tabular-nums">0\${i+1}</div><div class="card-title">\${esc(f.title)}</div><div class="card-copy">\${esc(f.desc)}</div></div>\`).join('')}
